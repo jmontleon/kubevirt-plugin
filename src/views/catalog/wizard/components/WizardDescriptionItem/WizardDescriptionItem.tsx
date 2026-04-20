@@ -100,7 +100,7 @@ export const WizardDescriptionItem: FC<WizardDescriptionItemProps> = React.memo(
             <FlexItem>{getItemHeader()}</FlexItem>
             {isEdit && showEditOnTitle && (
               <FlexItem>
-                <Button
+                <Button icon={<PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />}
                   data-test-id={`${testId}-edit`}
                   isDisabled={isDisabled}
                   isInline
@@ -109,7 +109,7 @@ export const WizardDescriptionItem: FC<WizardDescriptionItemProps> = React.memo(
                   variant="link"
                 >
                   {t('Edit')}
-                  <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
+                  
                 </Button>
               </FlexItem>
             )}
@@ -117,7 +117,7 @@ export const WizardDescriptionItem: FC<WizardDescriptionItemProps> = React.memo(
         </DescriptionListTermHelpText>
         {isEdit && !showEditOnTitle ? (
           <DescriptionListDescription>
-            <Button
+            <Button icon={<PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />}
               className="pf-c-description-list__description"
               data-test-id={`${testId}-edit`}
               isDisabled={isDisabled}
@@ -127,7 +127,7 @@ export const WizardDescriptionItem: FC<WizardDescriptionItemProps> = React.memo(
               variant="link"
             >
               {description ?? <span className="text-muted">{t('Not available')}</span>}
-              <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
+              
             </Button>
           </DescriptionListDescription>
         ) : (

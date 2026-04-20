@@ -25,9 +25,7 @@ const CPUTopologyHelperText: FC<CPUTopologyHelperTextProps> = ({ cpu }) => {
         hasAutoWidth
         position={PopoverPosition.bottom}
       >
-        <Button className="cpu-topology-helper-text__button" variant={ButtonVariant.plain}>
-          <HelpIcon />
-        </Button>
+        <Button icon={<HelpIcon />} className="cpu-topology-helper-text__button" variant={ButtonVariant.plain} />
       </Popover>
     </div>
   );

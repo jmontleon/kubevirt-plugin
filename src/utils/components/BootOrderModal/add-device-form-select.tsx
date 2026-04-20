@@ -27,12 +27,12 @@ export const AddDeviceFormSelect: FC<AddDeviceFormSelectProps> = ({
         />
       ))}
     </FormSelect>
-    <Button
+    <Button icon={<MinusCircleIcon />}
       className="kubevirt-boot-order__add-device-delete-btn"
       onClick={onDelete}
       variant="link"
     >
-      <MinusCircleIcon />
+      
     </Button>
   </>
 );

@@ -60,16 +60,16 @@ const EnvironmentEditor: FC<EnvironmentEditorProps> = ({
       </div>
       <div className="col-xs-1 pairs-list__action">
         <Tooltip content={t('Remove')}>
-          <Button
+          <Button icon={<>
+            <MinusCircleIcon className="pairs-list__side-btn pairs-list__delete-icon" />
+            <span className="sr-only">{t('Delete')}</span>
+          </>}
             className="pairs-list__span-btns"
             data-test-id="pairs-list__delete-from-btn"
             onClick={() => onRemove(diskName)}
             type="button"
             variant="plain"
-          >
-            <MinusCircleIcon className="pairs-list__side-btn pairs-list__delete-icon" />
-            <span className="sr-only">{t('Delete')}</span>
-          </Button>
+           />
         </Tooltip>
       </div>
     </div>

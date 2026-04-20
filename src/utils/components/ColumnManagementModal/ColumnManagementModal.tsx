@@ -4,18 +4,20 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import useKubevirtUserSettingsTableColumns from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettingsTableColumns';
 import { ColumnLayout } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  ActionList,
-  ActionListItem,
-  Alert,
-  AlertVariant,
-  Button,
-  ButtonVariant,
-  DataList,
-  Modal,
-  ModalVariant,
-  Stack,
-  StackItem,
+	ActionList,
+	ActionListItem,
+	Alert,
+	AlertVariant,
+	Button,
+	ButtonVariant,
+	DataList,
+	Stack,
+	StackItem
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 
 import { MAX_VIEW_COLS } from './constants';
 import DataListRow from './DataListRow';

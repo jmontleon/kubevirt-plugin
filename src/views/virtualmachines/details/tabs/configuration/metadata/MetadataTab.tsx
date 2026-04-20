@@ -12,7 +12,6 @@ import {
   DescriptionList,
   Grid,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 
@@ -27,7 +26,7 @@ const MetadataTab: FC<ConfigurationInnerTabProps> = ({ vm }) => {
   const { createModal } = useModal();
 
   return (
-    <PageSection variant={PageSectionVariants.light}>
+    <PageSection hasBodyWrapper={false} >
       <Title headingLevel="h2">
         <SearchItem id="metadata">{t('Metadata')}</SearchItem>
       </Title>

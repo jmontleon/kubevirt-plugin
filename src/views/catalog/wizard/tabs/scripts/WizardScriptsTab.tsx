@@ -16,8 +16,7 @@ import {
   DescriptionListDescription,
   Divider,
   PageSection,
-  PageSectionVariants,
-} from '@patternfly/react-core';
+  } from '@patternfly/react-core';
 
 import DynamicSSHKeyInjectionWizard from './components/DynamicSSHKeyInjectionWizard';
 import SSHKey from './components/SSHKey';
@@ -30,7 +29,7 @@ const WizardScriptsTab: WizardTab = ({ tabsData, updateVM, vm }) => {
   const { createModal } = useModal();
 
   return (
-    <PageSection className="wizard-scripts-tab" variant={PageSectionVariants.light}>
+    <PageSection hasBodyWrapper={false} className="wizard-scripts-tab" >
       <SidebarEditor
         onResourceUpdate={(newVM) => updateVM(newVM)}
         pathsToHighlight={PATHS_TO_HIGHLIGHT.SCRIPTS_TAB}

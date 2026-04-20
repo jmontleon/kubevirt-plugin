@@ -6,20 +6,22 @@ import {
   DeviceType,
 } from '@kubevirt-utils/resources/vm/utils/boot-order/bootOrder';
 import {
-  Button,
-  DataList,
-  DataListCell,
-  DataListControl,
-  DataListDragButton,
-  DataListItem,
-  DataListItemCells,
-  DataListItemRow,
-  DragDrop,
-  Draggable,
-  Droppable,
-  Split,
-  SplitItem,
+	Button,
+	DataList,
+	DataListCell,
+	DataListControl,
+	DataListDragButton,
+	DataListItem,
+	DataListItemCells,
+	DataListItemRow,
+	Split,
+	SplitItem
 } from '@patternfly/react-core';
+import {
+	DragDrop,
+	Draggable,
+	Droppable
+} from '@patternfly/react-core/deprecated';
 import { MinusCircleIcon } from '@patternfly/react-icons';
 
 import { BootOrderEmptyState } from './BootOrderEmptyState';
@@ -117,13 +119,13 @@ export const BootOrderModalBody: React.FC<{
                                 </SplitItem>
                                 <SplitItem>
                                   {index !== devices.length - 1 && (
-                                    <Button
+                                    <Button icon={<MinusCircleIcon />}
                                       className="kubevirt-boot-order__delete-btn"
                                       id={`${value.name}-delete-btn`}
                                       onClick={() => onDelete(value.name)}
                                       variant="link"
                                     >
-                                      <MinusCircleIcon />
+                                      
                                     </Button>
                                   )}
                                 </SplitItem>

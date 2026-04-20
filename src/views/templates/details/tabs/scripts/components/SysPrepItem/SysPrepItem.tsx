@@ -92,7 +92,7 @@ const SysPrepItem: FC<SysPrepItemProps> = ({ template }) => {
             </Title>
           </FlexItem>
           <FlexItem>
-            <Button
+            <Button icon={<PencilAltIcon className="co-icon-space-l pf-c-button-icon--plain" />}
               onClick={() =>
                 createModal((modalProps) => (
                   <SysprepModal
@@ -112,7 +112,7 @@ const SysPrepItem: FC<SysPrepItemProps> = ({ template }) => {
               variant="link"
             >
               {t('Edit')}
-              <PencilAltIcon className="co-icon-space-l pf-c-button-icon--plain" />
+              
             </Button>
           </FlexItem>
         </Flex>

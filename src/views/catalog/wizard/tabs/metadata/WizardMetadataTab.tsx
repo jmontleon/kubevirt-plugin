@@ -13,7 +13,6 @@ import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants
 import {
   DescriptionList,
   PageSection,
-  PageSectionVariants,
   pluralize,
 } from '@patternfly/react-core';
 
@@ -26,7 +25,7 @@ const WizardMetadataTab: WizardTab = ({ loaded, updateVM, vm }) => {
   const { createModal } = useModal();
 
   return (
-    <PageSection className="wizard-metadata-tab" variant={PageSectionVariants.light}>
+    <PageSection hasBodyWrapper={false} className="wizard-metadata-tab" >
       <SidebarEditor
         onResourceUpdate={(newVM) => updateVM(newVM)}
         pathsToHighlight={PATHS_TO_HIGHLIGHT.DETAILS_TAB}

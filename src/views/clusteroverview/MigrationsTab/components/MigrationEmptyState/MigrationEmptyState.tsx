@@ -4,8 +4,6 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import {
   EmptyState,
   EmptyStateBody,
-  EmptyStateHeader,
-  EmptyStateIcon,
   EmptyStateVariant,
 } from '@patternfly/react-core';
 import { SearchIcon } from '@patternfly/react-icons';
@@ -13,12 +11,7 @@ import { SearchIcon } from '@patternfly/react-icons';
 const MigrationEmptyState: React.FC = () => {
   const { t } = useKubevirtTranslation();
   return (
-    <EmptyState variant={EmptyStateVariant.full}>
-      <EmptyStateHeader
-        headingLevel="h5"
-        icon={<EmptyStateIcon icon={SearchIcon} />}
-        titleText={<>{t('No results found')}</>}
-      />
+    <EmptyState  headingLevel="h5" icon={SearchIcon}  titleText={<>{t('No results found')}</>} variant={EmptyStateVariant.full}>
       <EmptyStateBody>
         {t('Migrate a VirtualMachine to a different Node or change the selected time range.')}
       </EmptyStateBody>

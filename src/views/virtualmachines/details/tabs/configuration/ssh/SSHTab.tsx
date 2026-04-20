@@ -10,7 +10,6 @@ import {
   Grid,
   GridItem,
   PageSection,
-  PageSectionVariants,
   Stack,
   Title,
 } from '@patternfly/react-core';
@@ -30,7 +29,7 @@ const SSHTab: FC<ConfigurationInnerTabProps> = ({ vm, vmi }) => {
       pathsToHighlight={PATHS_TO_HIGHLIGHT.SCRIPTS_TAB}
       resource={vm}
     >
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection hasBodyWrapper={false} >
         <Title headingLevel="h2">
           <SearchItem id="ssh">
             {t('SSH settings')} <LinuxLabel />

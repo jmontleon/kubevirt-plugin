@@ -21,7 +21,6 @@ import {
   Flex,
   FlexItem,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 import { PencilAltIcon } from '@patternfly/react-icons';
@@ -63,7 +62,7 @@ const TemplateScriptsPage: FC<TemplateScriptsPageProps> = ({ obj: template }) =>
   );
 
   return (
-    <PageSection variant={PageSectionVariants.light}>
+    <PageSection hasBodyWrapper={false} >
       <SidebarEditor<V1Template> onResourceUpdate={onSubmitTemplate} resource={template}>
         <DescriptionList
           className={classnames('pf-c-description-list', 'template-scripts-tab__description-list')}
@@ -75,7 +74,7 @@ const TemplateScriptsPage: FC<TemplateScriptsPageProps> = ({ obj: template }) =>
                   <Title headingLevel="h2">{t('Cloud-init')}</Title>
                 </FlexItem>
                 <FlexItem>
-                  <Button
+                  <Button icon={<PencilAltIcon className="co-icon-space-l pf-c-button-icon--plain" />}
                     onClick={() =>
                       createModal(({ isOpen, onClose }) => (
                         <CloudinitModal
@@ -92,7 +91,7 @@ const TemplateScriptsPage: FC<TemplateScriptsPageProps> = ({ obj: template }) =>
                     variant="link"
                   >
                     {t('Edit')}
-                    <PencilAltIcon className="co-icon-space-l pf-c-button-icon--plain" />
+                    
                   </Button>
                 </FlexItem>
               </Flex>

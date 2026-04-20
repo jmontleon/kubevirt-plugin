@@ -30,16 +30,16 @@ const YamlAndCLIEditor: FC<YamlAndCLIEditorProps> = ({ code, minHeight }) => {
     <YAMLEditor
       toolbarLinks={[
         <Tooltip content={t('Download')} key="download">
-          <Button onClick={handleDownload} variant="secondary">
-            <DownloadIcon />
+          <Button icon={<DownloadIcon />} onClick={handleDownload} variant="secondary">
+            
           </Button>
         </Tooltip>,
         <Tooltip
           content={copySuccess ? t('Successfully copied to clipboard!') : t('Copy to clipboard')}
           key="copy"
         >
-          <Button onClick={handleCopy} variant="secondary">
-            <CopyIcon />
+          <Button icon={<CopyIcon />} onClick={handleCopy} variant="secondary">
+            
           </Button>
         </Tooltip>,
       ]}

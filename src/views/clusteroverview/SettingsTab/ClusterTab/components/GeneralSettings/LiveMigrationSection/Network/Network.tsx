@@ -12,8 +12,8 @@ import {
   SelectGroup,
   SelectOption,
   Skeleton,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
   Title,
 } from '@patternfly/react-core';
 
@@ -49,7 +49,7 @@ const Network = ({ hyperConverge }) => {
   };
   return (
     <>
-      <Text component={TextVariants.small}>{t('Set live migration network')}</Text>
+      <Content component={ContentVariants.small}>{t('Set live migration network')}</Content>
       <Title className="live-migration-tab__network--title" headingLevel="h6" size="md">
         {t('Live migration network')}
       </Title>

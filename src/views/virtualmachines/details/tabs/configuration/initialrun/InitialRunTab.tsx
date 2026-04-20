@@ -11,7 +11,6 @@ import {
   DescriptionList,
   Divider,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 
@@ -33,7 +32,7 @@ const InitialRunTab: FC<ConfigurationInnerTabProps> = ({ vm, vmi }) => {
       resource={vm}
     >
       {(resource) => (
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection hasBodyWrapper={false} >
           <Title headingLevel="h2">
             <SearchItem id="initial-run">{t('Initial run')}</SearchItem>
           </Title>

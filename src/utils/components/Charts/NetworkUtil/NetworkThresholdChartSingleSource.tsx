@@ -5,14 +5,14 @@ import xbytes from 'xbytes';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { PrometheusResult } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  Chart,
-  ChartAxis,
-  ChartGroup,
-  ChartLegendTooltip,
-  ChartLine,
-  ChartThemeColor,
-  createContainer,
-} from '@patternfly/react-charts';
+	Chart,
+	ChartAxis,
+	ChartGroup,
+	ChartLegendTooltip,
+	ChartLine,
+	ChartThemeColor,
+	createContainer
+} from '@patternfly/react-charts/victory';
 import chart_color_black_200 from '@patternfly/react-tokens/dist/esm/chart_color_black_200';
 import useDuration from '@virtualmachines/details/tabs/metrics/hooks/useDuration';
 

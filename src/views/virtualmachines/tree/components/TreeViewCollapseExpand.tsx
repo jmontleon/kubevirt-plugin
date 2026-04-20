@@ -15,13 +15,11 @@ const TreeViewCollapseExpand: FC<TreeViewCollapseExpandProps> = ({ setShowAll, s
   const { t } = useKubevirtTranslation();
   return (
     <Tooltip content={showAll ? t('Collapse all') : t('Expand all')}>
-      <Button
+      <Button icon={showAll ? <CollapseAllIcon /> : <ExpandAllIcon />}
         className="vms-tree-view__expand"
         onClick={() => setShowAll((prev) => !prev)}
         variant={ButtonVariant.plain}
-      >
-        {showAll ? <CollapseAllIcon /> : <ExpandAllIcon />}
-      </Button>
+       />
     </Tooltip>
   );
 };

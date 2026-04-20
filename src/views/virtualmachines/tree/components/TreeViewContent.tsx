@@ -7,7 +7,7 @@ import {
   DrawerActions,
   DrawerHead,
   DrawerPanelBody,
-  Text,
+  Content,
   TreeView,
   TreeViewDataItem,
 } from '@patternfly/react-core';
@@ -74,10 +74,10 @@ const TreeViewContent: FC<TreeViewContentProps> = ({
         onSearch={onSearch}
       />
       <DrawerHead className="vms-tree-view__header-section">
-        <Text className="vms-tree-view__title">
+        <Content component="p" className="vms-tree-view__title">
           <TreeViewCollapseExpand setShowAll={setShowAll} showAll={showAll} />
           {t('Projects')}
-        </Text>
+        </Content>
         <DrawerActions>
           <CreateProject />
         </DrawerActions>

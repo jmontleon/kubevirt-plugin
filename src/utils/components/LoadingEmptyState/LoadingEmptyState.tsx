@@ -4,8 +4,6 @@ import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import {
   EmptyState,
   EmptyStateBody,
-  EmptyStateHeader,
-  EmptyStateIcon,
   Spinner,
 } from '@patternfly/react-core';
 
@@ -19,8 +17,7 @@ const LoadingEmptyState: FC<LoadingEmptyStateProps> = ({
   iconComponent = Spinner,
 }) => {
   return (
-    <EmptyState>
-      <EmptyStateHeader icon={<EmptyStateIcon icon={iconComponent} />} />
+    <EmptyState   icon={iconComponent}  >
       <EmptyStateBody>{bodyContents}</EmptyStateBody>
     </EmptyState>
   );

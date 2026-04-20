@@ -9,8 +9,7 @@ import {
   Grid,
   GridItem,
   PageSection,
-  PageSectionVariants,
-} from '@patternfly/react-core';
+  } from '@patternfly/react-core';
 
 import Affinity from './Affinity/Affinity';
 import Descheduler from './Descheduler/Descheduler';
@@ -28,7 +27,7 @@ const VirtualMachinesInstancePageSchedulingTab: FC<
   const { t } = useKubevirtTranslation();
 
   return (
-    <PageSection variant={PageSectionVariants.light}>
+    <PageSection hasBodyWrapper={false} >
       <Grid hasGutter>
         <GridItem span={6}>
           <DescriptionList className="pf-c-description-list">

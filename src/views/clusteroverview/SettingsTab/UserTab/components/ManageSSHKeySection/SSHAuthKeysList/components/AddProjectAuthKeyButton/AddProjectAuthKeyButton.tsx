@@ -27,7 +27,7 @@ const AddProjectAuthKeyButton: FC<AddProjectAuthKeyButtonProps> = ({
 
   const { createModal } = useModal();
   return (
-    <Button
+    <Button icon={<PencilAltIcon className="co-icon-space-l pf-c-button-icon--plain" />}
       onClick={() =>
         createModal((modalProps) => (
           <SSHSecretModal
@@ -55,7 +55,7 @@ const AddProjectAuthKeyButton: FC<AddProjectAuthKeyButtonProps> = ({
       variant="link"
     >
       {isEmpty(secretName) ? t('Not configured') : secretName}{' '}
-      <PencilAltIcon className="co-icon-space-l pf-c-button-icon--plain" />
+      
     </Button>
   );
 };

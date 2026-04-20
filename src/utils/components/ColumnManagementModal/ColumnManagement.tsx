@@ -26,7 +26,7 @@ const ColumnManagement: FC<ColumnManagementProps> = ({ columnLayout, hideColumnM
     <ToolbarGroup>
       <ToolbarItem>
         <Tooltip content={t('Manage columns')} trigger="mouseenter">
-          <Button
+          <Button icon={<ColumnsIcon />}
             onClick={() =>
               createModal((props) => (
                 <ColumnManagementModal {...props} columnLayout={columnLayout} />
@@ -35,9 +35,7 @@ const ColumnManagement: FC<ColumnManagementProps> = ({ columnLayout, hideColumnM
             aria-label={t('Column management')}
             data-test="manage-columns"
             variant="plain"
-          >
-            <ColumnsIcon />
-          </Button>
+           />
         </Tooltip>
       </ToolbarItem>
     </ToolbarGroup>

@@ -6,16 +6,18 @@ import { runningTourSignal } from '@kubevirt-utils/components/GuidedTour/utils/c
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useKubevirtUserSettings from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettings';
 import {
-  Checkbox,
-  Grid,
-  GridItem,
-  Modal,
-  ModalVariant,
-  Stack,
-  Text,
-  TextVariants,
-  Title,
+	Checkbox,
+	Grid,
+	GridItem,
+	Stack,
+	Content,
+	ContentVariants,
+	Title
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 
 import WelcomeButtons from './components/WelcomeButtons';
 
@@ -48,10 +50,10 @@ const WelcomeModal: FC = () => {
               <Title headingLevel="h2">Welcome to</Title>
               <Title headingLevel="h1">OpenShift Virtualization</Title>
 
-              <Text className="text-muted WelcomeModal__text" component={TextVariants.p}>
+              <Content className="text-muted WelcomeModal__text" component={ContentVariants.p}>
                 Use OpenShift Virtualization to run and manage virtualized workloads alongside
                 container workloads. You can manage both Linux and Windows virtual machines.
-              </Text>
+              </Content>
 
               <Title headingLevel="h3">What do you want to do next?</Title>
 

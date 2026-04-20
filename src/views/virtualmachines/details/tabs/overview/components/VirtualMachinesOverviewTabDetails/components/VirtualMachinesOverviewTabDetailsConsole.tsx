@@ -32,7 +32,7 @@ const VirtualMachinesOverviewTabDetailsConsole: FC<
   return (
     <Bullseye className="console-overview">
       <div className="link">
-        <Button
+        <Button icon={<ExternalLinkAltIcon className="icon" />}
           onClick={() =>
             window.open(
               `/k8s/ns/${vmi?.metadata?.namespace}/kubevirt.io~v1~VirtualMachine/${vmi?.metadata?.name}/console/standalone`,
@@ -42,7 +42,7 @@ const VirtualMachinesOverviewTabDetailsConsole: FC<
           variant="link"
         >
           {t('Open web console')}
-          <ExternalLinkAltIcon className="icon" />
+          
         </Button>
       </div>
       {isVMRunning && !isHeadlessMode && canConnectConsole ? (

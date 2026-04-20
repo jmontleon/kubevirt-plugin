@@ -39,13 +39,11 @@ const CPUInput: FC<CPUInputProps> = ({ currentCPU, setUserEnteredCPU, userEntere
             'As a default, the VirtualMachine CPU uses sockets to enable hotplug. You can also define the topology manually',
           )}
         >
-          <Button
+          <Button icon={<HelpIcon />}
             aria-label="Action"
             className="cpu-input__title--help-text-button"
             variant={ButtonVariant.plain}
-          >
-            <HelpIcon />
-          </Button>
+           />
         </Popover>
       </Title>
       <Radio

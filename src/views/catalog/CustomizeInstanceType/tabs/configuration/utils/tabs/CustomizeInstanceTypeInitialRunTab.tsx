@@ -12,7 +12,6 @@ import {
   DescriptionList,
   Divider,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 import InitialRunTabCloudinit from '@virtualmachines/details/tabs/configuration/initialrun/components/InitialRunTabCloudinit';
@@ -27,7 +26,7 @@ const CustomizeInstanceTypeInitialRunTab = () => {
   }
 
   return (
-    <PageSection variant={PageSectionVariants.light}>
+    <PageSection hasBodyWrapper={false} >
       <Title headingLevel="h2">
         <SearchItem id="initial-run">{t('Initial run')}</SearchItem>
       </Title>

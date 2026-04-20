@@ -5,8 +5,6 @@ import {
   Bullseye,
   EmptyState,
   EmptyStateBody,
-  EmptyStateHeader,
-  EmptyStateIcon,
   EmptyStateVariant,
 } from '@patternfly/react-core';
 import { NetworkIcon } from '@patternfly/react-icons';
@@ -22,8 +20,7 @@ const AutoAttachedNetworkEmptyState: FC<AutoAttachedNetworkEmptyStateProps> = ({
 
   return (
     <Bullseye>
-      <EmptyState variant={EmptyStateVariant.sm}>
-        <EmptyStateHeader icon={<EmptyStateIcon icon={NetworkIcon} />} />
+      <EmptyState   icon={NetworkIcon}   variant={EmptyStateVariant.sm}>
         <EmptyStateBody>
           {isAutoAttached
             ? t(

@@ -60,13 +60,11 @@ const TolerationEditRow: React.FC<TolerationEditRowProps> = ({ label, onChange, 
         </FormSelect>
       </GridItem>
       <GridItem span={1}>
-        <Button
+        <Button icon={<MinusCircleIcon />}
           id={`toleration-${id}-delete-btn`}
           onClick={() => onDelete(id)}
           variant={ButtonVariant.plain}
-        >
-          <MinusCircleIcon />
-        </Button>
+         />
       </GridItem>
     </>
   );

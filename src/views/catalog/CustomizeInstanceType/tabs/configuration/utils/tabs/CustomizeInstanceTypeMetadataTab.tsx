@@ -14,7 +14,6 @@ import {
   DescriptionList,
   Grid,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 import MetadataTabAnnotations from '@virtualmachines/details/tabs/configuration/metadata/components/MetadataTabAnnotations/MetadataTabAnnotations';
@@ -40,7 +39,7 @@ const CustomizeInstanceTypeMetadataTab = () => {
     );
 
   return (
-    <PageSection variant={PageSectionVariants.light}>
+    <PageSection hasBodyWrapper={false} >
       <Title headingLevel="h2">
         <SearchItem id="metadata">{t('Metadata')}</SearchItem>
       </Title>

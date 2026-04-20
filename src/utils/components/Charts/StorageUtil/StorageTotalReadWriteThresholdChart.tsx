@@ -7,13 +7,13 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { PrometheusEndpoint, usePrometheusPoll } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  Chart,
-  ChartArea,
-  ChartAxis,
-  ChartGroup,
-  ChartThreshold,
-  ChartVoronoiContainer,
-} from '@patternfly/react-charts';
+	Chart,
+	ChartArea,
+	ChartAxis,
+	ChartGroup,
+	ChartThreshold,
+	ChartVoronoiContainer
+} from '@patternfly/react-charts/victory';
 import chart_color_black_200 from '@patternfly/react-tokens/dist/esm/chart_color_black_200';
 import chart_color_blue_300 from '@patternfly/react-tokens/dist/esm/chart_color_blue_300';
 import chart_color_orange_300 from '@patternfly/react-tokens/dist/esm/chart_color_orange_300';

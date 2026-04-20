@@ -57,7 +57,7 @@ const MigrationPolicyConfigurations: React.FC<MigrationPolicyConfigurationsProps
                       <Component setState={setStateField(key)} state={state?.[key]} />
                     </SplitItem>
                     <SplitItem>
-                      <Button
+                      <Button icon={<MinusCircleIcon />}
                         onClick={() =>
                           setState((prev) => {
                             const newState = { ...prev };
@@ -67,9 +67,7 @@ const MigrationPolicyConfigurations: React.FC<MigrationPolicyConfigurationsProps
                         }
                         isInline
                         variant={ButtonVariant.plain}
-                      >
-                        <MinusCircleIcon />
-                      </Button>
+                       />
                     </SplitItem>
                   </Split>
                 </FormGroup>

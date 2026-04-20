@@ -90,7 +90,7 @@ const VirtualMachineDescriptionItem: FC<VirtualMachineDescriptionItemProps> = ({
           )}
           {isEdit && showEditOnTitle && (
             <FlexItem>
-              <Button
+              <Button icon={<PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />}
                 data-test-id={`${testId}-edit`}
                 isDisabled={isDisabled}
                 isInline
@@ -99,7 +99,7 @@ const VirtualMachineDescriptionItem: FC<VirtualMachineDescriptionItemProps> = ({
                 variant="link"
               >
                 {t('Edit')}
-                <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
+                
               </Button>
             </FlexItem>
           )}

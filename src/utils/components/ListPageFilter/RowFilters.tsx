@@ -8,7 +8,7 @@ import {
   Icon,
   SelectGroup,
   SelectOption,
-  ToolbarChip,
+  ToolbarLabel,
   ToolbarFilter,
   ToolbarItem,
 } from '@patternfly/react-core';
@@ -51,19 +51,19 @@ const RowFilters: FC<RowFiltersProps> = ({
       {Object.keys(filters).reduce(
         (acc, key) => (
           <ToolbarFilter
-            chipGroupCollapsedText={t('{{numRemaining}} more', {
+            labelGroupCollapsedText={t('{{numRemaining}} more', {
               numRemaining: '${remaining}',
             })}
-            chips={intersection(selectedRowFilters, filters[key]).map((item) => {
+            labels={intersection(selectedRowFilters, filters[key]).map((item) => {
               return {
                 key: item,
                 node: filtersNameMap[item],
               };
             })}
             categoryName={key}
-            chipGroupExpandedText={t('Show less')}
-            deleteChip={(filter, chip: ToolbarChip) => updateRowFilterSelected([chip.key])}
-            deleteChipGroup={() => clearAllRowFilter(key)}
+            labelGroupExpandedText={t('Show less')}
+            deleteLabel={(filter, chip: ToolbarLabel) => updateRowFilterSelected([chip.key])}
+            deleteLabelGroup={() => clearAllRowFilter(key)}
             key={key}
           >
             {acc}

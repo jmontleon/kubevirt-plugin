@@ -3,7 +3,9 @@ import React, { FC, useMemo } from 'react';
 import { AlertsByHealthImpact } from '@kubevirt-utils/hooks/useInfrastructureAlerts/useInfrastructureAlerts';
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { ChartDonut } from '@patternfly/react-charts';
+import {
+	ChartDonut
+} from '@patternfly/react-charts/victory';
 
 import { alertTypeToColorMap } from '../utils/utils';
 

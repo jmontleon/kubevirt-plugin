@@ -152,24 +152,24 @@ const ListPageFilter: FC<ListPageFilterProps> = ({
           {filterDropdownKeys.length !== 0 && (
             <ToolbarItem className="co-filter-search--full-width">
               <ToolbarFilter
-                deleteChip={(category, chip: string) => {
+                deleteLabel={(category, chip: string) => {
                   const newLabels = textFilters?.labels?.filter((label) => label !== chip);
                   applyTextFilters(STATIC_SEARCH_FILTERS.labels, newLabels.join(','));
                 }}
-                deleteChipGroup={() => {
+                deleteLabelGroup={() => {
                   applyTextFilters(STATIC_SEARCH_FILTERS.labels);
                 }}
                 categoryName={STATIC_SEARCH_FILTERS_LABELS.labels}
-                chips={textFilters.labels ?? []}
+                labels={textFilters.labels ?? []}
               >
                 {searchFilters.map((filter) => (
                   <ToolbarFilter
-                    deleteChip={() => {
+                    deleteLabel={() => {
                       applyTextFilters(filter.type);
                       searchType === filter.type && setSearchInputText('');
                     }}
                     categoryName={filter.filterGroupName}
-                    chips={textFilters[filter.type] ? [textFilters[filter.type]] : []}
+                    labels={textFilters[filter.type] ? [textFilters[filter.type]] : []}
                     key={filter.type}
                   >
                     <></>
@@ -177,12 +177,12 @@ const ListPageFilter: FC<ListPageFilterProps> = ({
                 ))}
 
                 <ToolbarFilter
-                  deleteChip={() => {
+                  deleteLabel={() => {
                     applyTextFilters('name');
                     searchType === STATIC_SEARCH_FILTERS.name && setSearchInputText('');
                   }}
                   categoryName={t('Name')}
-                  chips={textFilters.name ? [textFilters.name] : []}
+                  labels={textFilters.name ? [textFilters.name] : []}
                 >
                   <div className="pf-c-input-group co-filter-group">
                     {filterDropdownKeys.length > 1 && (

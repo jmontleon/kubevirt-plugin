@@ -9,7 +9,7 @@ import {
   Stack,
   StackItem,
   Switch,
-  Text,
+  Content,
   Toolbar,
   ToolbarContent,
   TreeViewSearch,
@@ -52,7 +52,7 @@ const TreeViewToolbar: FC<TreeViewToolbarProps> = ({
           <StackItem>
             <Split>
               <SplitItem className="pf-u-ml-md">
-                <Text>{t('Show only projects with VirtualMachines')}</Text>
+                <Content component="p">{t('Show only projects with VirtualMachines')}</Content>
               </SplitItem>
               <SplitItem isFilled />
               <Switch

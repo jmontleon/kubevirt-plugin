@@ -82,13 +82,13 @@ const EnvironmentForm: FC<EnvironmentFormProps> = ({ onEditChange, updateVM, vm 
 
         <div className="row">
           <div className="col-xs-12">
-            <Button
+            <Button icon={<PlusCircleIcon />}
               className="pf-m-link--align-left"
               onClick={onEnvironmentAdd}
               type="button"
               variant="link"
             >
-              <PlusCircleIcon /> {t('Add Config Map, Secret or Service Account')}
+               {t('Add Config Map, Secret or Service Account')}
             </Button>
           </div>
         </div>

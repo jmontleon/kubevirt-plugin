@@ -8,7 +8,6 @@ import {
   Bullseye,
   Divider,
   PageSection,
-  PageSectionVariants,
   Tab,
   Tabs,
   TabTitleText,
@@ -40,7 +39,7 @@ const CheckupsStorageDetailsPage = () => {
     );
 
   return (
-    <PageSection variant={PageSectionVariants.light}>
+    <PageSection hasBodyWrapper={false} >
       <CheckupsStorageDetailsPageHeader configMap={configMap} jobs={jobMatches} />
       <Tabs
         onSelect={(_, tabIndex: number) => {
@@ -49,13 +48,13 @@ const CheckupsStorageDetailsPage = () => {
         activeKey={activeTabKey}
       >
         <Tab eventKey={0} title={<TabTitleText>{t('Details')}</TabTitleText>}>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection hasBodyWrapper={false} >
             <CheckupsStorageDetailsPageSection configMap={configMap} job={jobMatches?.[0]} />
           </PageSection>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection hasBodyWrapper={false} >
             <Divider />
           </PageSection>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection hasBodyWrapper={false} >
             <CheckupsDetailsPageHistory error={error} jobs={jobMatches} loading={loading} />
           </PageSection>
         </Tab>

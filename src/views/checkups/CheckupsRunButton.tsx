@@ -56,17 +56,15 @@ const CheckupsRunButton: FC = () => {
   );
 
   return (
-    <Button
+    <Button icon={<ListPageCreateDropdown items={createItems} onClick={onCreate}>
+        {t('Run checkup')}
+      </ListPageCreateDropdown>}
       className={classNames({
         'CheckupsRunButton--main': ALL_NAMESPACES_SESSION_KEY === namespace,
       })}
       isDisabled={ALL_NAMESPACES_SESSION_KEY === namespace}
       variant={ButtonVariant.plain}
-    >
-      <ListPageCreateDropdown items={createItems} onClick={onCreate}>
-        {t('Run checkup')}
-      </ListPageCreateDropdown>
-    </Button>
+     />
   );
 };
 

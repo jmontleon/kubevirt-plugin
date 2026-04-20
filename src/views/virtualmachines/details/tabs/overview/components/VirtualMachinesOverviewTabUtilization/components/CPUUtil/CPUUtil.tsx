@@ -10,7 +10,10 @@ import {
   PrometheusEndpoint,
   usePrometheusPoll,
 } from '@openshift-console/dynamic-plugin-sdk';
-import { ChartDonutUtilization, ChartLabel } from '@patternfly/react-charts';
+import {
+	ChartDonutUtilization,
+	ChartLabel
+} from '@patternfly/react-charts/victory';
 import useDuration from '@virtualmachines/details/tabs/metrics/hooks/useDuration';
 
 type CPUUtilProps = {

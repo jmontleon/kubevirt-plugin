@@ -31,9 +31,7 @@ const NetworkSelectHelperPopover: FC = () => {
       }
       headerContent={t('Network binding types')}
     >
-      <Button className={styles.formGroupLabelHelp} variant={ButtonVariant.plain}>
-        <HelpIcon />
-      </Button>
+      <Button icon={<HelpIcon />} className={styles.formGroupLabelHelp} variant={ButtonVariant.plain} />
     </Popover>
   );
 };
