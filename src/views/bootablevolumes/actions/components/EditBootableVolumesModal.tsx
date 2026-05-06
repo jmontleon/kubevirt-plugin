@@ -28,6 +28,7 @@ import {
   Grid,
   GridItem,
   PopoverPosition,
+  SelectList,
   SelectOption,
   TextArea,
 } from '@patternfly/react-core';
@@ -175,37 +176,41 @@ const EditBootableVolumesModal: FC<EditBootableVolumesModalProps> = ({
               }
             >
               <FormPFSelect onSelect={onInstanceTypeSelect} selected={instanceType}>
-                {Object.keys(InstanceTypeCategory)?.map((instanceTypeCategory) => {
-                  const { seriesLabel, title }: CategoryDetails =
-                    categoryDetailsMap[instanceTypeCategory];
-                  return (
-                    <SelectOption
-                      description={title}
-                      key={instanceTypeCategory}
-                      value={instanceTypeCategory}
-                    >
-                      {seriesLabel}
-                    </SelectOption>
-                  );
-                })}
+                <SelectList>
+                  {Object.keys(InstanceTypeCategory)?.map((instanceTypeCategory) => {
+                    const { seriesLabel, title }: CategoryDetails =
+                      categoryDetailsMap[instanceTypeCategory];
+                    return (
+                      <SelectOption
+                        description={title}
+                        key={instanceTypeCategory}
+                        value={instanceTypeCategory}
+                      >
+                        {seriesLabel}
+                      </SelectOption>
+                    );
+                  })}
+                </SelectList>
               </FormPFSelect>
             </FormGroup>
           </GridItem>
           <GridItem span={6}>
             <FormGroup label={t('Size')}>
               <FormPFSelect onSelect={onSizeSelect} selected={size}>
-                {instanceTypes?.map(({ cpus, label, memory }) => (
-                  <SelectOption
-                    description={t('{{cpus}} CPUs, {{memory}} Memory', {
-                      cpus,
-                      memory: readableSizeUnit(memory),
-                    })}
-                    key={label}
-                    value={label}
-                  >
-                    {label}
-                  </SelectOption>
-                ))}
+                <SelectList>
+                  {instanceTypes?.map(({ cpus, label, memory }) => (
+                    <SelectOption
+                      description={t('{{cpus}} CPUs, {{memory}} Memory', {
+                        cpus,
+                        memory: readableSizeUnit(memory),
+                      })}
+                      key={label}
+                      value={label}
+                    >
+                      {label}
+                    </SelectOption>
+                  ))}
+                </SelectList>
               </FormPFSelect>
             </FormGroup>
           </GridItem>

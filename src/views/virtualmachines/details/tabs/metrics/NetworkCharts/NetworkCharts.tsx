@@ -6,7 +6,7 @@ import { V1VirtualMachineInstance } from '@kubevirt-ui/kubevirt-api/kubevirt';
 import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
-import { SelectOption, Title } from '@patternfly/react-core';
+import { SelectList, SelectOption, Title } from '@patternfly/react-core';
 
 import { ALL_NETWORKS } from '../utils/constants';
 
@@ -44,21 +44,23 @@ const NetworkCharts: FC<NetworkChartsProps> = ({ vmi }) => {
         selected={selectedNetwork}
         toggleProps={{ className: 'network ul.pf-c-dropdown__menu' }}
       >
-        {interfacesNames?.map((nic) => (
-          <SelectOption
-            onClick={() => {
-              navigate(
-                `/k8s/ns/${getNamespace(vmi)}/${VirtualMachineModelRef}/${getName(
-                  vmi,
-                )}/metrics?network=${nic}`,
-              );
-            }}
-            key={nic}
-            value={nic}
-          >
-            {nic}
-          </SelectOption>
-        ))}
+        <SelectList>
+          {interfacesNames?.map((nic) => (
+            <SelectOption
+              onClick={() => {
+                navigate(
+                  `/k8s/ns/${getNamespace(vmi)}/${VirtualMachineModelRef}/${getName(
+                    vmi,
+                  )}/metrics?network=${nic}`,
+                );
+              }}
+              key={nic}
+              value={nic}
+            >
+              {nic}
+            </SelectOption>
+          ))}
+        </SelectList>
       </FormPFSelect>
       <NetworkChartsByNIC nic={selectedNetwork} vmi={vmi} />
     </div>

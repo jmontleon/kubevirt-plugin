@@ -9,6 +9,7 @@ import {
   Alert,
   AlertVariant,
   DescriptionList,
+  DescriptionListGroup,
   Divider,
   Skeleton,
   Split,
@@ -62,18 +63,20 @@ const GeneralInformation: FC<GeneralInformationProps> = ({
       <Divider orientation={{ default: 'vertical' }} />
       <SplitItem>
         <DescriptionList className="pf-c-description-list">
-          <VirtualMachineDescriptionItem
-            descriptionData={
-              loaded ? (
-                <ExternalLink href={operatorLink}>{updateChannel}</ExternalLink>
-              ) : (
-                <Skeleton />
-              )
-            }
-            bodyContent={t('The channel to track and receive the updates from.')}
-            descriptionHeader={t('Channel')}
-            isPopover
-          />
+          <DescriptionListGroup>
+            <VirtualMachineDescriptionItem
+              descriptionData={
+                loaded ? (
+                  <ExternalLink href={operatorLink}>{updateChannel}</ExternalLink>
+                ) : (
+                  <Skeleton />
+                )
+              }
+              bodyContent={t('The channel to track and receive the updates from.')}
+              descriptionHeader={t('Channel')}
+              isPopover
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </SplitItem>
       {!isEmpty(loadErrors) && loaded && (

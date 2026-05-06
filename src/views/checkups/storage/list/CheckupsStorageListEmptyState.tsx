@@ -14,8 +14,6 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   EmptyStateVariant,
 } from '@patternfly/react-core';
 import { StorageDomainIcon } from '@patternfly/react-icons';
@@ -45,12 +43,7 @@ const CheckupsStorageListEmptyState: FC<CheckupsStorageListEmptyStateProps> = ({
   const [isLoading, setIsLoading] = useState<boolean>();
 
   return (
-    <EmptyState variant={EmptyStateVariant.lg}>
-      <EmptyStateHeader
-        headingLevel="h4"
-        icon={<EmptyStateIcon icon={StorageDomainIcon} />}
-        titleText={<>{t('No storage checkups found')}</>}
-      />
+    <EmptyState variant={EmptyStateVariant.lg} headingLevel="h4" icon={StorageDomainIcon} titleText={<>{t('No storage checkups found')}</>}>
 
       <EmptyStateBody>
         {t('To get started, install permissions and then run a checkup')}

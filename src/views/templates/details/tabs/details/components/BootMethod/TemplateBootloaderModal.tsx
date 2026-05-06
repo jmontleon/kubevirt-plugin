@@ -12,7 +12,7 @@ import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template';
-import { Form, FormGroup, SelectOption } from '@patternfly/react-core';
+import { Form, FormGroup, SelectList, SelectOption } from '@patternfly/react-core';
 
 type TemplateBootloaderModalProps = {
   isOpen: boolean;
@@ -56,11 +56,13 @@ const TemplateBootloaderModal: FC<TemplateBootloaderModalProps> = ({
       <Form>
         <FormGroup fieldId="template-firmware-bootloader" label={t('Boot mode')}>
           <FormPFSelect onSelect={handleChange} selected={selectedFirmwareBootloader}>
-            {bootloaderOptions.map(({ description, title, value }) => (
-              <SelectOption description={description} key={value} value={value}>
-                {title}
-              </SelectOption>
-            ))}
+            <SelectList>
+              {bootloaderOptions.map(({ description, title, value }) => (
+                <SelectOption description={description} key={value} value={value}>
+                  {title}
+                </SelectOption>
+              ))}
+            </SelectList>
           </FormPFSelect>
         </FormGroup>
       </Form>

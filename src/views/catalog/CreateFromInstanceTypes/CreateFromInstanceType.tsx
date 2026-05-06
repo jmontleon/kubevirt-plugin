@@ -11,7 +11,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import useKubevirtUserSettings from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettings';
 import useBootableVolumes from '@kubevirt-utils/resources/bootableresources/hooks/useBootableVolumes';
 import { useActiveNamespace } from '@openshift-console/dynamic-plugin-sdk';
-import { Bullseye, Card, Divider, Grid, GridItem, List } from '@patternfly/react-core';
+import { Bullseye, Card, Divider, Grid, GridItem, List, ListItem } from '@patternfly/react-core';
 
 import AddBootableVolumeButton from './components/AddBootableVolumeButton/AddBootableVolumeButton';
 import BootableVolumeList from './components/BootableVolumeList/BootableVolumeList';
@@ -91,7 +91,9 @@ const CreateFromInstanceType: FC<CreateFromInstanceTypeProps> = ({ currentTab })
                 />
               </SectionListItem>
 
-              <Divider className="create-vm-instance-type-section__divider" />
+              <ListItem>
+                <Divider className="create-vm-instance-type-section__divider" />
+              </ListItem>
 
               <SectionListItem
                 headerText={t('Select InstanceType')}
@@ -103,7 +105,9 @@ const CreateFromInstanceType: FC<CreateFromInstanceTypeProps> = ({ currentTab })
                 />
               </SectionListItem>
 
-              <Divider className="create-vm-instance-type-section__divider" />
+              <ListItem>
+                <Divider className="create-vm-instance-type-section__divider" />
+              </ListItem>
 
               <SectionListItem
                 headerText={t('VirtualMachine details')}

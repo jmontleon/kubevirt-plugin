@@ -18,7 +18,13 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getInitialSSHDetails } from '@kubevirt-utils/resources/secret/utils';
 import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { DescriptionList, HelperText, HelperTextItem, SplitItem } from '@patternfly/react-core';
+import {
+  DescriptionList,
+  DescriptionListGroup,
+  HelperText,
+  HelperTextItem,
+  SplitItem,
+} from '@patternfly/react-core';
 
 import { useDrawerContext } from './hooks/useDrawerContext';
 
@@ -93,28 +99,30 @@ const AuthorizedSSHKey: FC<AuthorizedSSHKeyProps> = ({ authorizedSSHKey, namespa
   return (
     <SplitItem>
       <DescriptionList className="pf-c-description-list">
-        <VirtualMachineDescriptionItem
-          onEditClick={() =>
-            createModal((modalProps) => (
-              <SSHSecretModal
-                {...modalProps}
-                initialSSHSecretDetails={sshDetails}
-                namespace={namespace}
-                onSubmit={onSSHChange}
-              />
-            ))
-          }
-          descriptionData={sshDetails?.sshSecretName || t('Not configured')}
-          descriptionHeader={t('Public SSH key')}
-          isEdit
-        />
-        {!isEmpty(additionalSecretResource) && (
-          <HelperText>
-            <HelperTextItem hasIcon variant="warning">
-              {t('This key will override the SSH key secret set on the template')}
-            </HelperTextItem>
-          </HelperText>
-        )}
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            onEditClick={() =>
+              createModal((modalProps) => (
+                <SSHSecretModal
+                  {...modalProps}
+                  initialSSHSecretDetails={sshDetails}
+                  namespace={namespace}
+                  onSubmit={onSSHChange}
+                />
+              ))
+            }
+            descriptionData={sshDetails?.sshSecretName || t('Not configured')}
+            descriptionHeader={t('Public SSH key')}
+            isEdit
+          />
+          {!isEmpty(additionalSecretResource) && (
+            <HelperText>
+              <HelperTextItem variant="warning">
+                {t('This key will override the SSH key secret set on the template')}
+              </HelperTextItem>
+            </HelperText>
+          )}
+        </DescriptionListGroup>
       </DescriptionList>
     </SplitItem>
   );

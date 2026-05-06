@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom-v5-compat';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { ListPageHeader } from '@openshift-console/dynamic-plugin-sdk';
-import { Tab, Tabs, TabTitleText } from '@patternfly/react-core';
+import { Tab, Tabs, TabProps, TabTitleText } from '@patternfly/react-core';
 import { createURL } from '@virtualmachines/details/tabs/overview/utils/utils';
 
 import CheckupsNetworkList from './network/list/CheckupsNetworkList';
@@ -33,7 +33,7 @@ const CheckupsList: FC = () => {
         <CheckupsRunButton />
       </ListPageHeader>
       <Tabs
-        onSelect={(_, tabIndex: number | string) => {
+        onSelect={(_, tabIndex: TabProps['eventKey']) => {
           setActiveTabKey(tabIndex);
         }}
         activeKey={activeTabKey}

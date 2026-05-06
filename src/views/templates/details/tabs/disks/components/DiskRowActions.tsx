@@ -80,7 +80,7 @@ const DiskRowActions: FC<DiskRowActionsProps> = ({ diskName, isDisabled, onUpdat
     <Dropdown
       isOpen={isDropdownOpen}
       onOpenChange={(open: boolean) => setIsDropdownOpen(open)}
-      onSelect={() => setIsDropdownOpen(false)}
+      onSelect={(_event, _value) => setIsDropdownOpen(false)}
       popperProps={{ appendTo: getContentScrollableElement, position: 'right' }}
       toggle={KebabToggle({ id: 'toggle-id-disk', isDisabled, onClick: onToggle })}
     >

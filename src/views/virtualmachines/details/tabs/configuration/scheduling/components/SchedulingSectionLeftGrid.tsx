@@ -15,7 +15,7 @@ import TolerationsModal from '@kubevirt-utils/components/TolerationsModal/Tolera
 import VirtualMachineDescriptionItem from '@kubevirt-utils/components/VirtualMachineDescriptionItem/VirtualMachineDescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { k8sUpdate } from '@openshift-console/dynamic-plugin-sdk';
-import { DescriptionList, GridItem } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, GridItem } from '@patternfly/react-core';
 
 import Affinity from './Affinity';
 
@@ -55,70 +55,78 @@ const SchedulingSectionLeftGrid: FC<SchedulingSectionLeftGridProps> = ({
   return (
     <GridItem span={5}>
       <DescriptionList className="pf-c-description-list">
-        <VirtualMachineDescriptionItem
-          descriptionData={
-            <NodeSelectorDetailItem nodeSelector={vm?.spec?.template?.spec?.nodeSelector} />
-          }
-          onEditClick={() =>
-            createModal(({ isOpen, onClose }) => (
-              <NodeSelectorModal
-                isOpen={isOpen}
-                nodes={nodes}
-                nodesLoaded={nodesLoaded}
-                onClose={onClose}
-                onSubmit={onSubmit}
-                vm={vm}
-              />
-            ))
-          }
-          data-test-id="node-selector"
-          descriptionHeader={<SearchItem id="node-selector">{t('Node selector')}</SearchItem>}
-          isEdit={canUpdateVM}
-        />
-        <VirtualMachineDescriptionItem
-          onEditClick={() =>
-            createModal(({ isOpen, onClose }) => (
-              <TolerationsModal
-                isOpen={isOpen}
-                nodes={nodes}
-                nodesLoaded={nodesLoaded}
-                onClose={onClose}
-                onSubmit={onSubmit}
-                vm={vm}
-                vmi={vmi}
-              />
-            ))
-          }
-          data-test-id="tolerations"
-          descriptionData={<Tolerations vm={vm} />}
-          descriptionHeader={<SearchItem id="tolerations">{t('Tolerations')}</SearchItem>}
-          isEdit={canUpdateVM}
-        />
-        <VirtualMachineDescriptionItem
-          onEditClick={() =>
-            createModal(({ isOpen, onClose }) => (
-              <AffinityModal
-                isOpen={isOpen}
-                nodes={nodes}
-                nodesLoaded={nodesLoaded}
-                onClose={onClose}
-                onSubmit={onSubmit}
-                vm={vm}
-              />
-            ))
-          }
-          data-test-id="affinity-rules"
-          descriptionData={<Affinity vm={vm} />}
-          descriptionHeader={<SearchItem id="affinity">{t('Affinity rules')}</SearchItem>}
-          isEdit={canUpdateVM}
-        />
-        <VirtualMachineDescriptionItem
-          bodyContent={<DeschedulerPopover />}
-          data-test-id="descheduler"
-          descriptionData={<Descheduler vm={vm} />}
-          descriptionHeader={<SearchItem id="descheduler">{t('Descheduler')}</SearchItem>}
-          isPopover
-        />
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            descriptionData={
+              <NodeSelectorDetailItem nodeSelector={vm?.spec?.template?.spec?.nodeSelector} />
+            }
+            onEditClick={() =>
+              createModal(({ isOpen, onClose }) => (
+                <NodeSelectorModal
+                  isOpen={isOpen}
+                  nodes={nodes}
+                  nodesLoaded={nodesLoaded}
+                  onClose={onClose}
+                  onSubmit={onSubmit}
+                  vm={vm}
+                />
+              ))
+            }
+            data-test-id="node-selector"
+            descriptionHeader={<SearchItem id="node-selector">{t('Node selector')}</SearchItem>}
+            isEdit={canUpdateVM}
+          />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            onEditClick={() =>
+              createModal(({ isOpen, onClose }) => (
+                <TolerationsModal
+                  isOpen={isOpen}
+                  nodes={nodes}
+                  nodesLoaded={nodesLoaded}
+                  onClose={onClose}
+                  onSubmit={onSubmit}
+                  vm={vm}
+                  vmi={vmi}
+                />
+              ))
+            }
+            data-test-id="tolerations"
+            descriptionData={<Tolerations vm={vm} />}
+            descriptionHeader={<SearchItem id="tolerations">{t('Tolerations')}</SearchItem>}
+            isEdit={canUpdateVM}
+          />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            onEditClick={() =>
+              createModal(({ isOpen, onClose }) => (
+                <AffinityModal
+                  isOpen={isOpen}
+                  nodes={nodes}
+                  nodesLoaded={nodesLoaded}
+                  onClose={onClose}
+                  onSubmit={onSubmit}
+                  vm={vm}
+                />
+              ))
+            }
+            data-test-id="affinity-rules"
+            descriptionData={<Affinity vm={vm} />}
+            descriptionHeader={<SearchItem id="affinity">{t('Affinity rules')}</SearchItem>}
+            isEdit={canUpdateVM}
+          />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            bodyContent={<DeschedulerPopover />}
+            data-test-id="descheduler"
+            descriptionData={<Descheduler vm={vm} />}
+            descriptionHeader={<SearchItem id="descheduler">{t('Descheduler')}</SearchItem>}
+            isPopover
+          />
+        </DescriptionListGroup>
       </DescriptionList>
     </GridItem>
   );

@@ -7,13 +7,11 @@ import {
   Button,
   EmptyStateActions,
   EmptyStateBody,
-  EmptyStateIcon,
   Progress,
   Stack,
   StackItem,
   Title,
 } from '@patternfly/react-core';
-import { InProgressIcon } from '@patternfly/react-icons';
 
 import { UPLOAD_STATUS } from '../../utils/consts';
 import { UploadingStatusProps } from '../../utils/types';
@@ -23,7 +21,6 @@ const UploadingStatus: FC<UploadingStatusProps> = ({ onCancelClick, onSuccessCli
   const { t } = useKubevirtTranslation();
   return (
     <>
-      <EmptyStateIcon icon={InProgressIcon} />
       <Title headingLevel="h4" size="lg">
         {t('Uploading data to Persistent Volume Claim')}
       </Title>

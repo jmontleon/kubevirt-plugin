@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 
-import { SelectOption } from '@patternfly/react-core/deprecated';
+import { SelectOption } from '@patternfly/react-core';
 
 import { EnvironmentKind, MapKindToAbbr } from '../constants';
 import { EnvironmentOption } from '../utils';

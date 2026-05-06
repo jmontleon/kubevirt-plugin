@@ -3,7 +3,7 @@ import React, { ChangeEvent, Dispatch, FC, SetStateAction, useCallback } from 'r
 import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { BinaryUnit, toIECUnit } from '@kubevirt-utils/utils/units';
-import { NumberInput, SelectOption, Split, SplitItem } from '@patternfly/react-core';
+import { NumberInput, SelectList, SelectOption, Split, SplitItem } from '@patternfly/react-core';
 
 import { fromIECUnit } from '../../../MigrationPolicyEditModal/utils/utils';
 
@@ -54,11 +54,13 @@ const BandwidthInput: FC<BandwidthInputProps> = ({ setState, state }) => {
           selected={state?.unit}
           selectedLabel={toIECUnit(state?.unit)}
         >
-          {unitOptions.map((unitOption) => (
-            <SelectOption key={unitOption} value={unitOption}>
-              {toIECUnit(unitOption)}
-            </SelectOption>
-          ))}
+          <SelectList>
+            {unitOptions.map((unitOption) => (
+              <SelectOption key={unitOption} value={unitOption}>
+                {toIECUnit(unitOption)}
+              </SelectOption>
+            ))}
+          </SelectList>
         </FormPFSelect>
       </SplitItem>
     </Split>

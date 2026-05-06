@@ -24,7 +24,7 @@ import {
   isDefaultVariantTemplate,
 } from '@kubevirt-utils/resources/template/utils/selectors';
 import { getCPU, getDisks } from '@kubevirt-utils/resources/vm';
-import { Button, ButtonVariant, DescriptionList, ExpandableSection } from '@patternfly/react-core';
+import { Button, ButtonVariant, DescriptionList, DescriptionListGroup, ExpandableSection } from '@patternfly/react-core';
 import { ExternalLinkSquareAltIcon } from '@patternfly/react-icons';
 
 import { useDrawerContext } from './hooks/useDrawerContext';
@@ -56,74 +56,90 @@ export const TemplateInfoSection: FC = memo(() => {
       toggleText={t('Template info')}
     >
       <DescriptionList className="pf-c-description-list">
-        <VirtualMachineDescriptionItem
-          descriptionData={displayName}
-          descriptionHeader={t('Operating system')}
-        />
-        <VirtualMachineDescriptionItem
-          descriptionData={`${WORKLOADS_LABELS[workload] ?? t('Other')} ${
-            isDefaultTemplate && t('(default)')
-          }`}
-          descriptionHeader={t('Workload type')}
-        />
-        <VirtualMachineDescriptionItem
-          descriptionData={<TemplateExpandableDescription description={description} />}
-          descriptionHeader={t('Description')}
-        />
-        <VirtualMachineDescriptionItem
-          descriptionData={
-            documentationUrl ? (
-              <Button
-                icon={<ExternalLinkSquareAltIcon />}
-                iconPosition="right"
-                isInline
-                size="sm"
-                variant={ButtonVariant.link}
-              >
-                <a href={documentationUrl} rel="noopener noreferrer" target="_blank">
-                  {t('Refer to documentation')}
-                </a>
-              </Button>
-            ) : (
-              notAvailable
-            )
-          }
-          descriptionHeader={t('Documentation')}
-        />
-        <AdditionalResources template={template} />
-        <VirtualMachineDescriptionItem
-          bodyContent={
-            <CPUDescription
-              cpu={getCPU(vm)}
-              helperTextResource={CpuMemHelperTextResources.FutureVM}
-            />
-          }
-          onEditClick={() =>
-            createModal(({ isOpen, onClose }) => (
-              <CPUMemoryModal
-                isOpen={isOpen}
-                onClose={onClose}
-                onSubmit={updateVMCPUMemory(vmNamespace, setVM, setVM)}
-                templateNamespace={template?.metadata?.namespace}
-                vm={vm}
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            descriptionData={displayName}
+            descriptionHeader={t('Operating system')}
+          />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            descriptionData={`${WORKLOADS_LABELS[workload] ?? t('Other')} ${
+              isDefaultTemplate && t('(default)')
+            }`}
+            descriptionHeader={t('Workload type')}
+          />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            descriptionData={<TemplateExpandableDescription description={description} />}
+            descriptionHeader={t('Description')}
+          />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            descriptionData={
+              documentationUrl ? (
+                <Button
+                  icon={<ExternalLinkSquareAltIcon />}
+                  iconPosition="right"
+                  isInline
+                  size="sm"
+                  variant={ButtonVariant.link}
+                >
+                  <a href={documentationUrl} rel="noopener noreferrer" target="_blank">
+                    {t('Refer to documentation')}
+                  </a>
+                </Button>
+              ) : (
+                notAvailable
+              )
+            }
+            descriptionHeader={t('Documentation')}
+          />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <AdditionalResources template={template} />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            bodyContent={
+              <CPUDescription
+                cpu={getCPU(vm)}
+                helperTextResource={CpuMemHelperTextResources.FutureVM}
               />
-            ))
-          }
-          descriptionData={<CPUMemory vm={vm} />}
-          descriptionHeader={t('CPU | Memory')}
-          isEdit
-          isPopover
-        />
-        <VirtualMachineDescriptionItem
-          descriptionData={
-            <WizardOverviewNetworksTable interfaces={interfaces} networks={networks} />
-          }
-          descriptionHeader={t('Network interfaces ({{networks}})', { networks: networks?.length })}
-        />
-        <VirtualMachineDescriptionItem
-          descriptionData={<WizardOverviewDisksTable vm={vm} />}
-          descriptionHeader={t('Disks ({{disks}})', { disks: disks?.length })}
-        />
+            }
+            onEditClick={() =>
+              createModal(({ isOpen, onClose }) => (
+                <CPUMemoryModal
+                  isOpen={isOpen}
+                  onClose={onClose}
+                  onSubmit={updateVMCPUMemory(vmNamespace, setVM, setVM)}
+                  templateNamespace={template?.metadata?.namespace}
+                  vm={vm}
+                />
+              ))
+            }
+            descriptionData={<CPUMemory vm={vm} />}
+            descriptionHeader={t('CPU | Memory')}
+            isEdit
+            isPopover
+          />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            descriptionData={
+              <WizardOverviewNetworksTable interfaces={interfaces} networks={networks} />
+            }
+            descriptionHeader={t('Network interfaces ({{networks}})', { networks: networks?.length })}
+          />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            descriptionData={<WizardOverviewDisksTable vm={vm} />}
+            descriptionHeader={t('Disks ({{disks}})', { disks: disks?.length })}
+          />
+        </DescriptionListGroup>
       </DescriptionList>
     </ExpandableSection>
   );

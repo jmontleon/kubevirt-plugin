@@ -7,10 +7,10 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants';
 import {
   DescriptionList,
+  DescriptionListGroup,
   Grid,
   GridItem,
   PageSection,
-  PageSectionVariants,
   Stack,
   Title,
 } from '@patternfly/react-core';
@@ -30,7 +30,7 @@ const SSHTab: FC<ConfigurationInnerTabProps> = ({ vm, vmi }) => {
       pathsToHighlight={PATHS_TO_HIGHLIGHT.SCRIPTS_TAB}
       resource={vm}
     >
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="secondary">
         <Title headingLevel="h2">
           <SearchItem id="ssh">
             {t('SSH settings')} <LinuxLabel />
@@ -40,8 +40,12 @@ const SSHTab: FC<ConfigurationInnerTabProps> = ({ vm, vmi }) => {
           <GridItem>
             <Stack hasGutter>
               <DescriptionList className="pf-c-description-list">
-                <SSHTabSSHAccess vm={vm} vmi={vmi} />
-                <SSHTabAuthorizedSSHKey vm={vm} />
+                <DescriptionListGroup>
+                  <SSHTabSSHAccess vm={vm} vmi={vmi} />
+                </DescriptionListGroup>
+                <DescriptionListGroup>
+                  <SSHTabAuthorizedSSHKey vm={vm} />
+                </DescriptionListGroup>
               </DescriptionList>
             </Stack>
           </GridItem>

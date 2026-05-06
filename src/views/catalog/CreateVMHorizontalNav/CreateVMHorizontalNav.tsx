@@ -5,7 +5,7 @@ import CreateFromInstanceType from '@catalog/CreateFromInstanceTypes/CreateFromI
 import TemplatesCatalog from '@catalog/templatescatalog/TemplatesCatalog';
 import { ALL_NAMESPACES } from '@kubevirt-utils/hooks/constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Stack, StackItem, Tab, Tabs, Title } from '@patternfly/react-core';
+import { Stack, StackItem, Tab, TabProps, Tabs, Title } from '@patternfly/react-core';
 import { CatalogIcon, ImageIcon } from '@patternfly/react-icons';
 
 import CreateVMTabTitle from './components/CreateVMTabTitle/CreateVMTabTitle';
@@ -28,8 +28,8 @@ const CreateVMHorizontalNav: FC = () => {
     [params],
   );
 
-  const handleTabClick = (_event: MouseEvent, tabIndex: CREATE_VM_TAB) => {
-    setCurrentTab(tabIndex);
+  const handleTabClick = (_event: MouseEvent, tabIndex: TabProps['eventKey']) => {
+    setCurrentTab(tabIndex as CREATE_VM_TAB);
     navigate(`${catalogURL}${tabIndex}`);
   };
 

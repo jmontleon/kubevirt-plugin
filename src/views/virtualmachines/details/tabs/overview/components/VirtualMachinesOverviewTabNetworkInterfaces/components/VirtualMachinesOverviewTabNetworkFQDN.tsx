@@ -9,6 +9,7 @@ import {
   ClipboardCopy,
   ClipboardCopyVariant,
   DescriptionList,
+  DescriptionListGroup,
   Divider,
 } from '@patternfly/react-core';
 
@@ -29,20 +30,22 @@ const VirtualMachinesOverviewTabNetworkFQDN: FC<VirtualMachinesOverviewTabNetwor
     <>
       <Divider />
       <DescriptionList className="pf-c-description-list" isHorizontal>
-        <VirtualMachineDescriptionItem
-          descriptionData={
-            <ClipboardCopy
-              clickTip={t('Copied')}
-              hoverTip={t('Copy to clipboard')}
-              variant={ClipboardCopyVariant.inlineCompact}
-            >
-              {`${getName(vm) || getHostname(vm)}.headless.${getNamespace(vm)}.svc.cluster.local`}
-            </ClipboardCopy>
-          }
-          className="VirtualMachinesOverviewTabNetworkFQDN--main"
-          descriptionHeader={t('Internal FQDN')}
-          isPopover
-        />
+        <DescriptionListGroup>
+          <VirtualMachineDescriptionItem
+            descriptionData={
+              <ClipboardCopy
+                clickTip={t('Copied')}
+                hoverTip={t('Copy to clipboard')}
+                variant={ClipboardCopyVariant.inlineCompact}
+              >
+                {`${getName(vm) || getHostname(vm)}.headless.${getNamespace(vm)}.svc.cluster.local`}
+              </ClipboardCopy>
+            }
+            className="VirtualMachinesOverviewTabNetworkFQDN--main"
+            descriptionHeader={t('Internal FQDN')}
+            isPopover
+          />
+        </DescriptionListGroup>
       </DescriptionList>
     </>
   );

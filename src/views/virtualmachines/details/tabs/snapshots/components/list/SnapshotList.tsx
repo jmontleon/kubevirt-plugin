@@ -9,8 +9,6 @@ import {
 import {
   EmptyState,
   EmptyStateBody,
-  EmptyStateHeader,
-  EmptyStateIcon,
   EmptyStateVariant,
 } from '@patternfly/react-core';
 import { SearchIcon } from '@patternfly/react-icons';
@@ -45,12 +43,7 @@ const SnapshotsList: FC<SnapshotsListProps> = ({
       <VirtualizedTable
         NoDataEmptyMsg={() => (
           <>
-            <EmptyState variant={EmptyStateVariant.xs}>
-              <EmptyStateHeader
-                icon={
-                  <EmptyStateIcon className="snapshots-list__empty-state-icon" icon={SearchIcon} />
-                }
-              />
+            <EmptyState variant={EmptyStateVariant.xs} icon={SearchIcon}>
               <EmptyStateBody>{t('No snapshots found')}</EmptyStateBody>
             </EmptyState>
           </>

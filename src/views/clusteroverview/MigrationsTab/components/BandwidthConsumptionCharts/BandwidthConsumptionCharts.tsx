@@ -58,7 +58,7 @@ const BandwidthConsumptionCharts: React.FC<BandwidthConsumptionChartsProps> = ({
       ) : (
         <Bullseye>
           <HelperText>
-            <HelperTextItem isDynamic variant="warning">
+            <HelperTextItem variant="warning">
               {t('No Datapoints found')}
             </HelperTextItem>
           </HelperText>

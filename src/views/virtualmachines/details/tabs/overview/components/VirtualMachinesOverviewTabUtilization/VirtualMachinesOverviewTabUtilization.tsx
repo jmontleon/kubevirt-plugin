@@ -42,25 +42,23 @@ const VirtualMachinesOverviewTabUtilization: FC<VirtualMachinesOverviewTabUtiliz
 
   return (
     <Card className="VirtualMachinesOverviewTabUtilization--main">
-      <div className="title">
-        <CardTitle className="text-muted">
-          <DescriptionListTermHelpText>
-            <Popover
-              bodyContent={
-                <Trans ns="plugin__kubevirt-plugin" t={t}>
-                  <div>Donuts chart represent current values.</div>
-                  <div>Sparkline charts represent data over time</div>
-                </Trans>
-              }
-              position={PopoverPosition?.right}
-            >
-              <DescriptionListTermHelpTextButton>
-                {t('Utilization')}
-              </DescriptionListTermHelpTextButton>
-            </Popover>
-          </DescriptionListTermHelpText>
-        </CardTitle>
-      </div>
+      <CardTitle className="title text-muted">
+        <DescriptionListTermHelpText>
+          <Popover
+            bodyContent={
+              <Trans ns="plugin__kubevirt-plugin" t={t}>
+                <div>Donuts chart represent current values.</div>
+                <div>Sparkline charts represent data over time</div>
+              </Trans>
+            }
+            position={PopoverPosition?.right}
+          >
+            <DescriptionListTermHelpTextButton>
+              {t('Utilization')}
+            </DescriptionListTermHelpTextButton>
+          </Popover>
+        </DescriptionListTermHelpText>
+      </CardTitle>
       <Divider />
       <CardBody isFilled>
         <ComponentReady isReady={isRunning(vm)} text={t('VirtualMachine is not running')}>

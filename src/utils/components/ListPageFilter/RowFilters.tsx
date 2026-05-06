@@ -7,8 +7,9 @@ import {
   Badge,
   Icon,
   SelectGroup,
+  SelectList,
   SelectOption,
-  ToolbarChip,
+  ToolbarLabel,
   ToolbarFilter,
   ToolbarItem,
 } from '@patternfly/react-core';
@@ -47,28 +48,29 @@ const RowFilters: FC<RowFiltersProps> = ({
   if (isEmpty(rowFilters)) return null;
 
   return (
-    <ToolbarItem>
+    <>
       {Object.keys(filters).reduce(
         (acc, key) => (
           <ToolbarFilter
-            chipGroupCollapsedText={t('{{numRemaining}} more', {
+            labelGroupCollapsedText={t('{{numRemaining}} more', {
               numRemaining: '${remaining}',
             })}
-            chips={intersection(selectedRowFilters, filters[key]).map((item) => {
+            labels={intersection(selectedRowFilters, filters[key]).map((item) => {
               return {
                 key: item,
                 node: filtersNameMap[item],
               };
             })}
             categoryName={key}
-            chipGroupExpandedText={t('Show less')}
-            deleteChip={(filter, chip: ToolbarChip) => updateRowFilterSelected([chip.key])}
-            deleteChipGroup={() => clearAllRowFilter(key)}
+            labelGroupExpandedText={t('Show less')}
+            deleteLabel={(filter, chip: ToolbarLabel) => updateRowFilterSelected([chip.key])}
+            deleteLabelGroup={() => clearAllRowFilter(key)}
             key={key}
           >
             {acc}
           </ToolbarFilter>
         ),
+        <ToolbarItem>
         <div data-test-id="filter-dropdown-toggle">
           <FormPFSelect
             toggleProps={{
@@ -85,6 +87,7 @@ const RowFilters: FC<RowFiltersProps> = ({
           >
             {generatedRowFilters.map((rowFilter) => (
               <SelectGroup key={rowFilter.filterGroupName} label={rowFilter.filterGroupName}>
+                <SelectList>
                 {rowFilter.items?.map?.((item) =>
                   item.hideIfEmpty && (item.count === 0 || item.count === '0') ? (
                     <></>
@@ -103,12 +106,14 @@ const RowFilters: FC<RowFiltersProps> = ({
                     </SelectOption>
                   ),
                 )}
+                </SelectList>
               </SelectGroup>
             ))}
           </FormPFSelect>
-        </div>,
+        </div>
+        </ToolbarItem>,
       )}
-    </ToolbarItem>
+    </>
   );
 };
 

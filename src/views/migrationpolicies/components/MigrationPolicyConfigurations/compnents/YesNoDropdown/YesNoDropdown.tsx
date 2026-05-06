@@ -2,7 +2,7 @@ import React, { Dispatch, FC, SetStateAction } from 'react';
 
 import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { SelectOption } from '@patternfly/react-core';
+import { SelectList, SelectOption } from '@patternfly/react-core';
 
 import { getBooleanText } from '../../../../utils/utils';
 
@@ -16,12 +16,14 @@ const YesNoDropdown: FC<YesNoDropdownProps> = ({ setState, state }) => {
 
   return (
     <FormPFSelect popperProps={{ width: '141px' }} selected={getBooleanText(state)}>
-      <SelectOption key="yes-opt" onClick={() => setState(true)} value={t('Yes')}>
-        {t('Yes')}
-      </SelectOption>
-      <SelectOption key="no-opt" onClick={() => setState(false)} value={t('No')}>
-        {t('No')}
-      </SelectOption>
+      <SelectList>
+        <SelectOption key="yes-opt" onClick={() => setState(true)} value={t('Yes')}>
+          {t('Yes')}
+        </SelectOption>
+        <SelectOption key="no-opt" onClick={() => setState(false)} value={t('No')}>
+          {t('No')}
+        </SelectOption>
+      </SelectList>
     </FormPFSelect>
   );
 };

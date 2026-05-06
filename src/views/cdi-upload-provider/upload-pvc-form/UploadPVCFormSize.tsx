@@ -2,7 +2,7 @@ import React, { MouseEvent, ReactEventHandler } from 'react';
 
 import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { NumberInput, SelectOption, Split } from '@patternfly/react-core';
+import { NumberInput, SelectList, SelectOption, Split } from '@patternfly/react-core';
 
 import { dropdownUnits } from '../utils/consts';
 
@@ -64,11 +64,13 @@ const UploadPVCFormSize = ({
           selected={requestSizeUnit}
           selectedLabel={dropdownUnits[requestSizeUnit]}
         >
-          {Object.entries(dropdownUnits)?.map(([value, label]) => (
-            <SelectOption key={value} value={value}>
-              {label}
-            </SelectOption>
-          ))}
+          <SelectList>
+            {Object.entries(dropdownUnits)?.map(([value, label]) => (
+              <SelectOption key={value} value={value}>
+                {label}
+              </SelectOption>
+            ))}
+          </SelectList>
         </FormPFSelect>
       </Split>
       <p className="help-block" id="request-size-help">

@@ -6,7 +6,7 @@ import {
   SetTopConsumerData,
   TopConsumersData,
 } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/types';
-import { Card, SelectOption } from '@patternfly/react-core';
+import { Card, SelectList, SelectOption } from '@patternfly/react-core';
 
 import { TopConsumerMetric } from './topConsumerMetric';
 import { TopConsumersChartList } from './TopConsumersChartList';
@@ -65,11 +65,13 @@ const TopConsumerCard: FC<TopConsumersMetricCard> = ({
             selected={t(TopConsumerMetric.fromString(metricKey)?.getDropdownLabel())}
             toggleProps={{ id: 'kv-top-consumers-card-metric-select' }}
           >
-            {TopConsumerMetric.getAll().map((metric) => (
-              <SelectOption key={metric?.getValue()} value={t(metric?.getDropdownLabel())}>
-                {t(metric?.getDropdownLabel())}
-              </SelectOption>
-            ))}
+            <SelectList>
+              {TopConsumerMetric.getAll().map((metric) => (
+                <SelectOption key={metric?.getValue()} value={t(metric?.getDropdownLabel())}>
+                  {t(metric?.getDropdownLabel())}
+                </SelectOption>
+              ))}
+            </SelectList>
           </FormPFSelect>
         </div>
         <div className="kv-top-consumer-card__scope-select">
@@ -78,11 +80,13 @@ const TopConsumerCard: FC<TopConsumersMetricCard> = ({
             selected={t(TopConsumerScope.fromString(scopeKey)?.getDropdownLabel())}
             toggleProps={{ id: 'kv-top-consumers-card-scope-select' }}
           >
-            {TopConsumerScope.getAll().map((scope) => (
-              <SelectOption key={scope?.getValue()} value={t(scope?.getDropdownLabel())}>
-                {t(scope?.getDropdownLabel())}
-              </SelectOption>
-            ))}
+            <SelectList>
+              {TopConsumerScope.getAll().map((scope) => (
+                <SelectOption key={scope?.getValue()} value={t(scope?.getDropdownLabel())}>
+                  {t(scope?.getDropdownLabel())}
+                </SelectOption>
+              ))}
+            </SelectList>
           </FormPFSelect>
         </div>
       </div>

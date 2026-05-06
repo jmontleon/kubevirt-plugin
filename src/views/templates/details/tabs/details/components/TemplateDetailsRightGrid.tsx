@@ -17,7 +17,7 @@ import {
 } from '@kubevirt-utils/resources/template';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { k8sUpdate } from '@openshift-console/dynamic-plugin-sdk';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import useEditTemplateAccessReview from '../../../hooks/useIsTemplateEditable';
 
@@ -40,27 +40,39 @@ const TemplateDetailsRightGrid: React.FC<TemplateDetailsGridProps> = ({ template
 
   return (
     <DescriptionList className="pf-c-description-list">
-      <BootOrderItem template={template} />
-      <BootSource template={template} />
-      <VirtualMachineDescriptionItem
-        descriptionData={providerContent}
-        descriptionHeader={t('Provider')}
-      />
-      <VirtualMachineDescriptionItem
-        descriptionData={getTemplateSupportLevel(template) || NO_DATA_DASH}
-        descriptionHeader={t('Support')}
-      />
-      <VirtualMachineDescriptionItem
-        descriptionData={
-          <HardwareDevices
-            canEdit={isTemplateEditable}
-            onSubmit={onSubmit}
-            vm={getTemplateVirtualMachineObject(template)}
-          />
-        }
-        descriptionHeader={t('Hardware devices')}
-      />
-      <AdditionalResources template={template} />
+      <DescriptionListGroup>
+        <BootOrderItem template={template} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <BootSource template={template} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <VirtualMachineDescriptionItem
+          descriptionData={providerContent}
+          descriptionHeader={t('Provider')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <VirtualMachineDescriptionItem
+          descriptionData={getTemplateSupportLevel(template) || NO_DATA_DASH}
+          descriptionHeader={t('Support')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <VirtualMachineDescriptionItem
+          descriptionData={
+            <HardwareDevices
+              canEdit={isTemplateEditable}
+              onSubmit={onSubmit}
+              vm={getTemplateVirtualMachineObject(template)}
+            />
+          }
+          descriptionHeader={t('Hardware devices')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <AdditionalResources template={template} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

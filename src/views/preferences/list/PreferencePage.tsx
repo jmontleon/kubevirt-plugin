@@ -14,7 +14,7 @@ import useUserPreferences from '@kubevirt-utils/hooks/useUserPreferences';
 import { ListPageProps } from '@kubevirt-utils/utils/types';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { ListPageHeader } from '@openshift-console/dynamic-plugin-sdk';
-import { Tab, Tabs, TabTitleText } from '@patternfly/react-core';
+import { Tab, TabProps, Tabs, TabTitleText } from '@patternfly/react-core';
 
 import PreferenceCreateButton from './components/PreferenceCreateButton';
 import ClusterPreferenceList from './ClusterPreferenceList';
@@ -78,7 +78,7 @@ const PreferencePage: FC<ListPageProps> = (props) => {
         </ListPageHeader>
       </div>
       <Tabs
-        onSelect={(_, tabIndex: number | string) => {
+        onSelect={(_, tabIndex: TabProps['eventKey']) => {
           navigate(
             tabIndex === 0
               ? `/k8s/cluster/${VirtualMachineClusterPreferenceModelRef}`

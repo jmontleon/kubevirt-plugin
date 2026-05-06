@@ -12,8 +12,8 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants';
 import {
   DescriptionList,
+  DescriptionListGroup,
   PageSection,
-  PageSectionVariants,
   pluralize,
 } from '@patternfly/react-core';
 
@@ -26,7 +26,7 @@ const WizardMetadataTab: WizardTab = ({ loaded, updateVM, vm }) => {
   const { createModal } = useModal();
 
   return (
-    <PageSection className="wizard-metadata-tab" variant={PageSectionVariants.light}>
+    <PageSection className="wizard-metadata-tab" variant="secondary">
       <SidebarEditor
         onResourceUpdate={(newVM) => updateVM(newVM)}
         pathsToHighlight={PATHS_TO_HIGHLIGHT.DETAILS_TAB}
@@ -40,6 +40,7 @@ const WizardMetadataTab: WizardTab = ({ loaded, updateVM, vm }) => {
                 'wizard-metadata-tab__description-list',
               )}
             >
+              <DescriptionListGroup>
               <WizardDescriptionItem
                 description={
                   <MetadataLabels labels={resource?.metadata?.labels} model={VirtualMachineModel} />
@@ -101,6 +102,7 @@ const WizardMetadataTab: WizardTab = ({ loaded, updateVM, vm }) => {
                 testId="wizard-metadata-annotations"
                 title={t('Annotations')}
               />
+              </DescriptionListGroup>
             </DescriptionList>
           </>
         )}

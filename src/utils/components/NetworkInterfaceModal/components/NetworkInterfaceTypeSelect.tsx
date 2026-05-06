@@ -4,7 +4,7 @@ import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/
 import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { interfacesTypes } from '@kubevirt-utils/resources/vm/utils/network/constants';
-import { FormGroup, SelectOption } from '@patternfly/react-core';
+import { FormGroup, SelectList, SelectOption } from '@patternfly/react-core';
 
 import { networkNameStartWithPod } from '../utils/helpers';
 
@@ -71,18 +71,20 @@ const NetworkInterfaceTypeSelect: FC<NetworkInterfaceTypeSelectProps> = ({
           selected={interfaceType}
           toggleProps={{ isFullWidth: true }}
         >
-          {Object.values(interfaceTypeOptions)
-            ?.filter(({ allowOption }) => allowOption)
-            ?.map(({ description, id, name }) => (
-              <SelectOption
-                data-test-id={`network-interface-type-select-${id}`}
-                description={description}
-                key={id}
-                value={id}
-              >
-                {name}
-              </SelectOption>
-            ))}
+          <SelectList>
+            {Object.values(interfaceTypeOptions)
+              ?.filter(({ allowOption }) => allowOption)
+              ?.map(({ description, id, name }) => (
+                <SelectOption
+                  data-test-id={`network-interface-type-select-${id}`}
+                  description={description}
+                  key={id}
+                  value={id}
+                >
+                  {name}
+                </SelectOption>
+              ))}
+          </SelectList>
         </FormPFSelect>
         <FormGroupHelperText>
           {showTypeHelperText && t('Hot plug is enabled only for "Bridge" and "SR-IOV" types')}

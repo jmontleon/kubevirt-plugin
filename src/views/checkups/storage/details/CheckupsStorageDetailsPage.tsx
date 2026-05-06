@@ -8,7 +8,6 @@ import {
   Bullseye,
   Divider,
   PageSection,
-  PageSectionVariants,
   Tab,
   Tabs,
   TabTitleText,
@@ -27,7 +26,7 @@ const CheckupsStorageDetailsPage = () => {
   const { vmName } = useParams<{ vmName: string }>();
   const { t } = useKubevirtTranslation();
   const { configMaps, error, jobs, loading } = useCheckupsStorageData();
-  const [activeTabKey, setActiveTabKey] = useState<number>(0);
+  const [activeTabKey, setActiveTabKey] = useState<number | string>(0);
 
   const configMap = configMaps.find((cm) => cm.metadata.name === vmName);
   const jobMatches = getJobByName(jobs, configMap?.metadata?.name);
@@ -40,22 +39,22 @@ const CheckupsStorageDetailsPage = () => {
     );
 
   return (
-    <PageSection variant={PageSectionVariants.light}>
+    <PageSection variant="secondary">
       <CheckupsStorageDetailsPageHeader configMap={configMap} jobs={jobMatches} />
       <Tabs
-        onSelect={(_, tabIndex: number) => {
+        onSelect={(_, tabIndex: number | string) => {
           setActiveTabKey(tabIndex);
         }}
         activeKey={activeTabKey}
       >
         <Tab eventKey={0} title={<TabTitleText>{t('Details')}</TabTitleText>}>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection variant="secondary">
             <CheckupsStorageDetailsPageSection configMap={configMap} job={jobMatches?.[0]} />
           </PageSection>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection variant="secondary">
             <Divider />
           </PageSection>
-          <PageSection variant={PageSectionVariants.light}>
+          <PageSection variant="secondary">
             <CheckupsDetailsPageHistory error={error} jobs={jobMatches} loading={loading} />
           </PageSection>
         </Tab>

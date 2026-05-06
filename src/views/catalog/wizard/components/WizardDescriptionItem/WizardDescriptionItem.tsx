@@ -109,7 +109,7 @@ export const WizardDescriptionItem: FC<WizardDescriptionItemProps> = React.memo(
                   variant="link"
                 >
                   {t('Edit')}
-                  <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
+                  <PencilAltIcon className="co-icon-space-l pf-v6-c-button-icon--plain" />
                 </Button>
               </FlexItem>
             )}
@@ -127,15 +127,13 @@ export const WizardDescriptionItem: FC<WizardDescriptionItemProps> = React.memo(
               variant="link"
             >
               {description ?? <span className="text-muted">{t('Not available')}</span>}
-              <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
+              <PencilAltIcon className="co-icon-space-l pf-v6-c-button-icon--plain" />
             </Button>
           </DescriptionListDescription>
         ) : (
-          <div data-test-id={testId}>
-            <DescriptionListDescription className="pf-c-description-list__description">
-              {description ?? <span className="text-muted">{t('Not available')}</span>}
-            </DescriptionListDescription>
-          </div>
+          <DescriptionListDescription className="pf-c-description-list__description" data-test-id={testId}>
+            {description ?? <span className="text-muted">{t('Not available')}</span>}
+          </DescriptionListDescription>
         )}
       </DescriptionListGroup>
     );

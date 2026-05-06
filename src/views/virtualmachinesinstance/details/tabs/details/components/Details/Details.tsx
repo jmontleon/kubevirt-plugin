@@ -10,7 +10,14 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getMachineType } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
-import { DescriptionList, Grid, GridItem, Icon, Title } from '@patternfly/react-core';
+import {
+  DescriptionList,
+  DescriptionListGroup,
+  Grid,
+  GridItem,
+  Icon,
+  Title,
+} from '@patternfly/react-core';
 import { LinkIcon } from '@patternfly/react-icons';
 
 import VirtualMachinesInstancesStatus from '../../../../../components/VirtualMachinesInstancesStatus';
@@ -61,82 +68,122 @@ const Details: React.FC<DetailsProps> = ({ pathname, vmi }) => {
       <Grid hasGutter>
         <GridItem span={5}>
           <DescriptionList className="pf-c-description-list">
-            <Name name={vmi?.metadata?.name} />
-            <Namespace namespace={vmi?.metadata?.namespace} />
-            <Labels vmi={vmi} />
-            <Annotations vmi={vmi} />
-            <Description vmi={vmi} />
-            <OperatingSystem
-              guestAgentData={guestAgentData}
-              loadedGuestAgent={loadedGuestAgent}
-              vmi={vmi}
-            />
-            <CPUMemory vmi={vmi} />
-            <VirtualMachineDescriptionItem
-              bodyContent={t('The QEMU machine type.')}
-              descriptionData={getMachineType(vm) || NO_DATA_DASH}
-              descriptionHeader={t('Machine type')}
-              isPopover
-            />
-            <CreateAt timestamp={vmi?.metadata?.creationTimestamp} />
-            <OwnerDetailsItem obj={vmi} />
+            <DescriptionListGroup>
+              <Name name={vmi?.metadata?.name} />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <Namespace namespace={vmi?.metadata?.namespace} />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <Labels vmi={vmi} />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <Annotations vmi={vmi} />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <Description vmi={vmi} />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <OperatingSystem
+                guestAgentData={guestAgentData}
+                loadedGuestAgent={loadedGuestAgent}
+                vmi={vmi}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <CPUMemory vmi={vmi} />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <VirtualMachineDescriptionItem
+                bodyContent={t('The QEMU machine type.')}
+                descriptionData={getMachineType(vm) || NO_DATA_DASH}
+                descriptionHeader={t('Machine type')}
+                isPopover
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <CreateAt timestamp={vmi?.metadata?.creationTimestamp} />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <OwnerDetailsItem obj={vmi} />
+            </DescriptionListGroup>
           </DescriptionList>
         </GridItem>
         <GridItem span={1}></GridItem>
         <GridItem span={5}>
           <DescriptionList className="pf-c-description-list">
-            <VirtualMachineDescriptionItem
-              descriptionData={<VirtualMachinesInstancesStatus status={vmi?.status?.phase} />}
-              descriptionHeader={t('Status')}
-            />
-            <VirtualMachineDescriptionItem
-              descriptionData={<Pods vmi={vmi} />}
-              descriptionHeader={t('Pod')}
-            />
-            <VirtualMachineDescriptionItem
-              descriptionData={
-                <BootOrder
-                  disks={vmi?.spec?.domain?.devices?.disks}
-                  interfaces={vmi?.spec?.domain?.devices?.interfaces}
-                />
-              }
-              descriptionHeader={t('Boot order')}
-            />
-            <VirtualMachineDescriptionItem
-              descriptionData={<IP vmi={vmi} />}
-              descriptionHeader={t('IP address')}
-            />
-            <VirtualMachineDescriptionItem
-              descriptionData={<Hostname guestAgentData={guestAgentData} />}
-              descriptionHeader={'Hostname'}
-            />
-            <VirtualMachineDescriptionItem
-              descriptionData={<Timezone guestAgentData={guestAgentData} />}
-              descriptionHeader={t('Time zone')}
-            />
-            <VirtualMachineDescriptionItem
-              descriptionData={<Node nodeName={vmi?.status?.nodeName} />}
-              descriptionHeader={t('Node')}
-            />
-            <VirtualMachineDescriptionItem
-              descriptionData={<WorkloadProfile annotations={vmi?.metadata?.annotations} />}
-              descriptionHeader={t('Workload profile')}
-            />
-            <VirtualMachineDescriptionItem
-              descriptionData={
-                <SSHAccess
-                  sshService={sshService}
-                  sshServiceLoaded={sshServiceLoaded}
-                  vm={vm}
-                  vmi={vmi}
-                />
-              }
-              descriptionHeader={t('SSH access')}
-            />
-            <VirtualMachineDescriptionItem
-              descriptionData={<HardwareDevices devices={vmi?.spec?.domain?.devices} />}
-              descriptionHeader={t('Hardware devices')}
-            />
+            <DescriptionListGroup>
+              <VirtualMachineDescriptionItem
+                descriptionData={<VirtualMachinesInstancesStatus status={vmi?.status?.phase} />}
+                descriptionHeader={t('Status')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <VirtualMachineDescriptionItem
+                descriptionData={<Pods vmi={vmi} />}
+                descriptionHeader={t('Pod')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <VirtualMachineDescriptionItem
+                descriptionData={
+                  <BootOrder
+                    disks={vmi?.spec?.domain?.devices?.disks}
+                    interfaces={vmi?.spec?.domain?.devices?.interfaces}
+                  />
+                }
+                descriptionHeader={t('Boot order')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <VirtualMachineDescriptionItem
+                descriptionData={<IP vmi={vmi} />}
+                descriptionHeader={t('IP address')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <VirtualMachineDescriptionItem
+                descriptionData={<Hostname guestAgentData={guestAgentData} />}
+                descriptionHeader={'Hostname'}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <VirtualMachineDescriptionItem
+                descriptionData={<Timezone guestAgentData={guestAgentData} />}
+                descriptionHeader={t('Time zone')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <VirtualMachineDescriptionItem
+                descriptionData={<Node nodeName={vmi?.status?.nodeName} />}
+                descriptionHeader={t('Node')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <VirtualMachineDescriptionItem
+                descriptionData={<WorkloadProfile annotations={vmi?.metadata?.annotations} />}
+                descriptionHeader={t('Workload profile')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <VirtualMachineDescriptionItem
+                descriptionData={
+                  <SSHAccess
+                    sshService={sshService}
+                    sshServiceLoaded={sshServiceLoaded}
+                    vm={vm}
+                    vmi={vmi}
+                  />
+                }
+                descriptionHeader={t('SSH access')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <VirtualMachineDescriptionItem
+                descriptionData={<HardwareDevices devices={vmi?.spec?.domain?.devices} />}
+                descriptionHeader={t('Hardware devices')}
+              />
+            </DescriptionListGroup>
           </DescriptionList>
         </GridItem>
       </Grid>

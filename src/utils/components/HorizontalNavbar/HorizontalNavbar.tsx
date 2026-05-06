@@ -5,7 +5,7 @@ import { VirtualMachineModel } from 'src/views/dashboard-extensions/utils';
 
 import { V1VirtualMachine } from '@kubevirt-ui/kubevirt-api/kubevirt';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { Nav, NavList } from '@patternfly/react-core';
+import { Nav, NavItem, NavList } from '@patternfly/react-core';
 
 import StateHandler from '../StateHandler/StateHandler';
 
@@ -59,18 +59,22 @@ const HorizontalNavbar: FC<HorizontalNavbarProps> = ({
             if (item?.isHidden) return null;
 
             return (
-              <NavLink
-                className={classNames('horizontal-nav-bar__menu-item', {
-                  active: activeItem === item.name.toLowerCase(),
-                })}
-                data-test-id={`horizontal-link-${item.name}`}
-                id={`horizontal-pageHeader-${item.name}`}
+              <NavItem
+                isActive={activeItem === item.name.toLowerCase()}
                 key={item.name}
                 onClick={() => setActiveItem(item.name.toLowerCase())}
-                to={trimLastHistoryPath(location, paths) + item.href}
               >
-                {item.name}
-              </NavLink>
+                <NavLink
+                  className={classNames('horizontal-nav-bar__menu-item', {
+                    active: activeItem === item.name.toLowerCase(),
+                  })}
+                  data-test-id={`horizontal-link-${item.name}`}
+                  id={`horizontal-pageHeader-${item.name}`}
+                  to={trimLastHistoryPath(location, paths) + item.href}
+                >
+                  {item.name}
+                </NavLink>
+              </NavItem>
             );
           })}
         </NavList>

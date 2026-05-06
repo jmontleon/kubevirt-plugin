@@ -94,7 +94,7 @@ const NetworkInterfaceActions: FC<NetworkInterfaceActionsProps> = ({
       })}
       isOpen={isDropdownOpen}
       onOpenChange={(open: boolean) => setIsDropdownOpen(open)}
-      onSelect={() => setIsDropdownOpen(false)}
+      onSelect={(_event, _value) => setIsDropdownOpen(false)}
       popperProps={{ position: 'right' }}
     >
       <DropdownList>

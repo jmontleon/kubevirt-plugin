@@ -10,6 +10,7 @@ import {
   RowFilter,
 } from '@openshift-console/dynamic-plugin-sdk';
 import {
+  SelectList,
   SelectOption,
   Toolbar,
   ToolbarContent,
@@ -150,40 +151,42 @@ const ListPageFilter: FC<ListPageFilterProps> = ({
             updateRowFilterSelected={updateRowFilterSelected}
           />
           {filterDropdownKeys.length !== 0 && (
-            <ToolbarItem className="co-filter-search--full-width">
+            <>
               <ToolbarFilter
-                deleteChip={(category, chip: string) => {
+                deleteLabel={(category, chip: string) => {
                   const newLabels = textFilters?.labels?.filter((label) => label !== chip);
                   applyTextFilters(STATIC_SEARCH_FILTERS.labels, newLabels.join(','));
                 }}
-                deleteChipGroup={() => {
+                deleteLabelGroup={() => {
                   applyTextFilters(STATIC_SEARCH_FILTERS.labels);
                 }}
                 categoryName={STATIC_SEARCH_FILTERS_LABELS.labels}
-                chips={textFilters.labels ?? []}
+                labels={textFilters.labels ?? []}
               >
-                {searchFilters.map((filter) => (
-                  <ToolbarFilter
-                    deleteChip={() => {
-                      applyTextFilters(filter.type);
-                      searchType === filter.type && setSearchInputText('');
-                    }}
-                    categoryName={filter.filterGroupName}
-                    chips={textFilters[filter.type] ? [textFilters[filter.type]] : []}
-                    key={filter.type}
-                  >
-                    <></>
-                  </ToolbarFilter>
-                ))}
-
+                <></>
+              </ToolbarFilter>
+              {searchFilters.map((filter) => (
                 <ToolbarFilter
-                  deleteChip={() => {
-                    applyTextFilters('name');
-                    searchType === STATIC_SEARCH_FILTERS.name && setSearchInputText('');
+                  deleteLabel={() => {
+                    applyTextFilters(filter.type);
+                    searchType === filter.type && setSearchInputText('');
                   }}
-                  categoryName={t('Name')}
-                  chips={textFilters.name ? [textFilters.name] : []}
+                  categoryName={filter.filterGroupName}
+                  labels={textFilters[filter.type] ? [textFilters[filter.type]] : []}
+                  key={filter.type}
                 >
+                  <></>
+                </ToolbarFilter>
+              ))}
+              <ToolbarFilter
+                deleteLabel={() => {
+                  applyTextFilters('name');
+                  searchType === STATIC_SEARCH_FILTERS.name && setSearchInputText('');
+                }}
+                categoryName={t('Name')}
+                labels={textFilters.name ? [textFilters.name] : []}
+              >
+                <ToolbarItem className="co-filter-search--full-width">
                   <div className="pf-c-input-group co-filter-group">
                     {filterDropdownKeys.length > 1 && (
                       <FormPFSelect
@@ -191,11 +194,13 @@ const ListPageFilter: FC<ListPageFilterProps> = ({
                         selected={searchType}
                         selectedLabel={filterDropdownItems?.[searchType]}
                       >
-                        {filterDropdownKeys.map((key) => (
-                          <SelectOption key={key} value={key}>
-                            {filterDropdownItems?.[key]}
-                          </SelectOption>
-                        ))}
+                        <SelectList>
+                          {filterDropdownKeys.map((key) => (
+                            <SelectOption key={key} value={key}>
+                              {filterDropdownItems?.[key]}
+                            </SelectOption>
+                          ))}
+                        </SelectList>
                       </FormPFSelect>
                     )}
 
@@ -231,9 +236,9 @@ const ListPageFilter: FC<ListPageFilterProps> = ({
                       />
                     )}
                   </div>
-                </ToolbarFilter>
+                </ToolbarItem>
               </ToolbarFilter>
-            </ToolbarItem>
+            </>
           )}
         </ToolbarToggleGroup>
         <ColumnManagement columnLayout={columnLayout} hideColumnManagement={hideColumnManagement} />

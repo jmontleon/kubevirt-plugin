@@ -67,30 +67,34 @@ const MigrationsTab: React.FC = () => {
           {!isEmpty(filteredVMIMS) ? (
             <Grid>
               <GridItem className="kv-monitoring-card__graph-separator" span={6}>
-                <CardHeader
-                  actions={{
-                    actions: (
-                      <>
-                        <MigrationsLimitionsPopover />
-                      </>
-                    ),
-                    className: 'co-overview-card__actions',
-                    hasNoOffset: false,
-                  }}
-                >
-                  <CardTitle>{t('Migrations')}</CardTitle>
-                </CardHeader>
-                <CardBody className="kv-monitoring-card__body">
-                  <MigrationsChartDonut onFilterChange={onFilterChange} vmims={filteredVMIMS} />
-                </CardBody>
+                <Card>
+                  <CardHeader
+                    actions={{
+                      actions: (
+                        <>
+                          <MigrationsLimitionsPopover />
+                        </>
+                      ),
+                      className: 'co-overview-card__actions',
+                      hasNoOffset: false,
+                    }}
+                  >
+                    <CardTitle>{t('Migrations')}</CardTitle>
+                  </CardHeader>
+                  <CardBody className="kv-monitoring-card__body">
+                    <MigrationsChartDonut onFilterChange={onFilterChange} vmims={filteredVMIMS} />
+                  </CardBody>
+                </Card>
               </GridItem>
               <GridItem span={6}>
-                <CardHeader>
-                  <CardTitle>{t('Bandwidth consumption')}</CardTitle>
-                </CardHeader>
-                <CardBody className="kv-monitoring-card__body">
-                  <BandwidthConsumptionCharts duration={duration} />
-                </CardBody>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>{t('Bandwidth consumption')}</CardTitle>
+                  </CardHeader>
+                  <CardBody className="kv-monitoring-card__body">
+                    <BandwidthConsumptionCharts duration={duration} />
+                  </CardBody>
+                </Card>
               </GridItem>
               <GridItem className="kv-monitoring-card__table-separator" span={12}>
                 <MigrationTable tableData={migrationCardDataAndFilters} />

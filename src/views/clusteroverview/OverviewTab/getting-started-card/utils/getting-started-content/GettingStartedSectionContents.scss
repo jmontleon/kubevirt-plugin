@@ -18,10 +18,10 @@
       > li {
         // Add spacing to the skeleton similar to the SimpleListItem
         .pf-c-skeleton {
-          margin: var(--pf-c-simple-list__item-link--PaddingTop)
-            var(--pf-c-simple-list__item-link--PaddingRight)
-            var(--pf-c-simple-list__item-link--PaddingBottom)
-            var(--pf-c-simple-list__item-link--PaddingLeft);
+          margin: var(--pf-c-simple-list__item-link--PaddingBlockStart)
+            var(--pf-c-simple-list__item-link--PaddingInlineEnd)
+            var(--pf-c-simple-list__item-link--PaddingBlockEnd)
+            var(--pf-c-simple-list__item-link--PaddingInlineStart);
         }
       }
     }

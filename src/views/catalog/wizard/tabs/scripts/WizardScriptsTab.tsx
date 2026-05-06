@@ -14,9 +14,9 @@ import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants
 import {
   DescriptionList,
   DescriptionListDescription,
+  DescriptionListGroup,
   Divider,
   PageSection,
-  PageSectionVariants,
 } from '@patternfly/react-core';
 
 import DynamicSSHKeyInjectionWizard from './components/DynamicSSHKeyInjectionWizard';
@@ -30,7 +30,7 @@ const WizardScriptsTab: WizardTab = ({ tabsData, updateVM, vm }) => {
   const { createModal } = useModal();
 
   return (
-    <PageSection className="wizard-scripts-tab" variant={PageSectionVariants.light}>
+    <PageSection className="wizard-scripts-tab" variant="secondary">
       <SidebarEditor
         onResourceUpdate={(newVM) => updateVM(newVM)}
         pathsToHighlight={PATHS_TO_HIGHLIGHT.SCRIPTS_TAB}
@@ -39,9 +39,11 @@ const WizardScriptsTab: WizardTab = ({ tabsData, updateVM, vm }) => {
         <DescriptionList
           className={classnames('pf-c-description-list', 'wizard-scripts-tab__description-list')}
         >
-          <DescriptionListDescription>
-            <AlertScripts />
-          </DescriptionListDescription>
+          <DescriptionListGroup>
+            <DescriptionListDescription>
+              <AlertScripts />
+            </DescriptionListDescription>
+          </DescriptionListGroup>
           <WizardDescriptionItem
             onEditClick={() =>
               createModal((modalProps) => (

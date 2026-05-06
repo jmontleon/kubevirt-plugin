@@ -12,6 +12,7 @@ import {
   ButtonVariant,
   DescriptionList,
   DescriptionListDescription,
+  DescriptionListGroup,
   DescriptionListTerm,
   DescriptionListTermHelpTextButton,
   Flex,
@@ -77,7 +78,7 @@ const MigrationPolicyDetailsSection: FC<MigrationPolicyDetailsSectionProps> = ({
               descriptionData={mp?.metadata?.annotations?.description}
               descriptionHeader={t('Description')}
             />
-            <>
+            <DescriptionListGroup>
               <DescriptionListTerm>
                 <Button
                   onClick={() =>
@@ -151,7 +152,7 @@ const MigrationPolicyDetailsSection: FC<MigrationPolicyDetailsSectionProps> = ({
                   />
                 </DescriptionList>
               </DescriptionListDescription>
-            </>
+            </DescriptionListGroup>
 
             <Title headingLevel="h2">
               <Popover

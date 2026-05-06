@@ -3,7 +3,7 @@ import React, { FC, useState } from 'react';
 import { useIsAdmin } from '@kubevirt-utils/hooks/useIsAdmin';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { Overview } from '@openshift-console/dynamic-plugin-sdk';
-import { Card, Tab, Tabs, TabTitleText } from '@patternfly/react-core';
+import { Card, Tab, TabProps, Tabs, TabTitleText } from '@patternfly/react-core';
 
 import ClusterTab from './ClusterTab/ClusterTab';
 import PreviewFeaturesTab from './PreviewFeaturesTab/PreviewFeaturesTab';
@@ -23,7 +23,7 @@ const SettingsTab: FC = () => {
           activeKey={activeTab}
           className="settings-tab__menu"
           isVertical
-          onSelect={(_, activeKey) => setActiveTab(+activeKey)}
+          onSelect={(_, activeKey: TabProps['eventKey']) => setActiveTab(+activeKey)}
         >
           {isAdmin && (
             <Tab eventKey={0} title={<TabTitleText>{t('Cluster')}</TabTitleText>}>

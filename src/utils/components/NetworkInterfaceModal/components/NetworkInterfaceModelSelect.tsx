@@ -2,7 +2,7 @@ import React, { Dispatch, FC, MouseEvent, SetStateAction } from 'react';
 
 import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { FormGroup, SelectOption } from '@patternfly/react-core';
+import { FormGroup, SelectList, SelectOption } from '@patternfly/react-core';
 
 import { interfaceModelType } from '../utils/constants';
 
@@ -48,16 +48,18 @@ const NetworkInterfaceModelSelect: FC<NetworkInterfaceModelSelectProps> = ({
           selectedLabel={interfaceModelOptions[interfaceModel].name}
           toggleProps={{ isFullWidth: true }}
         >
-          {Object.values(interfaceModelOptions)?.map(({ description, id, name }) => (
-            <SelectOption
-              data-test-id={`model-select-${id}`}
-              description={description}
-              key={id}
-              value={id}
-            >
-              {name}
-            </SelectOption>
-          ))}
+          <SelectList>
+            {Object.values(interfaceModelOptions)?.map(({ description, id, name }) => (
+              <SelectOption
+                data-test-id={`model-select-${id}`}
+                description={description}
+                key={id}
+                value={id}
+              >
+                {name}
+              </SelectOption>
+            ))}
+          </SelectList>
         </FormPFSelect>
       </div>
     </FormGroup>

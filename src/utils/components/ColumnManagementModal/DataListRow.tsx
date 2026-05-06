@@ -5,7 +5,6 @@ import {
   DataListCell,
   DataListCheck,
   DataListItem,
-  DataListItemCells,
   DataListItemRow,
 } from '@patternfly/react-core';
 
@@ -42,15 +41,11 @@ const DataListRow: FC<DataListRowProps> = ({
         name={column.title}
         onChange={onChange}
       />
-      <DataListItemCells
-        dataListCells={[
-          <DataListCell id={`table-column-management-item-${column.id}`} key={column.id}>
-            <label className="co-label--plain" htmlFor={inputId}>
-              {column.title}
-            </label>
-          </DataListCell>,
-        ]}
-      />
+      <DataListCell id={`table-column-management-item-${column.id}`} key={column.id}>
+        <label className="co-label--plain" htmlFor={inputId}>
+          {column.title}
+        </label>
+      </DataListCell>
     </DataListItemRow>
   </DataListItem>
 );

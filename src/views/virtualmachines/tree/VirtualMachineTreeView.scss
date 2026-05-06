@@ -45,36 +45,36 @@
   }
 }
 
-.pf-v5-c-drawer__body.vms-tree-view-body {
+.pf-v6-c-drawer__body.vms-tree-view-body {
   padding: 0;
 }
 
-.pf-v5-c-drawer__panel-main {
-  .pf-v5-c-drawer__body {
+.pf-v6-c-drawer__panel-main {
+  .pf-v6-c-drawer__body {
     padding: 0 var(--pf-global--spacer--sm);
     height: fit-content;
   }
 }
-.pf-v5-c-toolbar__content.vms-tree-view-toolbar-content {
+.pf-v6-c-toolbar__content.vms-tree-view-toolbar-content {
   width: 100%;
   padding: 0;
 }
 
-.pf-v5-c-toolbar.vms-tree-view-toolbar {
+.pf-v6-c-toolbar.vms-tree-view-toolbar {
   margin-bottom: var(--pf-global--spacer--sm);
   padding: 0;
 }
-.pf-v5-c-tree-view__node .pf-v5-c-tree-view__node-count {
+.pf-v6-c-tree-view__node .pf-v6-c-tree-view__node-count {
   display: flex;
   flex-grow: 1;
   flex-direction: row-reverse;
 }
 
-.pf-v5-c-tree-view {
+.pf-v6-c-tree-view {
   padding: 0;
-  --pf-v5-c-tree-view__node--indent--base: 2rem;
-  --pf-v5-c-tree-view__node--nested-indent--base: 0.75rem;
-  --pf-v5-c-tree-view__node--PaddingTop--base: 0.25rem;
-  --pf-v5-c-tree-view__node-icon--PaddingRight: 0.25rem;
-  --pf-v5-c-tree-view__node--PaddingBottom: 0.25rem;
+  --pf-v6-c-tree-view__node--indent--base: 2rem;
+  --pf-v6-c-tree-view__node--nested-indent--base: 0.75rem;
+  --pf-v6-c-tree-view__node--PaddingBlockStart--base: 0.25rem;
+  --pf-v6-c-tree-view__node-icon--PaddingInlineEnd: 0.25rem;
+  --pf-v6-c-tree-view__node--PaddingBlockEnd: 0.25rem;
 }

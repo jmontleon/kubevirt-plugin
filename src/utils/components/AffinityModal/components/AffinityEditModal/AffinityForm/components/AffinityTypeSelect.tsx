@@ -3,7 +3,7 @@ import React, { Dispatch, FC, MouseEvent, SetStateAction, useState } from 'react
 import SelectToggle from '@kubevirt-utils/components/toggles/SelectToggle';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { FormGroup } from '@patternfly/react-core';
-import { Select, SelectOption } from '@patternfly/react-core';
+import { Select, SelectList, SelectOption } from '@patternfly/react-core';
 
 import { AffinityRowData, AffinityType } from '../../../../utils/types';
 import { AFFINITY_TYPE_LABLES } from '../../../AffinityList/utils/constants';
@@ -20,9 +20,9 @@ const AffinityTypeSelect: FC<AffinityTypeSelectProps> = ({
   const { t } = useKubevirtTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
-  const handleChange = (event: MouseEvent<HTMLSelectElement>, value: AffinityType) => {
-    event.preventDefault();
-    setFocusedAffinity({ ...focusedAffinity, type: value });
+  const handleChange = (event: MouseEvent<Element, globalThis.MouseEvent> | undefined, value: string | number | undefined) => {
+    event?.preventDefault();
+    setFocusedAffinity({ ...focusedAffinity, type: value as AffinityType });
     setIsOpen(false);
   };
 
@@ -39,11 +39,13 @@ const AffinityTypeSelect: FC<AffinityTypeSelectProps> = ({
         onSelect={handleChange}
         selected={focusedAffinity?.type}
       >
-        {Object.entries(AFFINITY_TYPE_LABLES).map(([key, value]) => (
-          <SelectOption key={key} value={key}>
-            {value}
-          </SelectOption>
-        ))}
+        <SelectList>
+          {Object.entries(AFFINITY_TYPE_LABLES).map(([key, value]) => (
+            <SelectOption key={key} value={key}>
+              {value}
+            </SelectOption>
+          ))}
+        </SelectList>
       </Select>
     </FormGroup>
   );

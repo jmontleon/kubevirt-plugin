@@ -40,7 +40,7 @@
 }
 
 .selected {
-  font-weight: var(--pf-v5-global--FontWeight--bold);
+  font-weight: var(--pf-t--global--font--weight--heading--bold);
   box-shadow: var(--pf-global--BoxShadow--md);
   border-bottom: calc(var(--pf-global--BorderWidth--xl) * 2) solid var(--pf-global--link--Color);
 }

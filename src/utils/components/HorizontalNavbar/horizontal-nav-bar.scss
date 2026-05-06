@@ -1,9 +1,9 @@
 .horizontal-nav-bar {
   &__menu-item {
-    font-size: var(--pf-v5-global--FontSize--lg);
+    font-size: var(--pf-t--global--FontSize--lg);
     background: transparent;
     border: 0;
-    color: var(--pf-v5-global--Color--200);
+    color: var(--pf-t--global--text--color--subtle);
     display: block;
     padding: 6px 1rem 8px;
     position: relative;
@@ -18,9 +18,9 @@
       right: 1rem;
     }
     &.active {
-      color: var(--pf-v5-global--link--Color);
+      color: var(--pf-t--global--text--color--link--default);
       &::after {
-        background: var(--pf-v5-global--link--Color);
+        background: var(--pf-t--global--text--color--link--default);
       }
     }
   }

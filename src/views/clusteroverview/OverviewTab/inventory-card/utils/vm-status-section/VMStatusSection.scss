@@ -1,7 +1,7 @@
 .kv-inventory-card__statuses-grid {
   height: 100%;
-  padding-top: var(--pf-c-card--first-child--PaddingTop);
-  padding-bottom: var(--pf-c-card--child--PaddingBottom);
+  padding-top: var(--pf-c-card--first-child--PaddingBlockStart);
+  padding-bottom: var(--pf-c-card--child--PaddingBlockEnd);
 }
 
 .kv-inventory-card__statuses-grid--left-col {

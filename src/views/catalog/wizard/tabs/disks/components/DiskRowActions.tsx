@@ -119,7 +119,7 @@ const DiskRowActions: FC<DiskRowActionsProps> = ({ diskName }) => {
     <Dropdown
       isOpen={isDropdownOpen}
       onOpenChange={(open: boolean) => setIsDropdownOpen(open)}
-      onSelect={() => setIsDropdownOpen(false)}
+      onSelect={(_event, _value) => setIsDropdownOpen(false)}
       toggle={KebabToggle({ id: 'toggle-id-disk', onClick: onToggle })}
     >
       <DropdownList>

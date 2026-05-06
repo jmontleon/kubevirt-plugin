@@ -9,7 +9,7 @@ import {
 } from '@kubevirt-utils/resources/template';
 import { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { Form, FormGroup } from '@patternfly/react-core';
-import { SelectOption } from '@patternfly/react-core';
+import { SelectList, SelectOption } from '@patternfly/react-core';
 
 import FormPFSelect from '../FormPFSelect/FormPFSelect';
 
@@ -49,11 +49,13 @@ const WorkloadProfileModal: FC<WorkloadProfileModalProps> = ({
             selectedLabel={WORKLOADS_LABELS[workload]}
             toggleProps={{ isFullWidth: true }}
           >
-            {Object.entries(WORKLOADS_LABELS).map(([key, value]) => (
-              <SelectOption description={t(WORKLOADS_DESCRIPTIONS[key])} key={key} value={key}>
-                {value}
-              </SelectOption>
-            ))}
+            <SelectList>
+              {Object.entries(WORKLOADS_LABELS).map(([key, value]) => (
+                <SelectOption description={t(WORKLOADS_DESCRIPTIONS[key])} key={key} value={key}>
+                  {value}
+                </SelectOption>
+              ))}
+            </SelectList>
           </FormPFSelect>
         </FormGroup>
       </Form>

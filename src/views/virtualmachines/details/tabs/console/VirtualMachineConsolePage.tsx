@@ -11,7 +11,6 @@ import {
   EmptyState,
   EmptyStateBody,
   PageSection,
-  PageSectionVariants,
 } from '@patternfly/react-core';
 import { NavPageComponentProps } from '@virtualmachines/details/utils/types';
 
@@ -49,7 +48,7 @@ const VirtualMachineConsolePage: FC<NavPageComponentProps> = ({ obj: vm }) => {
   return (
     <PageSection
       className="VirtualMachineConsolePage-page-section"
-      variant={PageSectionVariants.light}
+      variant="secondary"
     >
       <Consoles consoleContainerClass="virtual-machine-console-page" vmi={vmi} />
     </PageSection>

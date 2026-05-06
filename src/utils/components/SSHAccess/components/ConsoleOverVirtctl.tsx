@@ -21,7 +21,7 @@ import {
   Grid,
   GridItem,
   Popover,
-  Text,
+  Content,
 } from '@patternfly/react-core';
 import { HelpIcon } from '@patternfly/react-icons';
 
@@ -41,7 +41,7 @@ const ConsoleOverVirtctl: FC<ConsoleOverVirtctlProps> = ({ vm }) => {
   return (
     <DescriptionListGroup className="pf-c-description-list__group">
       <DescriptionListTerm className="pf-u-font-size-xs">
-        <Text className="pf-v5-u-disabled-color-100">
+        <Content>
           {t('SSH using virtctl')}{' '}
           <Popover
             bodyContent={
@@ -75,7 +75,7 @@ const ConsoleOverVirtctl: FC<ConsoleOverVirtctlProps> = ({ vm }) => {
           >
             <HelpIcon />
           </Popover>
-        </Text>
+        </Content>
       </DescriptionListTerm>
       <DescriptionListDescription className="pf-c-description-list__description">
         {isNamespaceManagedByUDN ? (

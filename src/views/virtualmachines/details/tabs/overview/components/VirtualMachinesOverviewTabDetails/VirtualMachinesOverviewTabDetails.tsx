@@ -25,6 +25,7 @@ import {
   CardBody,
   CardTitle,
   DescriptionList,
+  DescriptionListGroup,
   Divider,
   Grid,
   GridItem,
@@ -113,71 +114,73 @@ const VirtualMachinesOverviewTabDetails: FC<VirtualMachinesOverviewTabDetailsPro
           <Grid>
             <GridItem span={5}>
               <DescriptionList className="pf-c-description-list" isHorizontal>
-                <VirtualMachineDescriptionItem
-                  data-test-id="virtual-machine-overview-details-name"
-                  descriptionData={getName(vm)}
-                  descriptionHeader={t('Name')}
-                />
-                {treeViewEnabled && treeViewFoldersEnabled && (
+                <DescriptionListGroup>
                   <VirtualMachineDescriptionItem
-                    data-test-id="virtual-machine-overview-details-folder"
-                    descriptionData={getLabel(vm, VM_FOLDER_LABEL) || NO_DATA_DASH}
-                    descriptionHeader={t('Folder')}
+                    data-test-id="virtual-machine-overview-details-name"
+                    descriptionData={getName(vm)}
+                    descriptionHeader={t('Name')}
                   />
-                )}
-                <VirtualMachineDescriptionItem
-                  descriptionData={
-                    <Split hasGutter isWrappable>
-                      <SplitItem>
-                        <StatusPopover vm={vm} vmi={vmi} />
-                        {vmPrintableStatus === printableVMStatus.Migrating && (
-                          <VirtualMachineMigrationPercentage vm={vm} />
-                        )}
-                      </SplitItem>
-                      <VMNotMigratableLabel vm={vm} />
-                    </Split>
-                  }
-                  data-test-id="virtual-machine-overview-details-status"
-                  descriptionHeader={t('Status')}
-                />
-                <VirtualMachineDescriptionItem
-                  descriptionData={
-                    timestamp !== NO_DATA_DASH ? (
-                      <>
-                        <Timestamp simple timestamp={vm?.metadata?.creationTimestamp} /> (
-                        {t('{{timestampPluralized}} ago', { timestampPluralized })})
-                      </>
-                    ) : (
-                      NO_DATA_DASH
-                    )
-                  }
-                  data-test-id="virtual-machine-overview-details-created"
-                  descriptionHeader={t('Created')}
-                />
-                <VirtualMachineDescriptionItem
-                  data-test-id="virtual-machine-overview-details-os"
-                  descriptionData={osName ?? fallback}
-                  descriptionHeader={t('Operating system')}
-                />
-                <VirtualMachineDescriptionItem
-                  descriptionData={<CPUMemory vm={instanceTypeExpandedSpec || vm} vmi={vmi} />}
-                  descriptionHeader={t('CPU | Memory')}
-                />
-                <VirtualMachineDescriptionItem
-                  data-test-id="virtual-machine-overview-details-timezone"
-                  descriptionData={guestAgentData?.timezone?.split(',')[0] || NO_DATA_DASH}
-                  descriptionHeader={t('Time zone')}
-                />
-                {getInstanceTypeMatcher(vm) ? (
-                  <InstanceTypeDescription vm={vm} />
-                ) : (
-                  <TemplateDescription vm={vm} />
-                )}
-                <VirtualMachineDescriptionItem
-                  data-test-id="virtual-machine-overview-details-host"
-                  descriptionData={hostname ?? fallback}
-                  descriptionHeader={t('Hostname')}
-                />
+                  {treeViewEnabled && treeViewFoldersEnabled && (
+                    <VirtualMachineDescriptionItem
+                      data-test-id="virtual-machine-overview-details-folder"
+                      descriptionData={getLabel(vm, VM_FOLDER_LABEL) || NO_DATA_DASH}
+                      descriptionHeader={t('Folder')}
+                    />
+                  )}
+                  <VirtualMachineDescriptionItem
+                    descriptionData={
+                      <Split hasGutter isWrappable>
+                        <SplitItem>
+                          <StatusPopover vm={vm} vmi={vmi} />
+                          {vmPrintableStatus === printableVMStatus.Migrating && (
+                            <VirtualMachineMigrationPercentage vm={vm} />
+                          )}
+                        </SplitItem>
+                        <VMNotMigratableLabel vm={vm} />
+                      </Split>
+                    }
+                    data-test-id="virtual-machine-overview-details-status"
+                    descriptionHeader={t('Status')}
+                  />
+                  <VirtualMachineDescriptionItem
+                    descriptionData={
+                      timestamp !== NO_DATA_DASH ? (
+                        <>
+                          <Timestamp simple timestamp={vm?.metadata?.creationTimestamp} /> (
+                          {t('{{timestampPluralized}} ago', { timestampPluralized })})
+                        </>
+                      ) : (
+                        NO_DATA_DASH
+                      )
+                    }
+                    data-test-id="virtual-machine-overview-details-created"
+                    descriptionHeader={t('Created')}
+                  />
+                  <VirtualMachineDescriptionItem
+                    data-test-id="virtual-machine-overview-details-os"
+                    descriptionData={osName ?? fallback}
+                    descriptionHeader={t('Operating system')}
+                  />
+                  <VirtualMachineDescriptionItem
+                    descriptionData={<CPUMemory vm={instanceTypeExpandedSpec || vm} vmi={vmi} />}
+                    descriptionHeader={t('CPU | Memory')}
+                  />
+                  <VirtualMachineDescriptionItem
+                    data-test-id="virtual-machine-overview-details-timezone"
+                    descriptionData={guestAgentData?.timezone?.split(',')[0] || NO_DATA_DASH}
+                    descriptionHeader={t('Time zone')}
+                  />
+                  {getInstanceTypeMatcher(vm) ? (
+                    <InstanceTypeDescription vm={vm} />
+                  ) : (
+                    <TemplateDescription vm={vm} />
+                  )}
+                  <VirtualMachineDescriptionItem
+                    data-test-id="virtual-machine-overview-details-host"
+                    descriptionData={hostname ?? fallback}
+                    descriptionHeader={t('Hostname')}
+                  />
+                </DescriptionListGroup>
               </DescriptionList>
             </GridItem>
             <GridItem span={1} />

@@ -4,7 +4,7 @@ import DropdownToggle from '@kubevirt-utils/components/toggles/DropdownToggle';
 import KebabToggle from '@kubevirt-utils/components/toggles/KebabToggle';
 import { useClickOutside } from '@kubevirt-utils/hooks/useClickOutside/useClickOutside';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Menu, MenuContent, MenuList, Popper, Tooltip } from '@patternfly/react-core';
+import { Menu, MenuContent, MenuList, Tooltip } from '@patternfly/react-core';
 
 import ActionDropdownItem from '../ActionDropdownItem/ActionDropdownItem';
 
@@ -67,23 +67,17 @@ const ActionsDropdown: FC<ActionsDropdownProps> = ({
   return (
     <div className="kv-actions-dropdown" ref={containerRef}>
       {Toggle(toggleRef)}
-      <Popper
-        popper={
-          <Menu containsFlyout ref={menuRef}>
-            <MenuContent>
-              <MenuList>
-                {actions?.map((action) => (
-                  <ActionDropdownItem action={action} key={action?.id} setIsOpen={setIsOpen} />
-                ))}
-              </MenuList>
-            </MenuContent>
-          </Menu>
-        }
-        appendTo={containerRef.current}
-        isVisible={isOpen}
-        placement="bottom-end"
-        triggerRef={toggleRef}
-      />
+      {isOpen && (
+        <Menu containsFlyout ref={menuRef}>
+          <MenuContent>
+            <MenuList>
+              {actions?.map((action) => (
+                <ActionDropdownItem action={action} key={action?.id} setIsOpen={setIsOpen} />
+              ))}
+            </MenuList>
+          </MenuContent>
+        </Menu>
+      )}
     </div>
   );
 };

@@ -5,7 +5,7 @@ import PendingChangesBreadcrumb from '@kubevirt-utils/components/PendingChanges/
 import { getPendingChangesByTab } from '@kubevirt-utils/components/PendingChanges/utils/helpers';
 import { PendingChange } from '@kubevirt-utils/components/PendingChanges/utils/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { List } from '@patternfly/react-core';
+import { List, ListItem } from '@patternfly/react-core';
 
 type RestartPendingChangesProps = {
   pendingChanges: PendingChange[];
@@ -36,12 +36,24 @@ const RestartPendingChanges: FC<RestartPendingChangesProps> = ({
         )}
 
       <List>
-        <PendingChangesBreadcrumb pendingChanges={pendingChangesDetailsTab} />
-        <PendingChangesBreadcrumb pendingChanges={pendingChangesSchedulingTab} />
-        <PendingChangesBreadcrumb pendingChanges={pendingChangesEnvTab} />
-        <PendingChangesBreadcrumb pendingChanges={pendingChangesNICsTab} />
-        <PendingChangesBreadcrumb pendingChanges={pendingChangesScriptsTab} />
-        <PendingChangesBreadcrumb pendingChanges={pendingChangesDisksTab} />
+        <ListItem>
+          <PendingChangesBreadcrumb pendingChanges={pendingChangesDetailsTab} />
+        </ListItem>
+        <ListItem>
+          <PendingChangesBreadcrumb pendingChanges={pendingChangesSchedulingTab} />
+        </ListItem>
+        <ListItem>
+          <PendingChangesBreadcrumb pendingChanges={pendingChangesEnvTab} />
+        </ListItem>
+        <ListItem>
+          <PendingChangesBreadcrumb pendingChanges={pendingChangesNICsTab} />
+        </ListItem>
+        <ListItem>
+          <PendingChangesBreadcrumb pendingChanges={pendingChangesScriptsTab} />
+        </ListItem>
+        <ListItem>
+          <PendingChangesBreadcrumb pendingChanges={pendingChangesDisksTab} />
+        </ListItem>
       </List>
     </span>
   );

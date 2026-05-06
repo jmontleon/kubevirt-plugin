@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom-v5-compat';
 import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { FormGroup, SelectOption } from '@patternfly/react-core';
+import { FormGroup, SelectList, SelectOption } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 
 import { SOURCE_OPTIONS_IDS, SOURCE_TYPES } from '../../utils/constants';
@@ -102,10 +102,12 @@ const SelectSourceOption: FC<SelectSourceOptionProps> = ({
         placeholder={t('Select boot source')}
         selected={selectedSource}
       >
-        <SelectOption isDisabled key={0} value="Select a title">
-          Select a title
-        </SelectOption>
-        {options.map((option) => getSourceOption(option, ns))}
+        <SelectList>
+          <SelectOption isDisabled key={0} value="Select a title">
+            Select a title
+          </SelectOption>
+          {options.map((option) => getSourceOption(option, ns))}
+        </SelectList>
       </FormPFSelect>
     </FormGroup>
   );

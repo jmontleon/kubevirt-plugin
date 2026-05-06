@@ -12,6 +12,9 @@ import {
   Button,
   ButtonVariant,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   Stack,
   StackItem,
@@ -93,7 +96,16 @@ const TabModal: TabModalFC = memo(
 
     return (
       <Modal
-        footer={
+        className="ocs-modal"
+        id="tab-modal"
+        isOpen={isOpen}
+        onClose={closeModal}
+        position={positionTop ? 'top' : undefined}
+        variant={modalVariant ?? 'small'}
+      >
+        <ModalHeader title={headerText} titleIconVariant={titleIconVariant} />
+        <ModalBody>{children}</ModalBody>
+        <ModalFooter>
           <Stack className="kv-tabmodal-footer" hasGutter>
             {error && (
               <StackItem>
@@ -136,17 +148,7 @@ const TabModal: TabModalFC = memo(
               </ActionList>
             </StackItem>
           </Stack>
-        }
-        className="ocs-modal"
-        id="tab-modal"
-        isOpen={isOpen}
-        onClose={closeModal}
-        position={positionTop ? 'top' : undefined}
-        title={headerText}
-        titleIconVariant={titleIconVariant}
-        variant={modalVariant ?? 'small'}
-      >
-        {children}
+        </ModalFooter>
       </Modal>
     );
   },

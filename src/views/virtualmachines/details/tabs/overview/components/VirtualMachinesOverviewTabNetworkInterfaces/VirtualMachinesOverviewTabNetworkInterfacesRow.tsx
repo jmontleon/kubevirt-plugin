@@ -37,26 +37,28 @@ const VirtualMachinesOverviewTabInterfacesRow: FC<
       <TableData activeColumnIDs={activeColumnIDs} id="name">
         <div data-test-id={`network-interface-${obj?.network?.name}`}>
           <DescriptionList>
-            <Popover
-              bodyContent={
-                <DescriptionList isHorizontal>
-                  {Object.entries(popoverFields).map(([key, value]) => (
-                    <DescriptionListGroup key={key}>
-                      <DescriptionListTerm>{key}</DescriptionListTerm>
-                      <DescriptionListDescription>
-                        {value || NO_DATA_DASH}
-                      </DescriptionListDescription>
-                    </DescriptionListGroup>
-                  ))}
-                </DescriptionList>
-              }
-              hasAutoWidth
-              position={PopoverPosition.left}
-            >
-              <DescriptionListTermHelpTextButton>
-                {obj?.iface?.name}
-              </DescriptionListTermHelpTextButton>
-            </Popover>
+            <DescriptionListGroup>
+              <Popover
+                bodyContent={
+                  <DescriptionList isHorizontal>
+                    {Object.entries(popoverFields).map(([key, value]) => (
+                      <DescriptionListGroup key={key}>
+                        <DescriptionListTerm>{key}</DescriptionListTerm>
+                        <DescriptionListDescription>
+                          {value || NO_DATA_DASH}
+                        </DescriptionListDescription>
+                      </DescriptionListGroup>
+                    ))}
+                  </DescriptionList>
+                }
+                hasAutoWidth
+                position={PopoverPosition.left}
+              >
+                <DescriptionListTermHelpTextButton>
+                  {obj?.iface?.name}
+                </DescriptionListTermHelpTextButton>
+              </Popover>
+            </DescriptionListGroup>
           </DescriptionList>
         </div>
       </TableData>

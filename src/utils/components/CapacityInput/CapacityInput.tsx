@@ -5,11 +5,11 @@ import {
   FormGroup,
   NumberInput,
   SelectList,
+  SelectOption,
   Split,
   SplitItem,
   ValidatedOptions,
 } from '@patternfly/react-core';
-import { SelectOption } from '@patternfly/react-core';
 
 import FormGroupHelperText from '../FormGroupHelperText/FormGroupHelperText';
 import FormPFSelect from '../FormPFSelect/FormPFSelect';

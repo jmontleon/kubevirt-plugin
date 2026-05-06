@@ -5,8 +5,6 @@ import { RDPProps } from '../utils/types';
 import ManualConnection from './ManualConnection';
 import RemoteViewer from './RemoteViewer';
 
-import '@patternfly/react-styles/css/components/Consoles/DesktopViewer.css';
-
 const RDP: React.FunctionComponent<RDPProps> = ({
   children = null,
   rdp = null,

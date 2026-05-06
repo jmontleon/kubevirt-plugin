@@ -23,7 +23,7 @@ const SnapshotSupportedVolumeList: React.FC<SupportedSnapshotVolumesListProps> =
       {volumesCount > 0 ? (
         <ExpandableSection
           isExpanded={isExpanded}
-          onClick={() => setIsExpanded((prev) => !prev)}
+          onToggle={(_event, expanded) => setIsExpanded(expanded)}
           toggleText={volumeCountMsg}
         >
           <Stack>

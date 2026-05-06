@@ -11,7 +11,6 @@ import {
   Checkbox,
   EmptyStateActions,
   EmptyStateBody,
-  EmptyStateIcon,
   Split,
   SplitItem,
   Stack,
@@ -46,7 +45,7 @@ const CDIInitErrorStatus: FC<CDIInitErrorStatus> = ({ namespace, onErrorClick, p
 
   return (
     <>
-      <EmptyStateIcon color="#cf1010" icon={ErrorCircleOIcon} />
+      <ErrorCircleOIcon color="#cf1010" />
       <Title headingLevel="h4" size="lg">
         {t('CDI Error: Could not initiate Data Volume')}
       </Title>

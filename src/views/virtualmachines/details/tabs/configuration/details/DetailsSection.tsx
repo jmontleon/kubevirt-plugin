@@ -96,7 +96,7 @@ const DetailsSection: FC<DetailsSectionProps> = ({ allInstanceTypes, instanceTyp
       </Title>
       <Grid>
         <GridItem span={5}>
-          <DescriptionList className="pf-c-description-list">
+          <DescriptionList>
             <VirtualMachineDescriptionItem
               descriptionData={
                 getAnnotation(vm, DESCRIPTION_ANNOTATION) || <MutedTextSpan text={t('None')} />

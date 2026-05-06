@@ -5,7 +5,7 @@ import SelectToggle from '@kubevirt-utils/components/toggles/SelectToggle';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { FormGroup, GridItem } from '@patternfly/react-core';
-import { Select, SelectGroup, SelectOption } from '@patternfly/react-core';
+import { Select, SelectGroup, SelectList, SelectOption } from '@patternfly/react-core';
 
 type DeviceNameSelectProps = {
   deviceName: string;
@@ -24,8 +24,8 @@ const DeviceNameSelect: FC<DeviceNameSelectProps> = ({
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   const onToggle = () => setIsOpen((prevIsOpen) => !prevIsOpen);
-  const onSelect = (event: MouseEvent<HTMLSelectElement>, value: string) => {
-    setDeviceName(value);
+  const onSelect = (_event: MouseEvent | undefined, value: string | number | undefined) => {
+    setDeviceName(String(value));
     setIsOpen(false);
   };
   return (
@@ -47,20 +47,24 @@ const DeviceNameSelect: FC<DeviceNameSelectProps> = ({
         >
           {!isEmpty(permittedHostDevices?.mediatedDevices) && (
             <SelectGroup key="mediated" label={t('Mediated devices')}>
-              {permittedHostDevices?.mediatedDevices?.map(({ resourceName }) => (
-                <SelectOption key={resourceName} value={resourceName}>
-                  {resourceName}
-                </SelectOption>
-              ))}
+              <SelectList>
+                {permittedHostDevices?.mediatedDevices?.map(({ resourceName }) => (
+                  <SelectOption key={resourceName} value={resourceName}>
+                    {resourceName}
+                  </SelectOption>
+                ))}
+              </SelectList>
             </SelectGroup>
           )}
           {!isEmpty(permittedHostDevices?.pciHostDevices) && (
             <SelectGroup key="pciHost" label={t('PCI host devices')}>
-              {permittedHostDevices?.pciHostDevices?.map(({ resourceName }) => (
-                <SelectOption key={resourceName} value={resourceName}>
-                  {resourceName}
-                </SelectOption>
-              ))}
+              <SelectList>
+                {permittedHostDevices?.pciHostDevices?.map(({ resourceName }) => (
+                  <SelectOption key={resourceName} value={resourceName}>
+                    {resourceName}
+                  </SelectOption>
+                ))}
+              </SelectList>
             </SelectGroup>
           )}
           {isEmpty(permittedHostDevices?.mediatedDevices) &&

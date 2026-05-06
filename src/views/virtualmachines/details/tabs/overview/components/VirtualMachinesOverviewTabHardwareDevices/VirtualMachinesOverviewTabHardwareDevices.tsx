@@ -10,6 +10,7 @@ import {
   CardTitle,
   Divider,
   Tab,
+  TabProps,
   Tabs,
   TabTitleText,
 } from '@patternfly/react-core';
@@ -27,7 +28,7 @@ const VirtualMachinesOverviewTabHardwareDevices: React.FC<
 > = ({ vm }) => {
   const { t } = useKubevirtTranslation();
   const columns = useHardwareDevicesColumns();
-  const [activeTabKey, setActiveTabKey] = React.useState<number | string>(0);
+  const [activeTabKey, setActiveTabKey] = React.useState<TabProps['eventKey']>(0);
   const hostDevices = getHostDevices(vm);
   const hostDevicesCount = hostDevices?.length;
   const gpus = getGPUDevices(vm);
@@ -35,7 +36,7 @@ const VirtualMachinesOverviewTabHardwareDevices: React.FC<
 
   const handleTabClick = (
     _: React.MouseEvent<HTMLElement, MouseEvent>,
-    tabIndex: number | string,
+    tabIndex: TabProps['eventKey'],
   ) => {
     setActiveTabKey(tabIndex);
   };

@@ -17,11 +17,11 @@ import { k8sUpdate } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Button,
   DescriptionList,
+  DescriptionListGroup,
   Divider,
   Flex,
   FlexItem,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 import { PencilAltIcon } from '@patternfly/react-icons';
@@ -63,46 +63,52 @@ const TemplateScriptsPage: FC<TemplateScriptsPageProps> = ({ obj: template }) =>
   );
 
   return (
-    <PageSection variant={PageSectionVariants.light}>
+    <PageSection variant="secondary">
       <SidebarEditor<V1Template> onResourceUpdate={onSubmitTemplate} resource={template}>
         <DescriptionList
           className={classnames('pf-c-description-list', 'template-scripts-tab__description-list')}
         >
-          <VirtualMachineDescriptionItem
-            descriptionHeader={
-              <Flex className="vm-description-item__title">
-                <FlexItem>
-                  <Title headingLevel="h2">{t('Cloud-init')}</Title>
-                </FlexItem>
-                <FlexItem>
-                  <Button
-                    onClick={() =>
-                      createModal(({ isOpen, onClose }) => (
-                        <CloudinitModal
-                          isOpen={isOpen}
-                          onClose={onClose}
-                          onSubmit={onUpdate}
-                          vm={vm}
-                        />
-                      ))
-                    }
-                    isDisabled={!isTemplateEditable}
-                    isInline
-                    type="button"
-                    variant="link"
-                  >
-                    {t('Edit')}
-                    <PencilAltIcon className="co-icon-space-l pf-c-button-icon--plain" />
-                  </Button>
-                </FlexItem>
-              </Flex>
-            }
-            descriptionData={<CloudInitDescription vm={vm} />}
-          />
+          <DescriptionListGroup>
+            <VirtualMachineDescriptionItem
+              descriptionHeader={
+                <Flex className="vm-description-item__title">
+                  <FlexItem>
+                    <Title headingLevel="h2">{t('Cloud-init')}</Title>
+                  </FlexItem>
+                  <FlexItem>
+                    <Button
+                      onClick={() =>
+                        createModal(({ isOpen, onClose }) => (
+                          <CloudinitModal
+                            isOpen={isOpen}
+                            onClose={onClose}
+                            onSubmit={onUpdate}
+                            vm={vm}
+                          />
+                        ))
+                      }
+                      isDisabled={!isTemplateEditable}
+                      isInline
+                      type="button"
+                      variant="link"
+                    >
+                      {t('Edit')}
+                      <PencilAltIcon className="co-icon-space-l pf-c-button-icon--plain" />
+                    </Button>
+                  </FlexItem>
+                </Flex>
+              }
+              descriptionData={<CloudInitDescription vm={vm} />}
+            />
+          </DescriptionListGroup>
           <Divider />
-          <SSHKey template={template} />
+          <DescriptionListGroup>
+            <SSHKey template={template} />
+          </DescriptionListGroup>
           <Divider />
-          <SysPrepItem template={template} />
+          <DescriptionListGroup>
+            <SysPrepItem template={template} />
+          </DescriptionListGroup>
         </DescriptionList>
       </SidebarEditor>
     </PageSection>

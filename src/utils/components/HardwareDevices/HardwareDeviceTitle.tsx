@@ -34,7 +34,7 @@ const HardwareDeviceTitle: FC<HardwareDeviceTitleProps> = ({
       >
         <SearchItem id={title.replace(' ', '-')}>
           {title}{' '}
-          <PencilAltIcon alt={t('Edit')} className="co-icon-space-l pf-v5-c-button-icon--plain" />
+          <PencilAltIcon alt={t('Edit')} className="co-icon-space-l pf-v6-c-button-icon--plain" />
         </SearchItem>
       </Button>
     </DescriptionListTerm>

@@ -128,7 +128,7 @@ const DiskRowActions: FC<DiskRowActionsProps> = ({
     <Dropdown
       isOpen={isDropdownOpen}
       onOpenChange={(open: boolean) => setIsDropdownOpen(open)}
-      onSelect={() => setIsDropdownOpen(false)}
+      onSelect={(_event?: React.MouseEvent<Element, MouseEvent>, _value?: string | number) => setIsDropdownOpen(false)}
       popperProps={{ appendTo: getContentScrollableElement, position: 'right' }}
       toggle={KebabToggle({ id: 'toggle-id-6', isExpanded: isDropdownOpen, onClick: onToggle })}
     >

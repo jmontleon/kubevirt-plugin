@@ -78,7 +78,6 @@ const VirtualMachineMigrateModal: FC<VirtualMachineMigrateModalProps> = ({
       className="virtual-machine-migration-modal"
       id="virtual-machine-migration-modal"
       isOpen={isOpen}
-      showClose={false}
       variant="large"
     >
       <StateHandler error={loadingError} loaded>

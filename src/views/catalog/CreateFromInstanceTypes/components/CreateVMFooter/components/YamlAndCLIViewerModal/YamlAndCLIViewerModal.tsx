@@ -5,7 +5,7 @@ import { useInstanceTypeVMStore } from '@catalog/CreateFromInstanceTypes/state/u
 import { V1VirtualMachine } from '@kubevirt-ui/kubevirt-api/kubevirt';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Modal, ModalVariant, Tab, Tabs } from '@patternfly/react-core';
+import { Modal, ModalBody, ModalHeader, ModalVariant, Tab, Tabs } from '@patternfly/react-core';
 
 import YamlAndCLIEditor from '../YamlAndCLIEditor/YamlAndCLIEditor';
 
@@ -34,26 +34,28 @@ const YamlAndCLIViewerModal: FC<YamlAndCLIViewerModalProps> = ({ isOpen, onClose
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={`${activeTabKey} for ${vmName}`}
       variant={ModalVariant.large}
     >
-      <Suspense fallback={<Loading />}>
-        <Tabs activeKey={activeTabKey} onSelect={handleTabClick}>
-          <Tab eventKey={TAB.YAML} title={t('YAML')}>
-            <YamlAndCLIEditor code={dump(vm || '')} minHeight={350} />
-          </Tab>
-          <Tab eventKey={TAB.CLI} title={t('CLI')}>
-            <YamlAndCLIEditor
-              code={getCreateVMVirtctlCommand(
-                vm,
-                selectedBootableVolume,
-                sshSecretCredentials?.sshPubKey,
-              )}
-              minHeight={150}
-            />
-          </Tab>
-        </Tabs>
-      </Suspense>
+      <ModalHeader title={`${activeTabKey} for ${vmName}`} />
+      <ModalBody>
+        <Suspense fallback={<Loading />}>
+          <Tabs activeKey={activeTabKey} onSelect={handleTabClick}>
+            <Tab eventKey={TAB.YAML} title={t('YAML')}>
+              <YamlAndCLIEditor code={dump(vm || '')} minHeight={350} />
+            </Tab>
+            <Tab eventKey={TAB.CLI} title={t('CLI')}>
+              <YamlAndCLIEditor
+                code={getCreateVMVirtctlCommand(
+                  vm,
+                  selectedBootableVolume,
+                  sshSecretCredentials?.sshPubKey,
+                )}
+                minHeight={150}
+              />
+            </Tab>
+          </Tabs>
+        </Suspense>
+      </ModalBody>
     </Modal>
   );
 };

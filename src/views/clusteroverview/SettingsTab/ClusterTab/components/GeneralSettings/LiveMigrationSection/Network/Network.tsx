@@ -9,11 +9,12 @@ import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Alert,
   AlertVariant,
+  Content,
+  ContentVariants,
   SelectGroup,
+  SelectList,
   SelectOption,
   Skeleton,
-  Text,
-  TextVariants,
   Title,
 } from '@patternfly/react-core';
 
@@ -49,7 +50,7 @@ const Network = ({ hyperConverge }) => {
   };
   return (
     <>
-      <Text component={TextVariants.small}>{t('Set live migration network')}</Text>
+      <Content component={ContentVariants.small}>{t('Set live migration network')}</Content>
       <Title className="live-migration-tab__network--title" headingLevel="h6" size="md">
         {t('Live migration network')}
       </Title>
@@ -60,18 +61,22 @@ const Network = ({ hyperConverge }) => {
           selected={selectedNetwork}
           toggleProps={{ isDisabled: isEmpty(nads) }}
         >
-          <SelectOption key="primary" value={PRIMARY_NETWORK}>
-            {t('Primary live migration network')}
-          </SelectOption>
+          <SelectList>
+            <SelectOption key="primary" value={PRIMARY_NETWORK}>
+              {t('Primary live migration network')}
+            </SelectOption>
+          </SelectList>
           <SelectGroup key="nad" label={t('Secondary NAD networks')}>
-            {nads?.map((nad) => {
-              const nadName = getName(nad);
-              return (
-                <SelectOption key={nadName} value={nadName}>
-                  {nadName}
-                </SelectOption>
-              );
-            })}
+            <SelectList>
+              {nads?.map((nad) => {
+                const nadName = getName(nad);
+                return (
+                  <SelectOption key={nadName} value={nadName}>
+                    {nadName}
+                  </SelectOption>
+                );
+              })}
+            </SelectList>
           </SelectGroup>
         </FormPFSelect>
       ) : (

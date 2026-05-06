@@ -11,9 +11,9 @@ import {
   DropdownList,
   Select,
   SelectOption,
+  SelectOptionProps,
 } from '@patternfly/react-core';
 import { SelectList } from '@patternfly/react-core';
-import {} from '@patternfly/react-core';
 import { PasteIcon } from '@patternfly/react-icons';
 
 import { ConsoleState } from '../utils/ConsoleConsts';
@@ -82,8 +82,8 @@ export const AccessConsoles: FC<AccessConsolesProps> = ({
         variant={ButtonVariant.link}
       />
       <Select
-        onSelect={(_, selection: string) => {
-          setType(selection);
+        onSelect={(_, selection: SelectOptionProps['value']) => {
+          setType(selection as string);
           setIsOpenSelectType(false);
         }}
         toggle={SelectToggle({
@@ -120,7 +120,7 @@ export const AccessConsoles: FC<AccessConsolesProps> = ({
         })}
         isOpen={isOpenSendKey}
         onOpenChange={(open: boolean) => setIsOpenSendKey(open)}
-        onSelect={() => setIsOpenSendKey(false)}
+        onSelect={(_event, _value) => setIsOpenSendKey(false)}
       >
         <DropdownList>
           {customButtons?.map(({ onClick, text }) => (

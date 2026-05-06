@@ -9,7 +9,7 @@ import {
   useActiveNamespace,
   YellowExclamationTriangleIcon,
 } from '@openshift-console/dynamic-plugin-sdk';
-import { ExpandableRowContent, Tbody, Td, Tr } from '@patternfly/react-table';
+import { ExpandableRowContent, Table, Tbody, Td, Tr } from '@patternfly/react-table';
 
 import { NAME_COLUMN_ID } from './hooks/constants';
 
@@ -27,48 +27,50 @@ const VirtualMachineDiagnosticTabRow = ({
   const activeColumnsObj = new Set<string>(activeColumns.map(({ id }) => id));
 
   return (
-    <Tbody isExpanded={isExpanded}>
-      <Tr className={cn({ 'VirtualMachineDiagnosticTabRow--row': isExpanded })}>
-        <Td
-          expand={
-            obj?.message && {
-              expandId: `message-${index}`,
-              isExpanded,
-              onToggle: () =>
-                setExpend((expendObj) => {
-                  isExpanded ? expendObj.expended.delete(obj?.id) : expendObj.expended.add(obj?.id);
-                  return { expended: new Set(expendObj.expended), ids: new Set(expendObj.ids) };
-                }),
-              rowIndex: index,
+    <Table>
+      <Tbody isExpanded={isExpanded}>
+        <Tr className={cn({ 'VirtualMachineDiagnosticTabRow--row': isExpanded })}>
+          <Td
+            expand={
+              obj?.message && {
+                expandId: `message-${index}`,
+                isExpanded,
+                onToggle: () =>
+                  setExpend((expendObj) => {
+                    isExpanded ? expendObj.expended.delete(obj?.id) : expendObj.expended.add(obj?.id);
+                    return { expended: new Set(expendObj.expended), ids: new Set(expendObj.ids) };
+                  }),
+                rowIndex: index,
+              }
             }
-          }
-        />
-        {[...activeColumnsObj]?.map((column) => (
-          <Td id={column} key={column}>
-            {column === NAME_COLUMN_ID && dataVolumeResourceLink ? (
-              <ResourceLink
-                groupVersionKind={DataVolumeModelGroupVersionKind}
-                name={obj?.[column]?.toString()}
-                namespace={namespace}
-              />
-            ) : (
-              obj?.[column]?.toString() || NO_DATA_DASH
-            )}
-          </Td>
-        ))}
-      </Tr>
-      {obj?.message && (
-        <Tr isExpanded={isExpanded}>
-          <Td colSpan={12}>
-            <div className="VirtualMachineDiagnosticTabRow--expanded">
-              {obj?.status === 'False' && <RedExclamationCircleIcon />}
-              {!obj?.status && <YellowExclamationTriangleIcon />}
-              <ExpandableRowContent>{obj?.message}</ExpandableRowContent>
-            </div>
-          </Td>
+          />
+          {[...activeColumnsObj]?.map((column) => (
+            <Td id={column} key={column}>
+              {column === NAME_COLUMN_ID && dataVolumeResourceLink ? (
+                <ResourceLink
+                  groupVersionKind={DataVolumeModelGroupVersionKind}
+                  name={obj?.[column]?.toString()}
+                  namespace={namespace}
+                />
+              ) : (
+                obj?.[column]?.toString() || NO_DATA_DASH
+              )}
+            </Td>
+          ))}
         </Tr>
-      )}
-    </Tbody>
+        {obj?.message && (
+          <Tr isExpanded={isExpanded}>
+            <Td colSpan={12}>
+              <div className="VirtualMachineDiagnosticTabRow--expanded">
+                {obj?.status === 'False' && <RedExclamationCircleIcon />}
+                {!obj?.status && <YellowExclamationTriangleIcon />}
+                <ExpandableRowContent>{obj?.message}</ExpandableRowContent>
+              </div>
+            </Td>
+          </Tr>
+        )}
+      </Tbody>
+    </Table>
   );
 };
 

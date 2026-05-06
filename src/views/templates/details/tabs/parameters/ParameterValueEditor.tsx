@@ -3,7 +3,7 @@ import React, { FC, MouseEvent } from 'react';
 import { TemplateParameter } from '@kubevirt-ui/kubevirt-api/console';
 import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { FormGroup, SelectOption, TextInput } from '@patternfly/react-core';
+import { FormGroup, SelectList, SelectOption, TextInput } from '@patternfly/react-core';
 
 import { PARAMETER_VALUE_TYPES } from './constants';
 import { getValueTypeFromParameter } from './utils';
@@ -52,23 +52,25 @@ const SelectParameterValueType: FC<ParameterValueEditorProps> = ({
           selected={valueType}
           toggleProps={{ isDisabled: isEditDisabled }}
         >
-          <SelectOption
-            description={t('Value generated using an expression')}
-            value={PARAMETER_VALUE_TYPES.GENERATED}
-          >
-            <span data-test-id={PARAMETER_VALUE_TYPES.GENERATED}>
-              {t('Generated (expression)')}
-            </span>
-          </SelectOption>
-          <SelectOption
-            description={t('Default value for this parameter')}
-            value={PARAMETER_VALUE_TYPES.VALUE}
-          >
-            <span data-test-id={PARAMETER_VALUE_TYPES.VALUE}>{t('Value')}</span>
-          </SelectOption>
-          <SelectOption description={t('No default value')} value={PARAMETER_VALUE_TYPES.NONE}>
-            <span data-test-id={PARAMETER_VALUE_TYPES.NONE}>{t('None')}</span>
-          </SelectOption>
+          <SelectList>
+            <SelectOption
+              description={t('Value generated using an expression')}
+              value={PARAMETER_VALUE_TYPES.GENERATED}
+            >
+              <span data-test-id={PARAMETER_VALUE_TYPES.GENERATED}>
+                {t('Generated (expression)')}
+              </span>
+            </SelectOption>
+            <SelectOption
+              description={t('Default value for this parameter')}
+              value={PARAMETER_VALUE_TYPES.VALUE}
+            >
+              <span data-test-id={PARAMETER_VALUE_TYPES.VALUE}>{t('Value')}</span>
+            </SelectOption>
+            <SelectOption description={t('No default value')} value={PARAMETER_VALUE_TYPES.NONE}>
+              <span data-test-id={PARAMETER_VALUE_TYPES.NONE}>{t('None')}</span>
+            </SelectOption>
+          </SelectList>
         </FormPFSelect>
       </FormGroup>
       {valueType === PARAMETER_VALUE_TYPES.VALUE && (

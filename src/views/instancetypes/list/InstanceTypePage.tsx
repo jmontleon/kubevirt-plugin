@@ -13,7 +13,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { ListPageProps } from '@kubevirt-utils/utils/types';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { ListPageHeader } from '@openshift-console/dynamic-plugin-sdk';
-import { Tab, Tabs, TabTitleText } from '@patternfly/react-core';
+import { Tab, TabProps, Tabs, TabTitleText } from '@patternfly/react-core';
 
 import InstancetypeCreateButton from './components/InstancetypeCreateButton/InstancetypeCreateButton';
 import ClusterInstancetypeList from './ClusterInstancetypeList';
@@ -74,7 +74,7 @@ const InstanceTypePage: FC<ListPageProps> = (props) => {
         </ListPageHeader>
       </div>
       <Tabs
-        onSelect={(_, tabIndex: number | string) => {
+        onSelect={(_, tabIndex: TabProps['eventKey']) => {
           navigate(
             tabIndex === 0
               ? `/k8s/cluster/${VirtualMachineClusterInstancetypeModelRef}`

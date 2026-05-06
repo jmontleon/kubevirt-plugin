@@ -4,7 +4,7 @@ import EvictionStrategy from 'src/views/templates/details/tabs/scheduling/compon
 
 import { TemplateModel, V1Template } from '@kubevirt-utils/models';
 import { k8sUpdate } from '@openshift-console/dynamic-plugin-sdk';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import { TemplateSchedulingGridProps } from './TemplateSchedulingLeftGrid';
 
@@ -25,8 +25,12 @@ const TemplateSchedulingRightGrid: React.FC<TemplateSchedulingGridProps> = ({
 
   return (
     <DescriptionList className="pf-c-description-list">
-      <DedicatedResources editable={editable} onSubmit={onSubmit} template={template} />
-      <EvictionStrategy editable={editable} onSubmit={onSubmit} template={template} />
+      <DescriptionListGroup>
+        <DedicatedResources editable={editable} onSubmit={onSubmit} template={template} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <EvictionStrategy editable={editable} onSubmit={onSubmit} template={template} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

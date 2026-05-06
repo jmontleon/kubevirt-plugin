@@ -79,7 +79,7 @@ export const fillReviewAndCreate = (vmData: VirtualMachineData) => {
       case 'Upload': {
         cy.get(cView.diskSourceDropDown).click();
         cy.contains(cView.diskSource.UploadBtnMenu, cView.diskSource.UploadBtnText).click();
-        cy.dropFile(diskSource.value, diskSource.value.split('/').pop(), '.pf-v5-c-file-upload');
+        cy.dropFile(diskSource.value, diskSource.value.split('/').pop(), '.pf-v6-c-file-upload');
         break;
       }
       default: {

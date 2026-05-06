@@ -92,7 +92,7 @@ const NetworkInterfaceActions: FC<NetworkInterfaceActionsProps> = ({
     <Dropdown
       isOpen={isDropdownOpen}
       onOpenChange={(open: boolean) => setIsDropdownOpen(open)}
-      onSelect={() => setIsDropdownOpen(false)}
+      onSelect={(_event?: React.MouseEvent<Element, MouseEvent>) => setIsDropdownOpen(false)}
       toggle={KebabToggle({ id: 'toggle-id-network', onClick: onToggle })}
     >
       <DropdownList>

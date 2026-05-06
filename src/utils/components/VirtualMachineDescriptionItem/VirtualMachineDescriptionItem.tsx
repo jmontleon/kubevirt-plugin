@@ -99,7 +99,7 @@ const VirtualMachineDescriptionItem: FC<VirtualMachineDescriptionItemProps> = ({
                 variant="link"
               >
                 {t('Edit')}
-                <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
+                <PencilAltIcon className="co-icon-space-l pf-v6-c-button-icon--plain" />
               </Button>
             </FlexItem>
           )}
@@ -110,7 +110,7 @@ const VirtualMachineDescriptionItem: FC<VirtualMachineDescriptionItemProps> = ({
         className="pf-c-description-list__description"
         data-test-id={testId}
       >
-        {subTitle && <div className="pf-c-description-list__text pf-v5-u-my-sm">{subTitle}</div>}
+        {subTitle && <div className="pf-c-description-list__text pf-v6-u-my-sm">{subTitle}</div>}
         {isEdit && !showEditOnTitle ? description : descriptionData}
       </DescriptionListDescription>
     </DescriptionListGroup>

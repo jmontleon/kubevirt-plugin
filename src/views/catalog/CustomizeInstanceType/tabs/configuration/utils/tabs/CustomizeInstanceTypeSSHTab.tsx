@@ -8,7 +8,6 @@ import {
   Grid,
   GridItem,
   PageSection,
-  PageSectionVariants,
   Stack,
   Title,
 } from '@patternfly/react-core';
@@ -24,7 +23,7 @@ const CustomizeInstanceTypeSSHTab = () => {
   }
 
   return (
-    <PageSection variant={PageSectionVariants.light}>
+    <PageSection variant="secondary">
       <Title headingLevel="h2">
         <SearchItem id="ssh">{t('SSH settings')} </SearchItem>
       </Title>

@@ -20,6 +20,7 @@ import {
   ButtonVariant,
   Checkbox,
   DescriptionList,
+  DescriptionListGroup,
   FormGroup,
   Split,
   SplitItem,
@@ -106,10 +107,12 @@ export const TemplatesCatalogDrawerCreateForm: FC<TemplatesCatalogDrawerCreateFo
                 )}
                 <SplitItem>
                   <DescriptionList className="pf-c-description-list">
-                    <VirtualMachineDescriptionItem
-                      descriptionData={namespace}
-                      descriptionHeader={t('Project')}
-                    />
+                    <DescriptionListGroup>
+                      <VirtualMachineDescriptionItem
+                        descriptionData={namespace}
+                        descriptionHeader={t('Project')}
+                      />
+                    </DescriptionListGroup>
                   </DescriptionList>
                 </SplitItem>
                 <AuthorizedSSHKey authorizedSSHKey={authorizedSSHKey} namespace={namespace} />

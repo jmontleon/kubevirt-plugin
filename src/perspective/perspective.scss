@@ -1,6 +1,6 @@
-.pf-v5-c-page__sidebar .pf-v5-c-nav {
+.pf-v6-c-page__sidebar .pf-v6-c-nav {
   // navbar items with no border
-  a.pf-v5-c-nav__link[data-class='kv-plugin-virt-perspective-element'] {
+  a.pf-v6-c-nav__link[data-class='kv-plugin-virt-perspective-element'] {
     padding-top: var(--pf-global--spacer--sm);
     padding-bottom: var(--pf-global--spacer--sm);
 
@@ -10,7 +10,7 @@
   }
 
   // first level divider with some padding
-  .oc-perspective-nav > li.pf-v5-c-nav__item + .pf-v5-c-divider {
+  .oc-perspective-nav > li.pf-v6-c-nav__item + .pf-v6-c-divider {
     padding-inline-start: var(--pf-global--spacer--md);
     padding-inline-end: var(--pf-global--spacer--3xl);
   }

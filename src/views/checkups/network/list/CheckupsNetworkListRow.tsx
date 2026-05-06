@@ -72,7 +72,7 @@ const CheckupsNetworkListRow = ({ activeColumnIDs, obj: configMap, rowData: { ge
       </TableData>
       <TableData
         activeColumnIDs={activeColumnIDs}
-        className="dropdown-kebab-pf pf-v5-c-table__action"
+        className="dropdown-kebab-pf pf-v6-c-table__action"
         id=""
       >
         <CheckupsNetworkActions

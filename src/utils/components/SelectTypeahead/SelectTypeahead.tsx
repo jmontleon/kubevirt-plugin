@@ -100,7 +100,7 @@ const SelectTypeahead: FC<SelectTypeaheadProps> = ({
 
   const onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: number | string | undefined,
+    value: SelectOptionProps['value'] | undefined,
   ) => {
     if (!value) return;
 

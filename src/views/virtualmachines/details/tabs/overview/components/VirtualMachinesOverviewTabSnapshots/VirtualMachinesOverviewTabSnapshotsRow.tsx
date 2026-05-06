@@ -13,6 +13,7 @@ import VirtualMachineDescriptionItem from '@kubevirt-utils/components/VirtualMac
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import {
   DescriptionList,
+  DescriptionListGroup,
   DescriptionListTermHelpText,
   DescriptionListTermHelpTextButton,
   Dropdown,
@@ -61,23 +62,29 @@ const VirtualMachinesOverviewTabSnapshotsRow: FC<VirtualMachinesOverviewTabSnaps
           <Popover
             bodyContent={
               <DescriptionList className="pf-c-description-list" isHorizontal>
-                <VirtualMachineDescriptionItem
-                  descriptionData={
-                    <>
-                      <Icon />
-                      <span className="icon-spacer">{snapshot?.status?.phase}</span>
-                    </>
-                  }
-                  descriptionHeader={t('Status')}
-                />
-                <VirtualMachineDescriptionItem
-                  descriptionData={timestamp}
-                  descriptionHeader={t('Created')}
-                />
-                <VirtualMachineDescriptionItem
-                  descriptionData={<IndicationLabelList snapshot={snapshot} />}
-                  descriptionHeader={t('Indications')}
-                />
+                <DescriptionListGroup>
+                  <VirtualMachineDescriptionItem
+                    descriptionData={
+                      <>
+                        <Icon />
+                        <span className="icon-spacer">{snapshot?.status?.phase}</span>
+                      </>
+                    }
+                    descriptionHeader={t('Status')}
+                  />
+                </DescriptionListGroup>
+                <DescriptionListGroup>
+                  <VirtualMachineDescriptionItem
+                    descriptionData={timestamp}
+                    descriptionHeader={t('Created')}
+                  />
+                </DescriptionListGroup>
+                <DescriptionListGroup>
+                  <VirtualMachineDescriptionItem
+                    descriptionData={<IndicationLabelList snapshot={snapshot} />}
+                    descriptionHeader={t('Indications')}
+                  />
+                </DescriptionListGroup>
               </DescriptionList>
             }
             headerContent={snapshot?.metadata?.name}
@@ -95,8 +102,8 @@ const VirtualMachinesOverviewTabSnapshotsRow: FC<VirtualMachinesOverviewTabSnaps
       <Dropdown
         isOpen={isKebabOpen}
         onOpenChange={(open: boolean) => setIsKebabOpen(open)}
-        onSelect={() => setIsKebabOpen(false)}
-        popperProps={{ position: 'right' }}
+        onSelect={(_event?: React.MouseEvent<Element, MouseEvent>, _value?: string | number) => setIsKebabOpen(false)}
+        popperProps={{ placement: 'right' }}
         toggle={KebabToggle({ isExpanded: isKebabOpen, onClick: onToggle })}
       >
         <DropdownList>

@@ -8,8 +8,7 @@ import React, {
   useState,
 } from 'react';
 
-import { useClickOutside } from '@kubevirt-utils/hooks/useClickOutside/useClickOutside';
-import { Menu, MenuContent, MenuList, MenuToggle, Popper } from '@patternfly/react-core';
+import { Menu, MenuContainer, MenuContent, MenuToggle } from '@patternfly/react-core';
 
 type MenuHeightsType = {
   [id: string]: number;
@@ -74,11 +73,9 @@ const ComposableDrilldownSelect: FC<ComposableDrilldownMenuProps> = ({
     }
   };
 
-  useClickOutside([menuRef], onToggleClick);
-
   return (
-    <Popper
-      popper={
+    <MenuContainer
+      menu={
         <Menu
           activeMenu={activeMenu}
           containsDrilldown
@@ -92,18 +89,20 @@ const ComposableDrilldownSelect: FC<ComposableDrilldownMenuProps> = ({
           ref={menuRef}
         >
           <MenuContent menuHeight={`${menuHeights[activeMenu]}px`}>
-            <MenuList>{children}</MenuList>
+            <Menu>{children}</Menu>
           </MenuContent>
         </Menu>
       }
-      trigger={
+      toggle={
         <MenuToggle isExpanded={isOpen} isFullWidth onClick={onToggleClick} ref={toggleRef}>
           {toggleLabel}
         </MenuToggle>
       }
-      appendTo={document.getElementById('tab-modal')}
-      direction="up"
-      isVisible={isOpen}
+      isOpen={isOpen}
+      menuRef={menuRef}
+      onOpenChange={(open) => { if (!open) { setIsOpen(false); setMenuDrilledIn([]); setDrilldownPath([]); setActiveMenu(id); } }}
+      popperProps={{ appendTo: document.getElementById('tab-modal') || undefined, direction: 'up' }}
+      toggleRef={toggleRef}
     />
   );
 };

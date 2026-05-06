@@ -6,7 +6,7 @@ import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { diskTypes } from '@kubevirt-utils/resources/vm/utils/disk/constants';
 import { getDiskDrive } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
-import { FormGroup, SelectOption } from '@patternfly/react-core';
+import { FormGroup, SelectList, SelectOption } from '@patternfly/react-core';
 
 import { InterfaceTypes, V1DiskFormState } from '../../utils/types';
 
@@ -35,20 +35,22 @@ const DiskInterfaceSelect: FC<DiskInterfaceSelectProps> = ({ isVMRunning }) => {
           selectedLabel={selectedLabel}
           toggleProps={{ isDisabled: isVMRunning, isFullWidth: true }}
         >
-          {Object.entries(diskInterfaceOptions).map(([id, { description, label }]) => {
-            const isDisabled = diskType === diskTypes.cdrom && id === InterfaceTypes.VIRTIO;
-            return (
-              <SelectOption
-                data-test-id={`disk-interface-select-${id}`}
-                description={description}
-                isDisabled={isDisabled}
-                key={id}
-                value={id}
-              >
-                {label}
-              </SelectOption>
-            );
-          })}
+          <SelectList>
+            {Object.entries(diskInterfaceOptions).map(([id, { description, label }]) => {
+              const isDisabled = diskType === diskTypes.cdrom && id === InterfaceTypes.VIRTIO;
+              return (
+                <SelectOption
+                  data-test-id={`disk-interface-select-${id}`}
+                  description={description}
+                  isDisabled={isDisabled}
+                  key={id}
+                  value={id}
+                >
+                  {label}
+                </SelectOption>
+              );
+            })}
+          </SelectList>
         </FormPFSelect>
         <FormGroupHelperText>
           {t('Hot plug is enabled only for "SCSI" interface')}

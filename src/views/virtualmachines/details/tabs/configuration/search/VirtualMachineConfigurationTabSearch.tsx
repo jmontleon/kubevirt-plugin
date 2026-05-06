@@ -13,8 +13,7 @@ import {
   Menu,
   MenuContent,
   MenuItem,
-  MenuList,
-  Popper,
+  MenuItemProps,
   SearchInput,
   Title,
 } from '@patternfly/react-core';
@@ -83,7 +82,7 @@ const VirtualMachineConfigurationTabSearch: FC<VirtualMachineConfigurationTabSea
     setAutocompleteOptions(isEmptyValue ? searchItems : autoCompleteOptions);
   };
 
-  const onSelect = (e: MouseEvent<Element, globalThis.MouseEvent>, itemId: string) => {
+  const onSelect = (e: MouseEvent<Element, globalThis.MouseEvent>, itemId: MenuItemProps['itemId']) => {
     e.stopPropagation();
     setValue(itemId);
     setIsAutocompleteOpen(false);
@@ -94,11 +93,18 @@ const VirtualMachineConfigurationTabSearch: FC<VirtualMachineConfigurationTabSea
   }, [vm]);
 
   return (
-    <Popper
-      popper={
+    <div>
+      <SearchInput
+        className="VirtualMachineConfigurationTabSearch--main"
+        id="VirtualMachineConfigurationTabSearch-autocomplete-search"
+        onChange={onChange}
+        onClear={onClear}
+        value={value}
+      />
+      {isAutocompleteOpen && (
         <Menu isScrollable onSelect={onSelect}>
           <MenuContent>
-            <MenuList>
+            <Menu>
               {autocompleteOptions.map(({ element, tab }) => (
                 <MenuItem
                   onClick={() =>
@@ -121,21 +127,11 @@ const VirtualMachineConfigurationTabSearch: FC<VirtualMachineConfigurationTabSea
                   </Title>
                 </Bullseye>
               )}
-            </MenuList>
+            </Menu>
           </MenuContent>
         </Menu>
-      }
-      trigger={
-        <SearchInput
-          className="VirtualMachineConfigurationTabSearch--main"
-          id="VirtualMachineConfigurationTabSearch-autocomplete-search"
-          onChange={onChange}
-          onClear={onClear}
-          value={value}
-        />
-      }
-      isVisible={isAutocompleteOpen}
-    />
+      )}
+    </div>
   );
 };
 

@@ -36,7 +36,7 @@ const FirstItemListPopover: FC<FirstItemListPopoverProps> = ({
             isCode
             variant={ClipboardCopyVariant.inlineCompact}
           >
-            {items?.[0]?.ip}
+            {items[0].ip}
           </ClipboardCopy>
         ) : (
           items?.[0]?.ip || NO_DATA_DASH

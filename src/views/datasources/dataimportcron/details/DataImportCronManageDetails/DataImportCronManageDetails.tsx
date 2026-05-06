@@ -41,7 +41,7 @@ export const DataImportCronManageDetails: React.FC<DataImportCronManageDetailsPr
   return (
     <VirtualMachineDescriptionItem
       descriptionData={
-        <DescriptionList
+        <DescriptionListGroup
           className={classnames('pf-c-description-list', 'kv-dataimportcron-managed-details')}
         >
           <VirtualMachineDescriptionItem
@@ -68,7 +68,7 @@ export const DataImportCronManageDetails: React.FC<DataImportCronManageDetailsPr
                       hoverTip={t('Copy to clipboard')}
                       isReadOnly
                     >
-                      {dataImportCron?.spec?.schedule}
+                      {dataImportCron?.spec?.schedule ?? ''}
                     </ClipboardCopy>
                   </DescriptionListDescription>
                 </DescriptionListGroup>
@@ -76,7 +76,7 @@ export const DataImportCronManageDetails: React.FC<DataImportCronManageDetailsPr
             }
             descriptionHeader={t('Scheduling settings')}
           />
-        </DescriptionList>
+        </DescriptionListGroup>
       }
       data-test-id="dataimportcron-manage-details"
       descriptionHeader={t('Automatic update and scheduling')}

@@ -5,8 +5,8 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import {
   DropEvent,
   FileUpload,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
   ValidatedOptions,
 } from '@patternfly/react-core';
 
@@ -80,9 +80,9 @@ const SysprepFileField: FC<SysprepFileFieldProps> = ({ id, onChange, value }) =>
         value={data.value}
       />
       {data.validated === ValidatedOptions.error && (
-        <Text className="kv-sysprep--error" component={TextVariants.p}>
+        <Content className="kv-sysprep--error" component={ContentVariants.p}>
           {t('XML structure is not valid')}
-        </Text>
+        </Content>
       )}
     </>
   );

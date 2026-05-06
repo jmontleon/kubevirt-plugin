@@ -9,9 +9,9 @@ import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants
 import { K8sVerb, useAccessReview } from '@openshift-console/dynamic-plugin-sdk';
 import {
   DescriptionList,
+  DescriptionListGroup,
   Divider,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 
@@ -33,19 +33,21 @@ const InitialRunTab: FC<ConfigurationInnerTabProps> = ({ vm, vmi }) => {
       resource={vm}
     >
       {(resource) => (
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection variant="secondary">
           <Title headingLevel="h2">
             <SearchItem id="initial-run">{t('Initial run')}</SearchItem>
           </Title>
           <DescriptionList className="pf-c-description-list">
-            <InitialRunTabCloudinit
-              canUpdateVM={canUpdateVM}
-              onSubmit={onSubmitYAML}
-              vm={resource}
-              vmi={vmi}
-            />
-            <Divider />
-            <InitialRunTabSysprep canUpdateVM={canUpdateVM} vm={resource} />
+            <DescriptionListGroup>
+              <InitialRunTabCloudinit
+                canUpdateVM={canUpdateVM}
+                onSubmit={onSubmitYAML}
+                vm={resource}
+                vmi={vmi}
+              />
+              <Divider />
+              <InitialRunTabSysprep canUpdateVM={canUpdateVM} vm={resource} />
+            </DescriptionListGroup>
           </DescriptionList>
         </PageSection>
       )}

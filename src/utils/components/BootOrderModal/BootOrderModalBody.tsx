@@ -11,15 +11,12 @@ import {
   DataListCell,
   DataListControl,
   DataListDragButton,
-  DataListItem,
   DataListItemCells,
   DataListItemRow,
-  DragDrop,
-  Draggable,
-  Droppable,
   Split,
   SplitItem,
 } from '@patternfly/react-core';
+import { DragDropSort, DraggableObject } from '@patternfly/react-drag-drop';
 import { MinusCircleIcon } from '@patternfly/react-icons';
 
 import { BootOrderEmptyState } from './BootOrderEmptyState';
@@ -33,28 +30,21 @@ export const BootOrderModalBody: React.FC<{
 }> = ({ changeEditMode, devices, isEditMode, onChange }) => {
   const { t } = useKubevirtTranslation();
 
-  const reorder = (
-    list: BootableDeviceType[],
-    startIndex: number,
-    endIndex: number,
-  ): BootableDeviceType[] => {
-    const result = Array.from(list);
-    const [removed] = result.splice(startIndex, 1);
-    result.splice(endIndex, 0, removed);
-    return result;
-  };
-
-  const onDrop = (source, dest) => {
-    if (dest) {
-      const newBootableDevices = reorder(devices, source.index, dest.index).map(
-        (device, index) => ({
-          ...device,
-          value: { ...device.value, bootOrder: index + 1 },
-        }),
-      );
+  const onDrop = (
+    _event: any,
+    newItems: DraggableObject[],
+    oldIndex?: number,
+    newIndex?: number,
+  ) => {
+    if (oldIndex !== undefined && newIndex !== undefined) {
+      const reordered = Array.from(devices);
+      const [removed] = reordered.splice(oldIndex, 1);
+      reordered.splice(newIndex, 0, removed);
+      const newBootableDevices = reordered.map((device, index) => ({
+        ...device,
+        value: { ...device.value, bootOrder: index + 1 },
+      }));
       onChange(newBootableDevices);
-
-      return true; // Signal that this is a valid drop and not to animate the item returning home.
     }
   };
 
@@ -72,6 +62,49 @@ export const BootOrderModalBody: React.FC<{
 
   const showEmpty = devices.length === 0 && !isEditMode;
 
+  const draggableItems: DraggableObject[] = devices.map(({ type, value }, index) => ({
+    content: (
+      <DataListItemRow>
+        <DataListControl>
+          <DataListDragButton
+            aria-describedby="Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation."
+            aria-label="Reorder"
+            aria-labelledby={value.name}
+            aria-pressed="false"
+          />
+        </DataListControl>
+        <DataListItemCells
+          dataListCells={[
+            <DataListCell key={value.name}>
+              <Split>
+                <SplitItem isFilled>
+                  <span id={value.name}>{value.name}</span>
+
+                  <span className="pf-u-ml-sm">
+                    <DeviceTypeIcon type={type as DeviceType} />
+                  </span>
+                </SplitItem>
+                <SplitItem>
+                  {index !== devices.length - 1 && (
+                    <Button
+                      className="kubevirt-boot-order__delete-btn"
+                      id={`${value.name}-delete-btn`}
+                      onClick={() => onDelete(value.name)}
+                      variant="link"
+                    >
+                      <MinusCircleIcon />
+                    </Button>
+                  )}
+                </SplitItem>
+              </Split>
+            </DataListCell>,
+          ]}
+        />
+      </DataListItemRow>
+    ),
+    id: value.name,
+  }));
+
   return (
     <>
       {showEmpty ? (
@@ -88,57 +121,9 @@ export const BootOrderModalBody: React.FC<{
           title={t('No resource selected')}
         />
       ) : (
-        <>
-          <DragDrop onDrop={onDrop}>
-            <Droppable hasNoWrapper>
-              <DataList aria-label="draggable data list example">
-                {devices.map(({ type, value }, index) => (
-                  <Draggable hasNoWrapper key={value.name}>
-                    <DataListItem aria-labelledby={value.name} ref={React.createRef()}>
-                      <DataListItemRow>
-                        <DataListControl>
-                          <DataListDragButton
-                            aria-describedby="Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation."
-                            aria-label="Reorder"
-                            aria-labelledby={value.name}
-                            aria-pressed="false"
-                          />
-                        </DataListControl>
-                        <DataListItemCells
-                          dataListCells={[
-                            <DataListCell key={value.name}>
-                              <Split>
-                                <SplitItem isFilled>
-                                  <span id={value.name}>{value.name}</span>
-
-                                  <span className="pf-u-ml-sm">
-                                    <DeviceTypeIcon type={type as DeviceType} />
-                                  </span>
-                                </SplitItem>
-                                <SplitItem>
-                                  {index !== devices.length - 1 && (
-                                    <Button
-                                      className="kubevirt-boot-order__delete-btn"
-                                      id={`${value.name}-delete-btn`}
-                                      onClick={() => onDelete(value.name)}
-                                      variant="link"
-                                    >
-                                      <MinusCircleIcon />
-                                    </Button>
-                                  )}
-                                </SplitItem>
-                              </Split>
-                            </DataListCell>,
-                          ]}
-                        />
-                      </DataListItemRow>
-                    </DataListItem>
-                  </Draggable>
-                ))}
-              </DataList>
-            </Droppable>
-          </DragDrop>
-        </>
+        <DragDropSort items={draggableItems} onDrop={onDrop} variant="DataList">
+          <DataList aria-label="draggable data list example" />
+        </DragDropSort>
       )}
     </>
   );

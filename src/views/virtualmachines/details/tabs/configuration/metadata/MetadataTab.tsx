@@ -10,9 +10,9 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getName } from '@kubevirt-utils/resources/shared';
 import {
   DescriptionList,
+  DescriptionListGroup,
   Grid,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 
@@ -27,57 +27,61 @@ const MetadataTab: FC<ConfigurationInnerTabProps> = ({ vm }) => {
   const { createModal } = useModal();
 
   return (
-    <PageSection variant={PageSectionVariants.light}>
+    <PageSection variant="secondary">
       <Title headingLevel="h2">
         <SearchItem id="metadata">{t('Metadata')}</SearchItem>
       </Title>
       <Grid span={6}>
         <DescriptionList className="pf-c-description-list">
-          <VirtualMachineDescriptionItem
-            bodyContent={t(
-              'Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. ',
-            )}
-            onEditClick={() =>
-              createModal(({ isOpen, onClose }) => (
-                <LabelsModal
-                  isOpen={isOpen}
-                  obj={vm}
-                  onClose={onClose}
-                  onLabelsSubmit={(labels) => updateLabels(vm, labels)}
-                />
-              ))
-            }
-            breadcrumb="VirtualMachine.metadata.labels"
-            data-test-id={`${getName(vm)}-labels`}
-            descriptionData={<MetadataTabLabels labels={vm?.metadata?.labels} />}
-            descriptionHeader={<SearchItem id="labels">{t('Labels')}</SearchItem>}
-            editOnTitleJustify
-            isEdit
-            isPopover
-            moreInfoURL={documentationURL.LABELS}
-            showEditOnTitle
-          />
-          <VirtualMachineDescriptionItem
-            bodyContent={t(
-              'Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. ',
-            )}
-            onEditClick={() =>
-              createModal(({ isOpen, onClose }) => (
-                <AnnotationsModal
-                  isOpen={isOpen}
-                  obj={vm}
-                  onClose={onClose}
-                  onSubmit={(annotations) => updateAnnotation(vm, annotations)}
-                />
-              ))
-            }
-            breadcrumb="VirtualMachine.metadata.annotations"
-            descriptionData={<MetadataTabAnnotations annotations={vm?.metadata?.annotations} />}
-            descriptionHeader={<SearchItem id="metadata">{t('Annotations')}</SearchItem>}
-            isEdit
-            isPopover
-            moreInfoURL={documentationURL.ANNOTATIONS}
-          />
+          <DescriptionListGroup>
+            <VirtualMachineDescriptionItem
+              bodyContent={t(
+                'Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. ',
+              )}
+              onEditClick={() =>
+                createModal(({ isOpen, onClose }) => (
+                  <LabelsModal
+                    isOpen={isOpen}
+                    obj={vm}
+                    onClose={onClose}
+                    onLabelsSubmit={(labels) => updateLabels(vm, labels)}
+                  />
+                ))
+              }
+              breadcrumb="VirtualMachine.metadata.labels"
+              data-test-id={`${getName(vm)}-labels`}
+              descriptionData={<MetadataTabLabels labels={vm?.metadata?.labels} />}
+              descriptionHeader={<SearchItem id="labels">{t('Labels')}</SearchItem>}
+              editOnTitleJustify
+              isEdit
+              isPopover
+              moreInfoURL={documentationURL.LABELS}
+              showEditOnTitle
+            />
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <VirtualMachineDescriptionItem
+              bodyContent={t(
+                'Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. ',
+              )}
+              onEditClick={() =>
+                createModal(({ isOpen, onClose }) => (
+                  <AnnotationsModal
+                    isOpen={isOpen}
+                    obj={vm}
+                    onClose={onClose}
+                    onSubmit={(annotations) => updateAnnotation(vm, annotations)}
+                  />
+                ))
+              }
+              breadcrumb="VirtualMachine.metadata.annotations"
+              descriptionData={<MetadataTabAnnotations annotations={vm?.metadata?.annotations} />}
+              descriptionHeader={<SearchItem id="metadata">{t('Annotations')}</SearchItem>}
+              isEdit
+              isPopover
+              moreInfoURL={documentationURL.ANNOTATIONS}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </Grid>
     </PageSection>
