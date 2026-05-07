@@ -1,6 +1,5 @@
 import { V1VirtualMachine, V1Volume } from '@kubevirt-ui/kubevirt-api/kubevirt';
 import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
-import { SelectOptionObject } from '@patternfly/react-core/deprecated';
 
 import { EnvironmentKind, EnvironmentVariable } from './constants';
 
@@ -83,11 +82,18 @@ export const areEnvironmentsChanged = (
   return !allEnvsInInitial || environments.length !== initialEnvironments.length;
 };
 
-export class EnvironmentOption implements SelectOptionObject {
+export class EnvironmentOption {
   private kind: EnvironmentKind;
   private name: string;
 
   toString = (): string => this.name;
+
+  compareTo = (value: any): boolean => {
+    if (value instanceof EnvironmentOption) {
+      return this.name === value.name && this.kind === value.kind;
+    }
+    return false;
+  };
 
   constructor(name: string, kind: EnvironmentKind) {
     this.name = name;

@@ -1,9 +1,8 @@
 import React, { FC } from 'react';
 
-import { SelectOption } from '@patternfly/react-core/deprecated';
+import { SelectOption } from '@patternfly/react-core';
 
 import { EnvironmentKind, MapKindToAbbr } from '../constants';
-import { EnvironmentOption } from '../utils';
 
 type EnvironmentSelectOptionProps = {
   isDisabled?: boolean;
@@ -12,7 +11,7 @@ type EnvironmentSelectOptionProps = {
 };
 
 const EnvironmentSelectOption: FC<EnvironmentSelectOptionProps> = ({ isDisabled, kind, name }) => (
-  <SelectOption isDisabled={isDisabled} value={new EnvironmentOption(name, kind)}>
+  <SelectOption isDisabled={isDisabled} value={name} description={kind}>
     <span className="sr-only">{kind}</span>
     <span className={`co-m-resource-icon co-m-resource-${kind}`}>{MapKindToAbbr[kind]}</span>
     {name}

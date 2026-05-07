@@ -1,13 +1,21 @@
-import React, { ChangeEvent, FC, ReactElement, useCallback, useState } from 'react';
+import React, { FC, useCallback, useMemo, useState } from 'react';
 
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Alert, Divider } from '@patternfly/react-core';
-import { Select, SelectGroup, SelectVariant } from '@patternfly/react-core/deprecated';
+import {
+  Alert,
+  Divider,
+  MenuToggle,
+  MenuToggleElement,
+  Select,
+  SelectGroup,
+  SelectList,
+  TextInputGroup,
+  TextInputGroupMain,
+} from '@patternfly/react-core';
 
 import { EnvironmentKind, MapKindToAbbr } from '../constants';
 import useEnvironmentsResources from '../hooks/useEnvironmentsResources';
-import { EnvironmentOption } from '../utils';
 
 import EnvironmentSelectOption from './EnvironmentSelectOption';
 
@@ -33,6 +41,7 @@ const EnvironmentSelectResource: FC<EnvironmentSelectResourceProps> = ({
   const { t } = useKubevirtTranslation();
 
   const [isOpen, setOpen] = useState(false);
+  const [filterValue, setFilterValue] = useState('');
 
   const {
     configMaps,
@@ -42,44 +51,46 @@ const EnvironmentSelectResource: FC<EnvironmentSelectResourceProps> = ({
     serviceAccounts,
   } = useEnvironmentsResources(namespace);
 
-  const onFilter = useCallback(
-    (event: ChangeEvent<HTMLInputElement>, value: string): ReactElement[] => {
-      const filteredSecrets = secrets
-        ?.filter((secret) => secret.metadata.name.includes(value))
-        ?.map((secret) => (
-          <EnvironmentSelectOption
-            isDisabled={environmentNamesSelected?.includes(secret.metadata.name)}
-            key={secret.metadata.name}
-            kind={EnvironmentKind.secret}
-            name={secret.metadata.name}
-          />
-        ));
+  const filteredSecrets = useMemo(
+    () =>
+      secrets?.filter(
+        (secret) => !filterValue || secret.metadata.name.includes(filterValue),
+      ) || [],
+    [secrets, filterValue],
+  );
 
-      const filteredConfigMaps = configMaps
-        ?.filter((configMap) => configMap.metadata.name.includes(value))
-        ?.map((configMap) => (
-          <EnvironmentSelectOption
-            isDisabled={environmentNamesSelected?.includes(configMap.metadata.name)}
-            key={configMap.metadata.name}
-            kind={EnvironmentKind.configMap}
-            name={configMap.metadata.name}
-          />
-        ));
+  const filteredConfigMaps = useMemo(
+    () =>
+      configMaps?.filter(
+        (configMap) => !filterValue || configMap.metadata.name.includes(filterValue),
+      ) || [],
+    [configMaps, filterValue],
+  );
 
-      const filteredServiceAccounts = serviceAccounts
-        ?.filter((serviceAccount) => serviceAccount.metadata.name.includes(value))
-        ?.map((serviceAccount) => (
-          <EnvironmentSelectOption
-            isDisabled={environmentNamesSelected?.includes(serviceAccount.metadata.name)}
-            key={serviceAccount.metadata.name}
-            kind={EnvironmentKind.serviceAccount}
-            name={serviceAccount.metadata.name}
-          />
-        ));
+  const filteredServiceAccounts = useMemo(
+    () =>
+      serviceAccounts?.filter(
+        (serviceAccount) =>
+          !filterValue || serviceAccount.metadata.name.includes(filterValue),
+      ) || [],
+    [serviceAccounts, filterValue],
+  );
 
-      return [...filteredSecrets, ...filteredConfigMaps, ...filteredServiceAccounts];
+  const onSelect = useCallback(
+    (_event: React.MouseEvent | undefined, value: string) => {
+      // Determine the kind from the value by checking which list contains it
+      const isSecret = secrets?.some((s) => s.metadata.name === value);
+      const isConfigMap = configMaps?.some((cm) => cm.metadata.name === value);
+      const selectedKind = isSecret
+        ? EnvironmentKind.secret
+        : isConfigMap
+          ? EnvironmentKind.configMap
+          : EnvironmentKind.serviceAccount;
+      onChange(diskName, value as string, serial, selectedKind);
+      setOpen(false);
+      setFilterValue('');
     },
-    [configMaps, environmentNamesSelected, secrets, serviceAccounts],
+    [configMaps, diskName, onChange, secrets, serial],
   );
 
   if (!loaded) return <Loading />;
@@ -98,58 +109,69 @@ const EnvironmentSelectResource: FC<EnvironmentSelectResourceProps> = ({
 
   return (
     <Select
-      onSelect={(event, selection: EnvironmentOption) => {
-        onChange(diskName, selection.getName(), serial, selection.getKind());
-        setOpen(false);
-      }}
-      toggleIcon={
-        kind ? (
-          <span className={`co-m-resource-icon co-m-resource-${kind}`}>{MapKindToAbbr[kind]}</span>
-        ) : null
-      }
+      toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
+        <MenuToggle
+          isExpanded={isOpen}
+          isFullWidth
+          onClick={() => setOpen((prev) => !prev)}
+          ref={toggleRef}
+        >
+          {kind && (
+            <span className={`co-m-resource-icon co-m-resource-${kind}`}>
+              {MapKindToAbbr[kind]}
+            </span>
+          )}
+          {environmentName || t('Select a resource')}
+        </MenuToggle>
+      )}
       aria-labelledby="environment-name-header"
-      hasInlineFilter
       isOpen={isOpen}
-      maxHeight={400}
-      menuAppendTo="parent"
-      onFilter={onFilter}
-      onToggle={(_, isExpanded) => setOpen(isExpanded)}
-      placeholderText={t('Select a resource')}
-      selections={new EnvironmentOption(environmentName, kind)}
-      variant={SelectVariant.single}
+      onOpenChange={setOpen}
+      onSelect={onSelect}
+      selected={environmentName}
     >
-      <SelectGroup key="group1" label={t('Secrets')}>
-        {secrets.map((secret) => (
-          <EnvironmentSelectOption
-            isDisabled={environmentNamesSelected?.includes(secret.metadata.name)}
-            key={secret.metadata.name}
-            kind={EnvironmentKind.secret}
-            name={secret.metadata.name}
-          />
-        ))}
-      </SelectGroup>
-      <Divider key="divider1" />
-      <SelectGroup key="group2" label={t('Config Maps')}>
-        {configMaps.map((configMap) => (
-          <EnvironmentSelectOption
-            isDisabled={environmentNamesSelected?.includes(configMap.metadata.name)}
-            key={configMap.metadata.name}
-            kind={EnvironmentKind.configMap}
-            name={configMap.metadata.name}
-          />
-        ))}
-      </SelectGroup>
-      <Divider key="divider2" />
-      <SelectGroup key="group3" label={t('Service Accounts')}>
-        {serviceAccounts.map((serviceAccount) => (
-          <EnvironmentSelectOption
-            isDisabled={environmentNamesSelected?.includes(serviceAccount.metadata.name)}
-            key={serviceAccount.metadata.name}
-            kind={EnvironmentKind.serviceAccount}
-            name={serviceAccount.metadata.name}
-          />
-        ))}
-      </SelectGroup>
+      <TextInputGroup>
+        <TextInputGroupMain
+          onChange={(_event, val) => setFilterValue(val)}
+          placeholder={t('Filter')}
+          value={filterValue}
+        />
+      </TextInputGroup>
+      <Divider />
+      <SelectList>
+        <SelectGroup key="group1" label={t('Secrets')}>
+          {filteredSecrets.map((secret) => (
+            <EnvironmentSelectOption
+              isDisabled={environmentNamesSelected?.includes(secret.metadata.name)}
+              key={secret.metadata.name}
+              kind={EnvironmentKind.secret}
+              name={secret.metadata.name}
+            />
+          ))}
+        </SelectGroup>
+        <Divider key="divider1" />
+        <SelectGroup key="group2" label={t('Config Maps')}>
+          {filteredConfigMaps.map((configMap) => (
+            <EnvironmentSelectOption
+              isDisabled={environmentNamesSelected?.includes(configMap.metadata.name)}
+              key={configMap.metadata.name}
+              kind={EnvironmentKind.configMap}
+              name={configMap.metadata.name}
+            />
+          ))}
+        </SelectGroup>
+        <Divider key="divider2" />
+        <SelectGroup key="group3" label={t('Service Accounts')}>
+          {filteredServiceAccounts.map((serviceAccount) => (
+            <EnvironmentSelectOption
+              isDisabled={environmentNamesSelected?.includes(serviceAccount.metadata.name)}
+              key={serviceAccount.metadata.name}
+              kind={EnvironmentKind.serviceAccount}
+              name={serviceAccount.metadata.name}
+            />
+          ))}
+        </SelectGroup>
+      </SelectList>
     </Select>
   );
 };
