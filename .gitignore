@@ -14,6 +14,7 @@ scripts/ca.crt
 scripts/console-client-secret
 *.json-*
 *.env
+.husky/
 
 # Personal Cursor rules (not shared with team)
 .cursor/rules/personal-*.mdc
