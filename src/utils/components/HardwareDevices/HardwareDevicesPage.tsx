@@ -66,7 +66,6 @@ const HardwareDevicesPage: FC<any> = (props) => {
               'Various types of hardware devices are assigned to virtual machines in the cluster',
             )}
             position={PopoverPosition.right}
-            size="headingXl"
           />
         </Flex>
       </PageSection>

@@ -21,7 +21,13 @@ import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
-import { DescriptionList, DescriptionListGroup, Grid, GridItem, Title } from '@patternfly/react-core';
+import {
+  DescriptionList,
+  DescriptionListGroup,
+  Grid,
+  GridItem,
+  Title,
+} from '@patternfly/react-core';
 import { LinkIcon } from '@patternfly/react-icons';
 
 import VirtualMachinesInstancesStatus from '../../../../../components/VirtualMachinesInstancesStatus';
@@ -57,7 +63,7 @@ const Details: React.FC<DetailsProps> = ({ pathname, vmi }) => {
   return (
     <div>
       <a className="link-icon" href={`${pathname}#details`}>
-        <LinkIcon size="sm" />
+        <LinkIcon />
       </a>
       <Title className="co-section-heading" headingLevel="h2">
         {t('VirtualMachineInstance Details')}

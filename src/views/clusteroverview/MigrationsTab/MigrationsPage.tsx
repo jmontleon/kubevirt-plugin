@@ -39,7 +39,7 @@ const MigrationsPage: FC = () => {
   return (
     <>
       <DocumentTitle>{t('Compute migrations')}</DocumentTitle>
-      <Page className="migrations-page__layout">
+      <div className="migrations-page__layout">
         <PageSection className="migrations-page__sticky-header" hasBodyWrapper={false}>
           <Breadcrumb>
             <BreadcrumbItem>

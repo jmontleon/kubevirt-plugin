@@ -67,7 +67,6 @@ export const TemplatesCatalogHeader: FC<{
                   promptType={OLSPromptType.DEFAULT_TEMPLATES}
                 />
               )}
-              size="headingLg"
             />
           </>
         )}
@@ -95,25 +94,31 @@ export const TemplatesCatalogHeader: FC<{
         </div>
 
         <Split hasGutter>
-          <SplitItem component={<div className="co-catalog-page__num-items">{pluralize(itemCount, 'item')}</div>} />
-          <SplitItem component={
-            <ToggleGroup aria-label="list-or-grid-toggle" isCompact>
-              <ToggleGroupItem
-                aria-label="template list button"
-                buttonId="template-list-btn"
-                icon={<ListIcon />}
-                isSelected={filters?.isList}
-                onChange={() => onFilterChange(CATALOG_FILTERS.IS_LIST, true)}
-              />
-              <ToggleGroupItem
-                aria-label="template grid button"
-                buttonId="template-grid-btn"
-                icon={<ThIcon />}
-                isSelected={!filters?.isList}
-                onChange={() => onFilterChange(CATALOG_FILTERS.IS_LIST, false)}
-              />
-            </ToggleGroup>
-          } />
+          <SplitItem
+            component={
+              <div className="co-catalog-page__num-items">{pluralize(itemCount, 'item')}</div>
+            }
+          />
+          <SplitItem
+            component={
+              <ToggleGroup aria-label="list-or-grid-toggle" isCompact>
+                <ToggleGroupItem
+                  aria-label="template list button"
+                  buttonId="template-list-btn"
+                  icon={<ListIcon />}
+                  isSelected={filters?.isList}
+                  onChange={() => onFilterChange(CATALOG_FILTERS.IS_LIST, true)}
+                />
+                <ToggleGroupItem
+                  aria-label="template grid button"
+                  buttonId="template-grid-btn"
+                  icon={<ThIcon />}
+                  isSelected={!filters?.isList}
+                  onChange={() => onFilterChange(CATALOG_FILTERS.IS_LIST, false)}
+                />
+              </ToggleGroup>
+            }
+          />
         </Split>
       </Flex>
     </div>

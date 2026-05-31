@@ -54,7 +54,7 @@ const StatusCountItem: FC<StatusCountItemProps> = ({
   );
 
   const wrappedCount = tooltip ? (
-    <Tooltip appendTo="inline" content={tooltip} isContentLeftAligned>
+    <Tooltip content={tooltip} isContentLeftAligned>
       <span className="status-count-item__tooltip-trigger" tabIndex={0}>
         {countContent}
       </span>

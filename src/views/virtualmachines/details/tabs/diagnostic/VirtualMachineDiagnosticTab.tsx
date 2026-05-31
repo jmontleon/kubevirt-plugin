@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom-v5-compat';
 
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Tab, Tabs, TabProps, TabTitleText } from '@patternfly/react-core';
+import { Tab, TabProps, Tabs, TabTitleText } from '@patternfly/react-core';
 import { NavPageComponentProps } from '@virtualmachines/details/utils/types';
 
 import useDiagnosticData from './hooks/useDianosticData';
@@ -35,7 +35,7 @@ const VirtualMachineDiagnosticTab: FC<NavPageComponentProps> = ({ obj: vm }) => 
     <div className="VirtualMachineDiagnosticTab--main">
       <Tabs
         onSelect={(_, key: TabProps['eventKey']) => {
-          navigate(createURLDiagnostic(location.pathname, key));
+          navigate(createURLDiagnostic(location.pathname, String(key)));
           setActiveTabKey(key);
         }}
         activeKey={activeTabKey}

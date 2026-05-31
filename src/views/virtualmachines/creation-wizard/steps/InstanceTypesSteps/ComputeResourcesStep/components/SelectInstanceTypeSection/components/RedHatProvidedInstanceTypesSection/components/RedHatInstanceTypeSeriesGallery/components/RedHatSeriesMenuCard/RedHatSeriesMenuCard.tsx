@@ -73,7 +73,7 @@ const RedHatSeriesMenuCard: FC<RedHatSeriesMenuCardProps> = ({ rhSeriesItem }) =
   );
 
   return (
-    <Tooltip appendTo="inline" content={<MarkdownTooltipContent content={descriptionAnnotation} />}>{card}</Tooltip>
+    <Tooltip content={<MarkdownTooltipContent content={descriptionAnnotation} />}>{card}</Tooltip>
   );
 };
 

@@ -1,10 +1,7 @@
 import React, { FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import {
-  ChartDonutUtilization,
-  ChartLabel,
-} from '@patternfly/react-charts';
+import { ChartDonutUtilization, ChartLabel } from '@patternfly/react-charts/victory';
 import { Card, CardTitle, Flex, FlexItem } from '@patternfly/react-core';
 
 import { STATUS_CHART_THRESHOLDS } from '../../utils/constants';

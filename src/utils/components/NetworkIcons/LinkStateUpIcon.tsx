@@ -11,7 +11,6 @@ import './LinkStateIcon.scss';
 const LinkStateUpIcon: FC<NetworkIconProps> = ({ configuredState, runtimeState }) => {
   return (
     <Tooltip
-      appendTo="inline"
       content={
         <StateText
           {...{

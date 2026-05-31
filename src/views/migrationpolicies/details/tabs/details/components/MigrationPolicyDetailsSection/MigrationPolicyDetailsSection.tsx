@@ -57,7 +57,7 @@ const MigrationPolicyDetailsSection: FC<MigrationPolicyDetailsSectionProps> = ({
   return (
     <div>
       <a className="link-icon" href={`${pathname}#details`}>
-        <LinkIcon size="sm" />
+        <LinkIcon />
       </a>
       <Title className="kv-details-section-heading" headingLevel="h2">
         {t('MigrationPolicy details')}

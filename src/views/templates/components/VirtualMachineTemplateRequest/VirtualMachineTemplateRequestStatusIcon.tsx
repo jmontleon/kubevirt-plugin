@@ -26,7 +26,7 @@ const VirtualMachineTemplateRequestStatusIcon: FC<VirtualMachineTemplateRequestS
 
   if (status === VMTemplateRequestStatus.Failed) {
     return (
-      <Tooltip appendTo="inline" content={message || t('Unknown error')}>
+      <Tooltip content={message || t('Unknown error')}>
         <span>
           <RedExclamationCircleIcon />
           <span className="pf-v6-u-ml-sm">{t('Failed')}</span>

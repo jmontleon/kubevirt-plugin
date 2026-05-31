@@ -27,7 +27,6 @@ const VirtualMachineDiagnosticTabTableTitle: FC<VirtualMachineDiagnosticTabTable
         />
       )}
       helpIconClassName="pf-v6-u-ml-sm"
-      size="headingMd"
     />
   </Title>
 );
