@@ -9,6 +9,7 @@ const NotInstalledIconWithTooltip: FC = () => {
 
   return (
     <Tooltip
+      appendTo="inline"
       content={t('Click "Configure features" to install this feature')}
       position={TooltipPosition.right}
     >

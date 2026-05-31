@@ -1,7 +1,7 @@
 import React, { FC, MouseEventHandler, ReactNode } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Button, Icon, IconSize, Popover, PopoverPosition } from '@patternfly/react-core';
+import { Button, Popover, PopoverPosition } from '@patternfly/react-core';
 import { HelpIcon } from '@patternfly/react-icons';
 
 import './HelpTextIcon.scss';
@@ -16,7 +16,6 @@ type HelpTextIconProps = {
   helpIconClassName?: string;
   onClick?: MouseEventHandler<HTMLSpanElement>;
   position?: PopoverPosition;
-  size?: IconSize;
 };
 
 const HelpTextIcon: FC<HelpTextIconProps> = ({
@@ -29,7 +28,6 @@ const HelpTextIcon: FC<HelpTextIconProps> = ({
   helpIconClassName = '',
   onClick,
   position = PopoverPosition.top,
-  size,
 }) => {
   const { t } = useKubevirtTranslation();
 
@@ -45,9 +43,9 @@ const HelpTextIcon: FC<HelpTextIconProps> = ({
     >
       <Button
         icon={
-          <Icon className={helpIconClassName} onClick={onClick} size={size}>
+          <span className={helpIconClassName} onClick={onClick}>
             <HelpIcon className="help-icon" />
-          </Icon>
+          </span>
         }
         aria-label={buttonAriaLabel ?? t('Help')}
         hasNoPadding

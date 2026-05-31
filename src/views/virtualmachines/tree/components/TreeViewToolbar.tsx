@@ -31,29 +31,39 @@ const TreeViewToolbar: FC<TreeViewToolbarProps> = ({ onSearch }) => {
     <Toolbar className="vms-tree-view-toolbar" isSticky>
       <ToolbarContent className="vms-tree-view-toolbar-content">
         <Stack className="vms-tree-view__toolbar-section">
-          <StackItem>
-            <TreeViewSearch
-              className="vms-tree-view__search-input"
-              id={TREE_VIEW_SEARCH_ID}
-              name={TREE_VIEW_SEARCH_ID}
-              onSearch={onSearch}
-              placeholder={isACMPage ? t('Search clusters and projects') : t('Search projects')}
-            />
-          </StackItem>
-          <StackItem className="pf-v6-u-mb-md">
-            <Split>
-              <SplitItem className="pf-v6-u-ml-md">
-                <Content component="p">{t('Show only projects with VirtualMachines')}</Content>
-              </SplitItem>
-              <SplitItem isFilled />
-              <Switch
-                checked={showEmptyProjects === HIDE}
-                className="vms-tree-view__toolbar-switch"
-                isReversed
-                onChange={(_, checked) => setShowEmptyProjects(checked ? HIDE : SHOW)}
+          <StackItem
+            component={
+              <TreeViewSearch
+                className="vms-tree-view__search-input"
+                id={TREE_VIEW_SEARCH_ID}
+                name={TREE_VIEW_SEARCH_ID}
+                onSearch={onSearch}
+                placeholder={isACMPage ? t('Search clusters and projects') : t('Search projects')}
               />
-            </Split>
-          </StackItem>
+            }
+          />
+          <StackItem
+            className="pf-v6-u-mb-md"
+            component={
+              <Split>
+                <SplitItem
+                  className="pf-v6-u-ml-md"
+                  component={
+                    <Content component="p">
+                      {t('Show only projects with VirtualMachines')}
+                    </Content>
+                  }
+                />
+                <SplitItem isFilled />
+                <Switch
+                  checked={showEmptyProjects === HIDE}
+                  className="vms-tree-view__toolbar-switch"
+                  isReversed
+                  onChange={(_, checked) => setShowEmptyProjects(checked ? HIDE : SHOW)}
+                />
+              </Split>
+            }
+          />
           <Divider />
         </Stack>
       </ToolbarContent>

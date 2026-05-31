@@ -29,7 +29,7 @@ import { getCPU, getDisks } from '@kubevirt-utils/resources/vm';
 import { networksHavePodNetwork } from '@kubevirt-utils/resources/vm/utils/network/utils';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
-import { Alert, DescriptionList, ExpandableSection } from '@patternfly/react-core';
+import { Alert, DescriptionList, DescriptionListGroup, ExpandableSection } from '@patternfly/react-core';
 
 import { useDrawerContext } from './hooks/useDrawerContext';
 import TemplateExpandableDescription from './TemplateExpandableDescription';
@@ -63,74 +63,76 @@ export const TemplateInfoSection: FC = memo(() => {
       toggleText={t('Template info')}
     >
       <DescriptionList>
-        <DescriptionItem descriptionData={displayName} descriptionHeader={t('Operating system')} />
-        <DescriptionItem
-          descriptionData={`${WORKLOADS_LABELS[workload] || t('Other')} ${
-            isDefaultTemplate ? t('(default)') : ''
-          }`}
-          descriptionHeader={t('Workload type')}
-        />
-        <DescriptionItem
-          descriptionData={<TemplateExpandableDescription description={description} />}
-          descriptionHeader={t('Description')}
-        />
-        <DescriptionItem
-          descriptionData={
-            documentationUrl ? (
-              <ExternalLink href={documentationUrl} text={t('Refer to documentation')} />
-            ) : (
-              notAvailable
-            )
-          }
-          descriptionHeader={t('Documentation')}
-        />
-        <AdditionalResources template={template} />
-        <DescriptionItem
-          bodyContent={
-            <CPUDescription
-              cpu={getCPU(vm)}
-              helperTextResource={CpuMemHelperTextResources.FutureVM}
-            />
-          }
-          onEditClick={() =>
-            createModal(({ isOpen, onClose }) => (
-              <CPUMemoryModal
-                isOpen={isOpen}
-                onClose={onClose}
-                onSubmit={updateVMCPUMemory(vmNamespace, setVM, setVM)}
-                templateNamespace={template?.metadata?.namespace}
-                vm={vm}
+        <DescriptionListGroup>
+          <DescriptionItem descriptionData={displayName} descriptionHeader={t('Operating system')} />
+          <DescriptionItem
+            descriptionData={`${WORKLOADS_LABELS[workload] || t('Other')} ${
+              isDefaultTemplate ? t('(default)') : ''
+            }`}
+            descriptionHeader={t('Workload type')}
+          />
+          <DescriptionItem
+            descriptionData={<TemplateExpandableDescription description={description} />}
+            descriptionHeader={t('Description')}
+          />
+          <DescriptionItem
+            descriptionData={
+              documentationUrl ? (
+                <ExternalLink href={documentationUrl} text={t('Refer to documentation')} />
+              ) : (
+                notAvailable
+              )
+            }
+            descriptionHeader={t('Documentation')}
+          />
+          <AdditionalResources template={template} />
+          <DescriptionItem
+            bodyContent={
+              <CPUDescription
+                cpu={getCPU(vm)}
+                helperTextResource={CpuMemHelperTextResources.FutureVM}
               />
-            ))
-          }
-          data-test-id="edit-cpu-mem"
-          descriptionData={<CPUMemory vm={vm} />}
-          descriptionHeader={t('CPU | Memory')}
-          isEdit
-          isPopover
-          olsObj={vm}
-          promptType={OLSPromptType.CPU_MEMORY}
-        />
-        <DescriptionItem
-          descriptionData={
-            <WizardOverviewNetworksTable interfaces={interfaces} networks={networks} />
-          }
-          descriptionHeader={t('Network interfaces ({{networks}})', { networks: networks?.length })}
-        />
-        {isIPv6SingleStack && hasPodNetwork && (
-          <Alert
-            isInline
-            title={t("Can't use Pod networking in IPv6 single-stack cluster")}
-            variant="warning"
-          >
-            {networks.length === 1 &&
-              t('Click Customize VirtualMachine to add a different network interface')}
-          </Alert>
-        )}
-        <DescriptionItem
-          descriptionData={<WizardOverviewDisksTable vm={vm} />}
-          descriptionHeader={t('Disks ({{disks}})', { disks: disks?.length })}
-        />
+            }
+            onEditClick={() =>
+              createModal(({ isOpen, onClose }) => (
+                <CPUMemoryModal
+                  isOpen={isOpen}
+                  onClose={onClose}
+                  onSubmit={updateVMCPUMemory(vmNamespace, setVM, setVM)}
+                  templateNamespace={template?.metadata?.namespace}
+                  vm={vm}
+                />
+              ))
+            }
+            data-test-id="edit-cpu-mem"
+            descriptionData={<CPUMemory vm={vm} />}
+            descriptionHeader={t('CPU | Memory')}
+            isEdit
+            isPopover
+            olsObj={vm}
+            promptType={OLSPromptType.CPU_MEMORY}
+          />
+          <DescriptionItem
+            descriptionData={
+              <WizardOverviewNetworksTable interfaces={interfaces} networks={networks} />
+            }
+            descriptionHeader={t('Network interfaces ({{networks}})', { networks: networks?.length })}
+          />
+          {isIPv6SingleStack && hasPodNetwork && (
+            <Alert
+              isInline
+              title={t("Can't use Pod networking in IPv6 single-stack cluster")}
+              variant="warning"
+            >
+              {networks.length === 1 &&
+                t('Click Customize VirtualMachine to add a different network interface')}
+            </Alert>
+          )}
+          <DescriptionItem
+            descriptionData={<WizardOverviewDisksTable vm={vm} />}
+            descriptionHeader={t('Disks ({{disks}})', { disks: disks?.length })}
+          />
+        </DescriptionListGroup>
       </DescriptionList>
     </ExpandableSection>
   );

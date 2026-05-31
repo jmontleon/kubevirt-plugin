@@ -18,13 +18,11 @@ const CreationMethodTileGroup: FC = () => {
     >
       {[VMCreationMethod.INSTANCE_TYPE, VMCreationMethod.TEMPLATE, VMCreationMethod.CLONE].map(
         (method) => (
-          <SplitItem key={method}>
-            <CreationMethodTile
+          <SplitItem key={method} component={<CreationMethodTile
               creationMethod={method}
               isChecked={creationMethod === method}
               setSelectedCreationMethod={setCreationMethod}
-            />
-          </SplitItem>
+            />} />
         ),
       )}
     </Split>

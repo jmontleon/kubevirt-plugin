@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import { useLocation } from 'react-router-dom-v5-compat';
 
 import { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { Divider, PageSection } from '@patternfly/react-core';
+import { Divider, Page, PageSection } from '@patternfly/react-core';
 
 import Details from './components/Details/Details';
 import Services from './components/Services/Services';
@@ -19,7 +19,7 @@ const VirtualMachinesInstancePageDetailsTab: FC<VirtualMachinesInstancePageDetai
   const location = useLocation();
 
   return (
-    <div className="VirtualMachinesInstanceDetailsTab">
+    <Page className="VirtualMachinesInstanceDetailsTab">
       <PageSection>
         <Details pathname={location?.pathname} vmi={vmi} />
       </PageSection>
@@ -31,7 +31,7 @@ const VirtualMachinesInstancePageDetailsTab: FC<VirtualMachinesInstancePageDetai
       <PageSection>
         <ActiveUserList pathname={location?.pathname} vmi={vmi} />
       </PageSection>
-    </div>
+    </Page>
   );
 };
 

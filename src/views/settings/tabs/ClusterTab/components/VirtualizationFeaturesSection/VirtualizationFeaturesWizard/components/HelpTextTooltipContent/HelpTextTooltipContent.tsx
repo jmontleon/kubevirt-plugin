@@ -21,14 +21,10 @@ const HelpTextTooltipContent: FC<HelpTextTooltipContentProps> = ({
 
   return (
     <Stack className="feature-wizard-help-text-content" hasGutter>
-      <StackItem>
-        <h3 className="feature-wizard-help-text-content__title">{titleText}</h3>
-      </StackItem>
-      <StackItem>{bodyText}</StackItem>
+      <StackItem component={<h3 className="feature-wizard-help-text-content__title">{titleText}</h3>} />
+      <StackItem component={bodyText} />
       {linkURL && (
-        <StackItem>
-          <ExternalLink href={linkURL}>{t('Read more')}</ExternalLink>
-        </StackItem>
+        <StackItem component={<ExternalLink href={linkURL}>{t('Read more')}</ExternalLink>} />
       )}
     </Stack>
   );

@@ -22,7 +22,7 @@ const PopoverContentWithLightspeedButton: FC<PopoverContentWithLightspeedButtonP
   promptType,
 }) => (
   <Stack hasGutter>
-    <StackItem>{content}</StackItem>
+    <StackItem component={content} />
     <LightspeedPopoverContentFooter
       breadcrumb={breadcrumb}
       hide={hide}

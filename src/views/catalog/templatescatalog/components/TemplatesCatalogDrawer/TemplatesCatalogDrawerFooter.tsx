@@ -59,11 +59,9 @@ export const TemplatesCatalogDrawerFooter: FC<TemplateCatalogDrawerFooterProps> 
     <Stack className="template-catalog-drawer-info">
       <div className="template-catalog-drawer-footer-section">
         <Stack hasGutter>
-          <StackItem>
-            <Title headingLevel="h1" size="lg">
+          <StackItem component={<Title headingLevel="h1" size="lg">
               {t('Quick create VirtualMachine')}
-            </Title>
-          </StackItem>
+            </Title>} />
           <TemplatesCatalogDrawerCreateForm
             authorizedSSHKey={!loadError && authorizedSSHKeys?.[namespace]}
             namespace={namespace}

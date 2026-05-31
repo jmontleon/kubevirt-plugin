@@ -9,15 +9,9 @@ const TemplateStep = () => {
 
   return (
     <Stack hasGutter>
-      <StackItem>
-        <Title headingLevel="h1" size={TitleSizes.lg}>
-          {t('Templates')}
-        </Title>
-      </StackItem>
-      <StackItem>{t('Select a Template to create your VirtualMachine from.')}</StackItem>
-      <StackItem>
-        <TemplatesCatalog />
-      </StackItem>
+      <StackItem component={<Title headingLevel="h1" size={TitleSizes.lg}>{t('Templates')}</Title>} />
+      <StackItem component={t('Select a Template to create your VirtualMachine from.')} />
+      <StackItem component={<TemplatesCatalog />} />
     </Stack>
   );
 };

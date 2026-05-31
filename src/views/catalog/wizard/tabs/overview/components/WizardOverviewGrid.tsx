@@ -35,7 +35,7 @@ import { readableSizeUnit } from '@kubevirt-utils/utils/units';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { getCatalogURL } from '@multicluster/urls';
-import { DescriptionList, Grid, GridItem, Switch } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, Grid, GridItem, Switch } from '@patternfly/react-core';
 import DeletionProtectionModal from '@virtualmachines/details/tabs/configuration/details/components/DeletionProtection/DeletionProtectionModal';
 import { VM_DELETION_PROTECTION_LABEL } from '@virtualmachines/details/tabs/configuration/details/components/DeletionProtection/utils/constants';
 import { VMDeletionProtectionOptions } from '@virtualmachines/details/tabs/configuration/details/components/DeletionProtection/utils/types';
@@ -116,6 +116,7 @@ const WizardOverviewGrid: FC<WizardOverviewGridProps> = ({ tabsData, updateVM, v
     <Grid className="wizard-overview-tab__grid" hasGutter>
       <GridItem rowSpan={4} span={6}>
         <DescriptionList>
+          <DescriptionListGroup>
           <WizardDescriptionItem
             helperPopover={{
               content: t('Name of the VirtualMachine'),
@@ -310,10 +311,12 @@ const WizardOverviewGrid: FC<WizardOverviewGridProps> = ({ tabsData, updateVM, v
             testId="wizard-overview-workload-profile"
             title={t('Workload profile')}
           />
+          </DescriptionListGroup>
         </DescriptionList>
       </GridItem>
       <GridItem rowSpan={4} span={6}>
         <DescriptionList>
+          <DescriptionListGroup>
           <WizardDescriptionItem
             description={
               <WizardOverviewNetworksTable
@@ -427,6 +430,7 @@ const WizardOverviewGrid: FC<WizardOverviewGridProps> = ({ tabsData, updateVM, v
             data-test-id="deletion-protection"
             title={t('Deletion protection')}
           />
+          </DescriptionListGroup>
         </DescriptionList>
       </GridItem>
     </Grid>

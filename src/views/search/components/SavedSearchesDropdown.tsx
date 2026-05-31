@@ -6,8 +6,7 @@ import {
   DropdownItem,
   DropdownList,
   Flex,
-  Icon,
-  MenuItemAction,
+  MenuItem,
   MenuToggle,
   Spinner,
 } from '@patternfly/react-core';
@@ -33,9 +32,7 @@ const SavedSearchesDropdown: FC = () => {
           className={emptyStateWrapperClass}
           gap={{ default: 'gapSm' }}
         >
-          <Icon status="danger">
-            <ExclamationCircleIcon />
-          </Icon>
+          <ExclamationCircleIcon className="pf-v6-u-danger-color-100" />
           <span>{t('Failed to load searches')}</span>
         </Flex>
       );
@@ -68,7 +65,7 @@ const SavedSearchesDropdown: FC = () => {
           <DropdownItem
             actions={
               <div data-test={`delete-search-item-${name}`}>
-                <MenuItemAction
+                <MenuItem
                   aria-label={t('Delete saved search')}
                   icon={<TrashIcon />}
                   onClick={() => deleteSearch(name)}
@@ -99,7 +96,7 @@ const SavedSearchesDropdown: FC = () => {
       )}
       isOpen={open}
       onOpenChange={(isOpen: boolean) => setOpen(isOpen)}
-      popperProps={{ position: 'end' }}
+      popperProps={{ appendTo: 'inline', placement: 'bottom-end' }}
     >
       {renderChildren()}
     </Dropdown>

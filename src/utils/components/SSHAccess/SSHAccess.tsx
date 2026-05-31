@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 
 import { IoK8sApiCoreV1Service } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import ConsoleOverVirtctl from './components/ConsoleOverVirtctl';
 import SSHCommand from './components/SSHCommand';
@@ -23,9 +23,13 @@ const SSHAccess: FC<SSHAccessProps> = ({
   return (
     <DescriptionList>
       {!isCustomizeInstanceType && (
-        <SSHCommand sshService={sshService} sshServiceLoaded={sshServiceLoaded} vm={vm} />
+        <DescriptionListGroup>
+          <SSHCommand sshService={sshService} sshServiceLoaded={sshServiceLoaded} vm={vm} />
+        </DescriptionListGroup>
       )}
-      <ConsoleOverVirtctl vm={vm} />
+      <DescriptionListGroup>
+        <ConsoleOverVirtctl vm={vm} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

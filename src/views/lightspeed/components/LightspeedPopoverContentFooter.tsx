@@ -24,19 +24,23 @@ const LightspeedPopoverContentFooter: FC<LightspeedPopoverContentFooterProps> = 
   const breadcrumbs = <Breadcrumbs breadcrumb={breadcrumb} />;
 
   if (!hasOLSConsole) {
-    return breadcrumb ? <StackItem>{breadcrumbs}</StackItem> : null;
+    return breadcrumb ? <StackItem component={breadcrumbs} /> : null;
   }
 
   return (
-    <StackItem>
-      <Split className="pf-v6-u-mt-md">
-        {breadcrumb && <SplitItem>{breadcrumbs}</SplitItem>}
-        <SplitItem isFilled />
-        <SplitItem>
-          <LightspeedHelpButton obj={obj} onClick={hide} promptType={promptType} />
-        </SplitItem>
-      </Split>
-    </StackItem>
+    <StackItem
+      component={
+        <Split className="pf-v6-u-mt-md">
+          {breadcrumb && <SplitItem component={breadcrumbs} />}
+          <SplitItem isFilled />
+          <SplitItem
+            component={
+              <LightspeedHelpButton obj={obj} onClick={hide} promptType={promptType} />
+            }
+          />
+        </Split>
+      }
+    />
   );
 };
 

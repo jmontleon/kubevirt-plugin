@@ -25,17 +25,15 @@ const SummaryStatusIcon: FC<SummaryStatusIconProps> = ({ installState, operatorH
 
   return (
     <Split className="summary-status-icon">
-      <SplitItem className="summary-status-icon__icon summary-status-icon__icon-margin">
-        {Icon && <Icon />}
-      </SplitItem>
-      <SplitItem className="summary-status-icon__message">{message}</SplitItem>
-      <SplitItem>
-        {installFailed(installState) && (
+      <SplitItem className="summary-status-icon__icon summary-status-icon__icon-margin" component={Icon && <Icon />} />
+      <SplitItem className="summary-status-icon__message" component={message} />
+      <SplitItem component={
+        installFailed(installState) && (
           <SettingsLink forceExternal showExternalIcon to={operatorHubURL}>
             {t('Manage')}
           </SettingsLink>
-        )}
-      </SplitItem>
+        )
+      } />
     </Split>
   );
 };

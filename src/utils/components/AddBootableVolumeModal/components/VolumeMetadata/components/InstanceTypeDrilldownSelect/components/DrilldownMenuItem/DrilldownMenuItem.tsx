@@ -1,6 +1,6 @@
 import React, { ComponentClass, FC, ReactNode } from 'react';
 
-import { Divider, DrilldownMenu, MenuItem } from '@patternfly/react-core';
+import { Divider, Menu, MenuItem } from '@patternfly/react-core';
 
 type DrilldownMenuItemProps = {
   Icon?: ComponentClass;
@@ -11,13 +11,13 @@ type DrilldownMenuItemProps = {
 const DrilldownMenuItem: FC<DrilldownMenuItemProps> = ({ children, Icon, id, label }) => (
   <MenuItem
     drilldownMenu={
-      <DrilldownMenu id={id}>
+      <Menu id={id}>
         <MenuItem direction="up" itemId={`${id}_breadcrumb`}>
           {label}
         </MenuItem>
         <Divider component="li" />
         {children}
-      </DrilldownMenu>
+      </Menu>
     }
     direction="down"
     icon={Icon && <Icon />}

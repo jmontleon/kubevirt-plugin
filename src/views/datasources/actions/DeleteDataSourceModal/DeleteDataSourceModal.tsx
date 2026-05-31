@@ -67,23 +67,23 @@ const DeleteDataSourceModal: FC<DeleteDataSourceModalProps> = ({
       submitBtnVariant={ButtonVariant.danger}
     >
       <Stack hasGutter>
-        <StackItem>
-          <ConfirmActionMessage obj={dataSource} />
-        </StackItem>
+        <StackItem component={<ConfirmActionMessage obj={dataSource} />} />
         {sourceExists && (
-          <StackItem>
-            <Checkbox
-              label={
-                <Trans t={t}>
-                  Delete {{ kind: pvc?.kind }} source <b>{{ name: getName(pvc) }}</b> in namespace{' '}
-                  <b>{{ namespace: getNamespace(pvc) }}</b>
-                </Trans>
-              }
-              id="delete-pvc-checkbox"
-              isChecked={deletePVC}
-              onChange={(_event, val) => setDeletePVC(val)}
-            />
-          </StackItem>
+          <StackItem
+            component={
+              <Checkbox
+                label={
+                  <Trans t={t}>
+                    Delete {{ kind: pvc?.kind }} source <b>{{ name: getName(pvc) }}</b> in
+                    namespace <b>{{ namespace: getNamespace(pvc) }}</b>
+                  </Trans>
+                }
+                id="delete-pvc-checkbox"
+                isChecked={deletePVC}
+                onChange={(_event, val) => setDeletePVC(val)}
+              />
+            }
+          />
         )}
       </Stack>
     </TabModal>

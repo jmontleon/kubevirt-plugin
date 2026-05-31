@@ -155,15 +155,14 @@ export const WizardDescriptionItem: FC<WizardDescriptionItemProps> = memo(
             </Button>
           </DescriptionListDescription>
         ) : (
-          <div data-test-id={testId}>
-            <DescriptionListDescription
-              className={classNames({ 'co-editable-label-group': isLabelEditor })}
-            >
-              {description ?? (
-                <span className="pf-v6-u-text-color-subtle">{t('Not available')}</span>
-              )}
-            </DescriptionListDescription>
-          </div>
+          <DescriptionListDescription
+            data-test-id={testId}
+            className={classNames({ 'co-editable-label-group': isLabelEditor })}
+          >
+            {description ?? (
+              <span className="pf-v6-u-text-color-subtle">{t('Not available')}</span>
+            )}
+          </DescriptionListDescription>
         )}
       </DescriptionListGroup>
     );

@@ -28,7 +28,7 @@ describe('SnapshotDeadlineFormField', () => {
     const select = screen.getByRole('combobox');
     expect(select).toBeInTheDocument();
 
-    const options = screen.getAllByRole('option');
+    const options = screen.getAllByRole('menuitem');
     const expectedCount = Object.keys(deadlineUnits).length;
     expect(options).toHaveLength(expectedCount);
     expect(expectedCount).toBe(3);
@@ -37,7 +37,7 @@ describe('SnapshotDeadlineFormField', () => {
   it('should not expose Milliseconds as a deadline unit option (regression)', () => {
     render(<SnapshotDeadlineFormField {...defaultProps} />);
 
-    const options = screen.getAllByRole('option');
+    const options = screen.getAllByRole('menuitem');
     const optionLabels = options.map((opt) => opt.textContent ?? '');
 
     expect(optionLabels.some((label) => label.includes('Milliseconds'))).toBe(false);
@@ -49,7 +49,7 @@ describe('SnapshotDeadlineFormField', () => {
     (labelPart, valuePart) => {
       render(<SnapshotDeadlineFormField {...defaultProps} />);
 
-      const options = screen.getAllByRole('option');
+      const options = screen.getAllByRole('menuitem');
       const optionLabels = options.map((opt) => opt.textContent?.trim() ?? '');
 
       expect(optionLabels.some((l) => l.includes(labelPart) && l.includes(valuePart))).toBe(true);

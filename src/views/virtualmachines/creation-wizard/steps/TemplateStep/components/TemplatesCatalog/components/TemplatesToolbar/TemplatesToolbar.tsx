@@ -16,22 +16,14 @@ type TemplatesToolbarProps = {
 const TemplatesToolbar: FC<TemplatesToolbarProps> = ({ filters, onFilterChange }) => {
   return (
     <Split hasGutter>
-      <SplitItem>
-        <TemplatesCatalogProjectsDropdown
+      <SplitItem component={<TemplatesCatalogProjectsDropdown
           onChange={(project) => onFilterChange(CATALOG_FILTERS.NAMESPACE, project)}
           selectedProject={filters.namespace}
-        />
-      </SplitItem>
-      <SplitItem>
-        <TemplatesCatalogFilters filters={filters} onFilterChange={onFilterChange} />
-      </SplitItem>
-      <SplitItem>
-        <TemplatesSearchInput filters={filters} onFilterChange={onFilterChange} />
-      </SplitItem>
+        />} />
+      <SplitItem component={<TemplatesCatalogFilters filters={filters} onFilterChange={onFilterChange} />} />
+      <SplitItem component={<TemplatesSearchInput filters={filters} onFilterChange={onFilterChange} />} />
       <SplitItem isFilled />
-      <SplitItem>
-        <TemplatesCatalogStyleToggle filters={filters} onFilterChange={onFilterChange} />
-      </SplitItem>
+      <SplitItem component={<TemplatesCatalogStyleToggle filters={filters} onFilterChange={onFilterChange} />} />
     </Split>
   );
 };

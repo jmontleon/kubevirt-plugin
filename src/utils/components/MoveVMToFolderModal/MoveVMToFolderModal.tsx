@@ -38,20 +38,24 @@ const MoveVMToFolderModal: FC<MoveVMToFolderModalProps> = ({ isOpen, onClose, on
       submitBtnText={t('Save')}
     >
       <Stack hasGutter>
-        <StackItem>
-          <Trans t={t}>
-            Move <b>{getName(vm)}</b> VirtualMachine to folder
-          </Trans>
-        </StackItem>
-        <StackItem>
-          <FolderSelect
-            cluster={getCluster(vm)}
-            isFullWidth
-            namespace={getNamespace(vm)}
-            selectedFolder={folderName}
-            setSelectedFolder={setFolderName}
-          />
-        </StackItem>
+        <StackItem
+          component={
+            <Trans t={t}>
+              Move <b>{getName(vm)}</b> VirtualMachine to folder
+            </Trans>
+          }
+        />
+        <StackItem
+          component={
+            <FolderSelect
+              cluster={getCluster(vm)}
+              isFullWidth
+              namespace={getNamespace(vm)}
+              selectedFolder={folderName}
+              setSelectedFolder={setFolderName}
+            />
+          }
+        />
         <SelectedFolderIndicator folderName={folderName} />
       </Stack>
     </TabModal>

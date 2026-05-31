@@ -100,15 +100,13 @@ const CheckupsSelfValidationDetailsPageSection: FC<
         results={results}
       />
       {!results && isJobCompleted && (
-        <PageSection>
-          <Card>
-            <CardBody>
-              <div className="center-content">
-                <div>{t('No results available')}</div>
-              </div>
-            </CardBody>
-          </Card>
-        </PageSection>
+        <Card>
+          <CardBody>
+            <div className="center-content">
+              <div>{t('No results available')}</div>
+            </div>
+          </CardBody>
+        </Card>
       )}
       {results?.tests && (
         <div className="test-results-section">

@@ -65,8 +65,7 @@ const LightspeedHelpButton: FC<LightspeedHelpButtonProps> = ({
       {!loaded ? (
         <Skeleton className="lightspeed-help-button-skeleton" />
       ) : (
-        <Button className="pf-v6-u-py-0" onClick={() => handleClick()} variant={ButtonVariant.link}>
-          <AIExperienceIcon />
+        <Button className="pf-v6-u-py-0" onClick={() => handleClick()} variant={ButtonVariant.link} icon={<AIExperienceIcon />}>
           {isTroubleshootContext ? t('Troubleshoot') : t('Learn more')}
         </Button>
       )}

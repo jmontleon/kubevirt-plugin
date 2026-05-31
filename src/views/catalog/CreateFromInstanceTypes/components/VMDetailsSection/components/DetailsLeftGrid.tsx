@@ -16,7 +16,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { convertResourceArrayToMap } from '@kubevirt-utils/resources/shared';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
-import { DescriptionList, TextInput } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, TextInput } from '@patternfly/react-core';
 
 import { getCPUAndMemoryFromDefaultInstanceType, getOSFromDefaultPreference } from '../utils/utils';
 
@@ -63,59 +63,69 @@ const DetailsLeftGrid: FC<DetailsLeftGridProps> = ({
 
   return (
     <DescriptionList isHorizontal>
-      <DescriptionItem
-        descriptionData={
-          <>
-            <TextInput
-              onChange={(_event, newVMName) =>
-                setInstanceTypeVMState({
-                  payload: newVMName,
-                  type: instanceTypeActionType.setVMName,
-                })
-              }
-              aria-label="instancetypes virtualmachine name"
-              data-test-id="instancetypes-vm-name-input"
-              isRequired
-              name="vmname"
-              onBlur={() => setVmNameTouched(true)}
-              type="text"
-              validated={vmNameTouched ? vmNameValidated : undefined}
-              value={vmName}
-            />
-            <VMNameValidationHelperText touched={vmNameTouched} vmName={vmName} />
-          </>
-        }
-        descriptionHeader={t('Name')}
-        isRequired
-      />
-      {treeViewFoldersEnabled && (
+      <DescriptionListGroup>
         <DescriptionItem
           descriptionData={
-            <FolderSelect
-              setSelectedFolder={(newFolder) => {
-                setInstanceTypeVMState({
-                  payload: newFolder,
-                  type: instanceTypeActionType.setFolder,
-                });
-              }}
-              cluster={cluster}
-              isFullWidth
-              namespace={vmNamespaceTarget}
-              selectedFolder={folder}
-            />
+            <>
+              <TextInput
+                onChange={(_event, newVMName) =>
+                  setInstanceTypeVMState({
+                    payload: newVMName,
+                    type: instanceTypeActionType.setVMName,
+                  })
+                }
+                aria-label="instancetypes virtualmachine name"
+                data-test-id="instancetypes-vm-name-input"
+                isRequired
+                name="vmname"
+                onBlur={() => setVmNameTouched(true)}
+                type="text"
+                validated={vmNameTouched ? vmNameValidated : undefined}
+                value={vmName}
+              />
+              <VMNameValidationHelperText touched={vmNameTouched} vmName={vmName} />
+            </>
           }
-          descriptionHeader={t('Folder')}
+          descriptionHeader={t('Name')}
+          isRequired
         />
+      </DescriptionListGroup>
+      {treeViewFoldersEnabled && (
+        <DescriptionListGroup>
+          <DescriptionItem
+            descriptionData={
+              <FolderSelect
+                setSelectedFolder={(newFolder) => {
+                  setInstanceTypeVMState({
+                    payload: newFolder,
+                    type: instanceTypeActionType.setFolder,
+                  });
+                }}
+                cluster={cluster}
+                isFullWidth
+                namespace={vmNamespaceTarget}
+                selectedFolder={folder}
+              />
+            }
+            descriptionHeader={t('Folder')}
+          />
+        </DescriptionListGroup>
       )}
-      <DescriptionItem
-        descriptionData={operatingSystem}
-        descriptionHeader={t('Operating system')}
-      />
-      <DescriptionItem
-        descriptionData={selectedInstanceType?.name}
-        descriptionHeader={t('InstanceType')}
-      />
-      <DescriptionItem descriptionData={cpuMemoryString} descriptionHeader={t('CPU | Memory')} />
+      <DescriptionListGroup>
+        <DescriptionItem
+          descriptionData={operatingSystem}
+          descriptionHeader={t('Operating system')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DescriptionItem
+          descriptionData={selectedInstanceType?.name}
+          descriptionHeader={t('InstanceType')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DescriptionItem descriptionData={cpuMemoryString} descriptionHeader={t('CPU | Memory')} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

@@ -5,7 +5,7 @@ import CreateFromInstanceType from '@catalog/CreateFromInstanceTypes/CreateFromI
 import TemplatesCatalog from '@catalog/templatescatalog/TemplatesCatalog';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getCatalogURL } from '@multicluster/urls';
-import { PageSection, Stack, StackItem, Tab, Tabs, Title } from '@patternfly/react-core';
+import { Stack, StackItem, Tab, TabProps, Tabs, Title } from '@patternfly/react-core';
 import { CatalogIcon, ImageIcon } from '@patternfly/react-icons';
 
 import CreateVMTabTitle from './components/CreateVMTabTitle/CreateVMTabTitle';
@@ -25,21 +25,19 @@ const CreateVMHorizontalNav: FC = () => {
 
   const catalogURL = useMemo(() => getCatalogURL(params?.cluster, params?.ns), [params]);
 
-  const handleTabClick = (_event: MouseEvent, tabIndex: CREATE_VM_TAB) => {
-    setCurrentTab(tabIndex);
+  const handleTabClick = (_event: MouseEvent, tabIndex: TabProps['eventKey']) => {
+    setCurrentTab(tabIndex as CREATE_VM_TAB);
     navigate(`${catalogURL}${tabIndex}`);
   };
 
   return (
     <div className="create-vm-horizontal-nav">
-      <PageSection>
-        <Stack hasGutter>
-          <StackItem>
-            <Title headingLevel="h1">{t('Create new VirtualMachine')}</Title>
-          </StackItem>
-          <StackItem>{t('Select an option to create a VirtualMachine from.')}</StackItem>
-        </Stack>
-      </PageSection>
+      <Stack hasGutter>
+        <StackItem>
+          <Title headingLevel="h1">{t('Create new VirtualMachine')}</Title>
+        </StackItem>
+        <StackItem>{t('Select an option to create a VirtualMachine from.')}</StackItem>
+      </Stack>
       <Tabs activeKey={currentTab} onSelect={handleTabClick} usePageInsets>
         <Tab
           data-test="instancetypes-tab"

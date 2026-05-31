@@ -8,7 +8,7 @@ export const instanceTab = '[data-test="instancetypes-tab"]';
 
 // project
 export const projectDropdown = '.templates-catalog-project-dropdown';
-export const projectItem = '.pf-v6-c-context-selector__menu-list-item';
+export const projectItem = '.pf-v6-c-menu__list-item';
 export const allItems = '[data-test-id="catalog-template-filter-all-items"]';
 export const listBtn = '#template-list-btn';
 export const gridBtn = '#template-grid-btn';

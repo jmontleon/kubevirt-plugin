@@ -23,9 +23,7 @@ export const FormPasswordInput = forwardRef<HTMLInputElement, FormPasswordInputP
           ref={ref}
           type={passwordHidden ? 'password' : 'text'}
         />
-        <Button onClick={() => setPasswordHidden(!passwordHidden)} variant={ButtonVariant.link}>
-          {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
-        </Button>
+        <Button onClick={() => setPasswordHidden(!passwordHidden)} variant={ButtonVariant.link} icon={passwordHidden ? <EyeIcon /> : <EyeSlashIcon />} />
       </Split>
     );
   },

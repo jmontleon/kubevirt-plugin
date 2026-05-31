@@ -4,7 +4,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import {
   ChartDonutUtilization,
   ChartLabel,
-} from '@patternfly/react-charts/dist/esm/victory/components';
+} from '@patternfly/react-charts';
 import { Card, CardTitle, Flex, FlexItem } from '@patternfly/react-core';
 
 import { STATUS_CHART_THRESHOLDS } from '../../utils/constants';

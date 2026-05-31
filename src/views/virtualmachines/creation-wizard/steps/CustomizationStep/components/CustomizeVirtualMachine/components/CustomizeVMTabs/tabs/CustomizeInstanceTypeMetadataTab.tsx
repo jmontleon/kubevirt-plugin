@@ -8,7 +8,7 @@ import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { updateCustomizeInstanceType } from '@kubevirt-utils/store/customizeInstanceType';
 import { vmSignal } from '@kubevirt-utils/store/customizeInstanceType';
-import { DescriptionList, Grid, PageSection, Title } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, Grid, Title } from '@patternfly/react-core';
 
 const CustomizeInstanceTypeMetadataTab = () => {
   const { t } = useKubevirtTranslation();
@@ -29,29 +29,31 @@ const CustomizeInstanceTypeMetadataTab = () => {
     );
 
   return (
-    <PageSection>
+    <div>
       <Title headingLevel="h2">
         <SearchItem id="metadata">{t('Metadata')}</SearchItem>
       </Title>
       <Grid span={6}>
         <DescriptionList>
-          <DescriptionItemLabels
-            descriptionHeaderWrapper={(children) => <SearchItem id="labels">{children}</SearchItem>}
-            model={VirtualMachineModel}
-            onLabelsSubmit={(labels) => updateMetadata(labels, 'labels')}
-            resource={vm}
-          />
-          <DescriptionItemAnnotations
-            descriptionHeaderWrapper={(children) => (
-              <SearchItem id="annotations">{children}</SearchItem>
-            )}
-            model={VirtualMachineModel}
-            onAnnotationsSubmit={(annotations) => updateMetadata(annotations, 'annotations')}
-            resource={vm}
-          />
+          <DescriptionListGroup>
+            <DescriptionItemLabels
+              descriptionHeaderWrapper={(children) => <SearchItem id="labels">{children}</SearchItem>}
+              model={VirtualMachineModel}
+              onLabelsSubmit={(labels) => updateMetadata(labels, 'labels')}
+              resource={vm}
+            />
+            <DescriptionItemAnnotations
+              descriptionHeaderWrapper={(children) => (
+                <SearchItem id="annotations">{children}</SearchItem>
+              )}
+              model={VirtualMachineModel}
+              onAnnotationsSubmit={(annotations) => updateMetadata(annotations, 'annotations')}
+              resource={vm}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </Grid>
-    </PageSection>
+    </div>
   );
 };
 

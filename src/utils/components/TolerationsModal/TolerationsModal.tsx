@@ -97,41 +97,41 @@ const TolerationsModal: React.FC<TolerationsModalProps> = ({
       onSubmit={onSubmit}
     >
       <Stack hasGutter>
-        <StackItem>{vmi && <ModalPendingChangesAlert />}</StackItem>
-        <StackItem>
-          <TolerationModalDescriptionText />
-        </StackItem>
-        <StackItem>
-          <div className="pf-c-form">
-            <LabelsList
-              addRowText={t('Add toleration')}
-              emptyStateAddRowText={t('Add toleration to specify qualifying Nodes')}
-              isEmpty={tolerationLabelsEmpty}
-              model={!isEmpty(nodes) && NodeModel}
-              onLabelAdd={onSelectorLabelAdd}
-            >
-              {!tolerationLabelsEmpty && (
-                <>
-                  <TolerationListHeaders />
-                  {tolerationsLabels.map((label) => (
-                    <TolerationEditRow
-                      key={label.id}
-                      label={label}
-                      onChange={onTolerationChange}
-                      onDelete={onTolerationDelete}
-                    />
-                  ))}
-                </>
+        <StackItem component={vmi && <ModalPendingChangesAlert />} />
+        <StackItem component={<TolerationModalDescriptionText />} />
+        <StackItem
+          component={
+            <div className="pf-c-form">
+              <LabelsList
+                addRowText={t('Add toleration')}
+                emptyStateAddRowText={t('Add toleration to specify qualifying Nodes')}
+                isEmpty={tolerationLabelsEmpty}
+                model={!isEmpty(nodes) && NodeModel}
+                onLabelAdd={onSelectorLabelAdd}
+              >
+                {!tolerationLabelsEmpty && (
+                  <>
+                    <TolerationListHeaders />
+                    {tolerationsLabels.map((label) => (
+                      <TolerationEditRow
+                        key={label.id}
+                        label={label}
+                        onChange={onTolerationChange}
+                        onDelete={onTolerationDelete}
+                      />
+                    ))}
+                  </>
+                )}
+              </LabelsList>
+              {!tolerationLabelsEmpty && nodesLoaded && (
+                <NodeCheckerAlert
+                  nodesLoaded={nodesLoaded}
+                  qualifiedNodes={tolerationsLabels?.length === 0 ? nodes : qualifiedNodes}
+                />
               )}
-            </LabelsList>
-            {!tolerationLabelsEmpty && nodesLoaded && (
-              <NodeCheckerAlert
-                nodesLoaded={nodesLoaded}
-                qualifiedNodes={tolerationsLabels?.length === 0 ? nodes : qualifiedNodes}
-              />
-            )}
-          </div>
-        </StackItem>
+            </div>
+          }
+        />
       </Stack>
     </TabModal>
   );

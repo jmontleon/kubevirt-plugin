@@ -65,7 +65,7 @@ export const DataImportCronManageDetails: React.FC<DataImportCronManageDetailsPr
                       hoverTip={t('Copy to clipboard')}
                       isReadOnly
                     >
-                      {dataImportCron?.spec?.schedule}
+                      {dataImportCron?.spec?.schedule ?? ''}
                     </ClipboardCopy>
                   </DescriptionListDescription>
                 </DescriptionListGroup>

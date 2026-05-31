@@ -15,7 +15,7 @@ import OwnerDetailsItem from '@kubevirt-utils/components/OwnerDetailsItem/OwnerD
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
-import { DescriptionList, Grid, GridItem } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, Grid, GridItem } from '@patternfly/react-core';
 
 import DataSourceImportCronDescription from '../DataSourceImportCronDescription/DataSourceImportCronDescription';
 
@@ -36,51 +36,55 @@ export const DataSourceDetailsGrid: React.FC<DataSourceDetailsGridProps> = ({ da
     <Grid hasGutter>
       <GridItem span={5}>
         <DescriptionList>
-          <DescriptionItemName model={DataSourceModel} resource={dataSource} />
-          <DescriptionItemNamespace model={DataSourceModel} resource={dataSource} />
-          <DescriptionItemLabels model={DataSourceModel} resource={dataSource} />
-          <DescriptionItemAnnotations model={DataSourceModel} resource={dataSource} />
-          <DescriptionItemCreatedAt model={DataSourceModel} resource={dataSource} />
-          <OwnerDetailsItem obj={dataSource} />
+          <DescriptionListGroup>
+            <DescriptionItemName model={DataSourceModel} resource={dataSource} />
+            <DescriptionItemNamespace model={DataSourceModel} resource={dataSource} />
+            <DescriptionItemLabels model={DataSourceModel} resource={dataSource} />
+            <DescriptionItemAnnotations model={DataSourceModel} resource={dataSource} />
+            <DescriptionItemCreatedAt model={DataSourceModel} resource={dataSource} />
+            <OwnerDetailsItem obj={dataSource} />
+          </DescriptionListGroup>
         </DescriptionList>
       </GridItem>
       <GridItem span={1} />
       <GridItem span={5}>
         <DescriptionList>
-          {dataImportCron && (
-            <DataSourceImportCronDescription
-              dataImportCronName={dataImportCron}
-              namespace={dataSource?.metadata?.namespace}
-            />
-          )}
-          {pvcSourceName && pvcSourceNamespace && (
+          <DescriptionListGroup>
+            {dataImportCron && (
+              <DataSourceImportCronDescription
+                dataImportCronName={dataImportCron}
+                namespace={dataSource?.metadata?.namespace}
+              />
+            )}
+            {pvcSourceName && pvcSourceNamespace && (
+              <DescriptionItem
+                descriptionData={
+                  <ResourceLink
+                    kind={PersistentVolumeClaimModel.kind}
+                    name={pvcSourceName}
+                    namespace={pvcSourceNamespace}
+                  />
+                }
+                descriptionHeader={t('Source')}
+              />
+            )}
             <DescriptionItem
-              descriptionData={
-                <ResourceLink
-                  kind={PersistentVolumeClaimModel.kind}
-                  name={pvcSourceName}
-                  namespace={pvcSourceNamespace}
-                />
-              }
-              descriptionHeader={t('Source')}
+              bodyContent={t('The default InstanceType for this volume.')}
+              descriptionData={<DataSourceInstanceTypeLink dataSource={dataSource} />}
+              descriptionHeader={t('Default InstanceType')}
+              isPopover
+              olsObj={dataSource}
+              promptType={OLSPromptType.DEFAULT_INSTANCETYPE}
             />
-          )}
-          <DescriptionItem
-            bodyContent={t('The default InstanceType for this volume.')}
-            descriptionData={<DataSourceInstanceTypeLink dataSource={dataSource} />}
-            descriptionHeader={t('Default InstanceType')}
-            isPopover
-            olsObj={dataSource}
-            promptType={OLSPromptType.DEFAULT_INSTANCETYPE}
-          />
-          <DescriptionItem
-            bodyContent={<PreferencePopoverContent />}
-            descriptionData={<DataSourcePreferenceLink dataSource={dataSource} />}
-            descriptionHeader={t('Preference')}
-            isPopover
-            olsObj={dataSource}
-            promptType={OLSPromptType.PREFERENCE}
-          />
+            <DescriptionItem
+              bodyContent={<PreferencePopoverContent />}
+              descriptionData={<DataSourcePreferenceLink dataSource={dataSource} />}
+              descriptionHeader={t('Preference')}
+              isPopover
+              olsObj={dataSource}
+              promptType={OLSPromptType.PREFERENCE}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </GridItem>
     </Grid>

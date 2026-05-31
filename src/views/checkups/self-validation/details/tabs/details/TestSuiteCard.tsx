@@ -119,7 +119,7 @@ const TestSuiteCard: FC<TestSuiteCardProps> = ({ isExpanded, onToggle, suiteData
           {failedTests.length > 0 && (
             <ExpandableSection
               isExpanded={isExpanded}
-              onToggle={onToggle}
+              onToggle={(_event, _isExpanded) => onToggle()}
               toggleText={t('Failed tests ({{count}})', { count: failedTests.length })}
             >
               <div className="test-suite-card__failed-tests-container">

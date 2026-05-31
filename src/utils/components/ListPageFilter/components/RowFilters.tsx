@@ -5,11 +5,11 @@ import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { RowFilter } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Badge,
-  Icon,
   SelectGroup,
+  SelectList,
   SelectOption,
+  ToolbarContent,
   ToolbarFilter,
-  ToolbarItem,
   ToolbarLabel,
 } from '@patternfly/react-core';
 import { FilterIcon } from '@patternfly/react-icons';
@@ -46,7 +46,7 @@ const RowFilters: FC<RowFiltersProps> = ({
   if (isEmpty(rowFilters)) return null;
 
   return (
-    <ToolbarItem>
+    <ToolbarContent>
       {Object.keys(filters).reduce(
         (acc, key) => (
           <ToolbarFilter
@@ -72,9 +72,9 @@ const RowFilters: FC<RowFiltersProps> = ({
           <FormPFSelect
             toggleProps={{
               icon: (
-                <Icon className="span--icon__right-margin">
+                <span className="span--icon__right-margin">
                   <FilterIcon />
-                </Icon>
+                </span>
               ),
             }}
             closeOnSelect={false}
@@ -84,30 +84,32 @@ const RowFilters: FC<RowFiltersProps> = ({
           >
             {generatedRowFilters.map((rowFilter) => (
               <SelectGroup key={rowFilter.filterGroupName} label={rowFilter.filterGroupName}>
-                {rowFilter.items?.map?.((item) =>
-                  item.hideIfEmpty && (item.count === 0 || item.count === '0') ? (
-                    <></>
-                  ) : (
-                    <SelectOption
-                      data-test-row-filter={item.id}
-                      hasCheckbox
-                      isSelected={selectedRowFilters?.includes(item.id)}
-                      key={item.id}
-                      value={item.id}
-                    >
-                      <span className="co-filter-dropdown-item__name">{item.title}</span>
-                      <Badge isRead key={item.id}>
-                        {item.count}
-                      </Badge>
-                    </SelectOption>
-                  ),
-                )}
+                <SelectList>
+                  {rowFilter.items?.map?.((item) =>
+                    item.hideIfEmpty && (item.count === 0 || item.count === '0') ? (
+                      <></>
+                    ) : (
+                      <SelectOption
+                        data-test-row-filter={item.id}
+                        hasCheckbox
+                        isSelected={selectedRowFilters?.includes(item.id)}
+                        key={item.id}
+                        value={item.id}
+                      >
+                        <span className="co-filter-dropdown-item__name">{item.title}</span>
+                        <Badge isRead key={item.id}>
+                          {item.count}
+                        </Badge>
+                      </SelectOption>
+                    ),
+                  )}
+                </SelectList>
               </SelectGroup>
             ))}
           </FormPFSelect>
         </div>,
       )}
-    </ToolbarItem>
+    </ToolbarContent>
   );
 };
 

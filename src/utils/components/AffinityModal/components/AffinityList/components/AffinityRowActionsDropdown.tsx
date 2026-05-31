@@ -29,6 +29,7 @@ const AffinityRowActionsDropdown: FC<AffinityRowActionsDropdownProps> = ({
     <Dropdown
       isOpen={isOpen}
       onOpenChange={setIsOpen}
+      popperProps={{ appendTo: 'inline' }}
       toggle={KebabToggle({ isExpanded: isOpen, onClick: onToggle })}
     >
       <DropdownList>

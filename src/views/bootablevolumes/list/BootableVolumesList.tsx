@@ -121,7 +121,7 @@ const BootableVolumesList: FC = () => {
 
       <ListPageBody>
         <Stack hasGutter>
-          <StackItem>{t('View and manage available bootable volumes.')}</StackItem>
+          <StackItem component={t('View and manage available bootable volumes.')} />
 
           <StackItem className="list-managment-group">
             <ListPageFilter

@@ -6,7 +6,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import usePasstFeatureFlag from '@kubevirt-utils/hooks/usePasstFeatureFlag';
 import useNamespaceUDN from '@kubevirt-utils/resources/udn/hooks/useNamespaceUDN';
 import { interfaceTypesProxy } from '@kubevirt-utils/resources/vm/utils/network/constants';
-import { FormGroup, Select, SelectOption } from '@patternfly/react-core';
+import { FormGroup, Select, SelectList, SelectOption } from '@patternfly/react-core';
 
 import { getPASSTSelectableOptions, isPodNetworkName } from '../../utils/helpers';
 
@@ -70,13 +70,16 @@ const NetworkInterfacePasst: FC<NetworkInterfacePasstProps> = ({
           isOpen={isOpen}
           onOpenChange={setIsOpen}
           onSelect={onSelect}
+          popperProps={{ appendTo: 'inline' }}
           selected={selectedType}
         >
-          {options.map((option) => (
-            <SelectOption description={option.description} key={option.id} value={option.id}>
-              {option.title}
-            </SelectOption>
-          ))}
+          <SelectList>
+            {options.map((option) => (
+              <SelectOption description={option.description} key={option.id} value={option.id}>
+                {option.title}
+              </SelectOption>
+            ))}
+          </SelectList>
         </Select>
       </div>
     </FormGroup>

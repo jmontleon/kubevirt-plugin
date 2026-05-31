@@ -36,24 +36,24 @@ const TemplatesAndImagesManagement: FC<TemplatesAndImagesManagementProps> = ({
       toggleText={t('Templates and images management')}
     >
       <Stack hasGutter>
-        <StackItem>
+        <StackItem component={
           <AutomaticImagesDownload
             hyperConvergeConfiguration={hyperConvergeConfiguration}
             newBadge={newBadge}
           />
-        </StackItem>
-        <StackItem isFilled>
+        } />
+        <StackItem isFilled component={
           <BootableVolumeProjectSection
             hyperConvergeConfiguration={hyperConvergeConfiguration}
             projectsData={projectsData}
           />
-        </StackItem>
-        <StackItem isFilled>
+        } />
+        <StackItem isFilled component={
           <TemplatesProjectSection
             hyperConvergeConfiguration={hyperConvergeConfiguration}
             projectsData={projectsData}
           />
-        </StackItem>
+        } />
       </Stack>
     </ExpandSection>
   );

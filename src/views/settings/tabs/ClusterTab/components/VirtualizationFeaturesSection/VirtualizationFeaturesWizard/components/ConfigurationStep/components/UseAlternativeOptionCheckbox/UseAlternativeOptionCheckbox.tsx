@@ -28,22 +28,24 @@ const UseAlternativeOptionCheckbox: FC<UseAlternativeOptionCheckboxProps> = ({
 
   return (
     <Split className={className}>
-      <SplitItem>
-        <Checkbox
-          label={
-            <div className="use-alternative-checkbox__text">
-              {t('I am using an alternative solution for this feature')}
-            </div>
-          }
-          id={id}
-          isChecked={isChecked}
-          isDisabled={isDisabled}
-          onChange={(_, checked) => onChange(checked)}
-        />
-      </SplitItem>
-      <SplitItem>
-        <UseAlternativeOptionHelpIcon olsPromptType={olsPromptType} />
-      </SplitItem>
+      <SplitItem
+        component={
+          <Checkbox
+            label={
+              <div className="use-alternative-checkbox__text">
+                {t('I am using an alternative solution for this feature')}
+              </div>
+            }
+            id={id}
+            isChecked={isChecked}
+            isDisabled={isDisabled}
+            onChange={(_, checked) => onChange(checked)}
+          />
+        }
+      />
+      <SplitItem
+        component={<UseAlternativeOptionHelpIcon olsPromptType={olsPromptType} />}
+      />
     </Split>
   );
 };

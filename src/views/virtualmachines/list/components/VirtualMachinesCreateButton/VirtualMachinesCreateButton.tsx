@@ -12,6 +12,7 @@ import {
   Button,
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
   DropdownList,
   MenuToggle,
   MenuToggleAction,
@@ -60,7 +61,7 @@ const VirtualMachinesCreateButton: FC<VirtualMachinesCreateButtonProps> = ({
   );
 
   const onSelect = useCallback(
-    (_event: MouseEvent, value: string) => {
+    (_event: MouseEvent, value: DropdownItemProps['value']) => {
       setIsOpen(false);
       switch (value) {
         case YAML:

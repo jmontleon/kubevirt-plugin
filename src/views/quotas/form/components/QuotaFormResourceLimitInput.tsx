@@ -33,8 +33,8 @@ const QuotaFormResourceLimitInput: FC<QuotaFormResourceLimitInputProps> = ({
 
   const helpTextContent = (
     <Stack hasGutter>
-      <StackItem>{tooltipText}</StackItem>
-      <StackItem>{t('Maps to {{resourceKey}}', { resourceKey })}</StackItem>
+      <StackItem component={tooltipText} />
+      <StackItem component={t('Maps to {{resourceKey}}', { resourceKey })} />
     </Stack>
   );
 
@@ -47,8 +47,8 @@ const QuotaFormResourceLimitInput: FC<QuotaFormResourceLimitInputProps> = ({
               <PopoverContentWithLightspeedButton
                 content={
                   <Stack hasGutter>
-                    <StackItem>{tooltipText}</StackItem>
-                    <StackItem>{t('Maps to {{resourceKey}}', { resourceKey })}</StackItem>
+                    <StackItem component={tooltipText} />
+                    <StackItem component={t('Maps to {{resourceKey}}', { resourceKey })} />
                   </Stack>
                 }
                 hide={hide}

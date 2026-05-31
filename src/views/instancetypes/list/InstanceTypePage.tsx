@@ -19,6 +19,7 @@ import {
   useActiveNamespace,
 } from '@openshift-console/dynamic-plugin-sdk';
 import { Tab, Tabs, TabTitleText } from '@patternfly/react-core';
+import type { TabProps } from '@patternfly/react-core';
 
 import InstancetypeCreateButton from './components/InstancetypeCreateButton/InstancetypeCreateButton';
 import useTabsPaths from './hooks/useTabsPaths';
@@ -106,7 +107,7 @@ const InstanceTypePage: FC<ListPageProps> = (props) => {
         </ListPageHeader>
       </div>
       <Tabs
-        onSelect={(_, tabIndex: number | string) => {
+        onSelect={(_, tabIndex: TabProps['eventKey']) => {
           navigate(tabsPaths[tabIndex]);
         }}
         activeKey={activeTabKey}

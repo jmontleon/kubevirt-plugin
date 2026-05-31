@@ -18,6 +18,7 @@ import {
   Button,
   ButtonVariant,
   DescriptionList,
+  DescriptionListGroup,
   Divider,
   Flex,
   FlexItem,
@@ -56,43 +57,45 @@ const TemplateScriptsPage: FC<TemplateScriptsPageProps> = ({ obj: template }) =>
     <PageSection>
       <SidebarEditor<V1Template> onResourceUpdate={updateTemplate} resource={template}>
         <DescriptionList className="template-scripts-tab__description-list">
-          <DescriptionItem
-            descriptionHeader={
-              <Flex className="vm-description-item__title">
-                <FlexItem>
-                  <Title headingLevel="h2">{t('Cloud-init')}</Title>
-                </FlexItem>
-                <FlexItem>
-                  <Button
-                    onClick={() =>
-                      createModal(({ isOpen, onClose }) => (
-                        <CloudinitModal
-                          hideYAMLEditor={hideYamlTab}
-                          isOpen={isOpen}
-                          onClose={onClose}
-                          onSubmit={onUpdate}
-                          vm={vm}
-                        />
-                      ))
-                    }
-                    icon={<PencilAltIcon />}
-                    iconPosition="end"
-                    isDisabled={!isTemplateEditable}
-                    isInline
-                    type="button"
-                    variant={ButtonVariant.link}
-                  >
-                    {t('Edit')}
-                  </Button>
-                </FlexItem>
-              </Flex>
-            }
-            descriptionData={<CloudInitDescription vm={vm} />}
-          />
-          <Divider />
-          <SSHKey template={template} />
-          <Divider />
-          <SysPrepItem template={template} />
+          <DescriptionListGroup>
+            <DescriptionItem
+              descriptionHeader={
+                <Flex className="vm-description-item__title">
+                  <FlexItem>
+                    <Title headingLevel="h2">{t('Cloud-init')}</Title>
+                  </FlexItem>
+                  <FlexItem>
+                    <Button
+                      onClick={() =>
+                        createModal(({ isOpen, onClose }) => (
+                          <CloudinitModal
+                            hideYAMLEditor={hideYamlTab}
+                            isOpen={isOpen}
+                            onClose={onClose}
+                            onSubmit={onUpdate}
+                            vm={vm}
+                          />
+                        ))
+                      }
+                      icon={<PencilAltIcon />}
+                      iconPosition="end"
+                      isDisabled={!isTemplateEditable}
+                      isInline
+                      type="button"
+                      variant={ButtonVariant.link}
+                    >
+                      {t('Edit')}
+                    </Button>
+                  </FlexItem>
+                </Flex>
+              }
+              descriptionData={<CloudInitDescription vm={vm} />}
+            />
+            <Divider />
+            <SSHKey template={template} />
+            <Divider />
+            <SysPrepItem template={template} />
+          </DescriptionListGroup>
         </DescriptionList>
       </SidebarEditor>
     </PageSection>

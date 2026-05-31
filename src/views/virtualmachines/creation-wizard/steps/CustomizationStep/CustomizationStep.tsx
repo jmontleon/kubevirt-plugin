@@ -27,17 +27,11 @@ const CustomizationStep: FC = () => {
 
   return (
     <Stack hasGutter>
-      <StackItem>
-        <Title headingLevel="h1" size={TitleSizes.lg}>
+      <StackItem component={<Title headingLevel="h1" size={TitleSizes.lg}>
           {t('Customization')}
-        </Title>
-      </StackItem>
-      <StackItem>
-        {t('Optionally, explore the tabs to further edit your VirtualMachine.')}
-      </StackItem>
-      <StackItem>
-        <CustomizeVirtualMachine />
-      </StackItem>
+        </Title>} />
+      <StackItem component={t('Optionally, explore the tabs to further edit your VirtualMachine.')} />
+      <StackItem component={<CustomizeVirtualMachine />} />
     </Stack>
   );
 };

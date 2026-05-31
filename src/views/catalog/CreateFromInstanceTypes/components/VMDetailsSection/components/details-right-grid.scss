@@ -1,6 +1,2 @@
-.storageclass-select__dropdown {
-  .pf-v6-c-select__menu {
-    max-height: 230px;
-    overflow: auto;
-  }
-}
+// The .pf-v5-c-select__menu class was removed in PatternFly v6.
+// Use the `maxMenuHeight` prop on the PF v6 Select/Menu component instead.

@@ -155,9 +155,7 @@ const CreateVMFooter: FC = () => {
     <footer className="create-vm-instance-type-footer">
       <Stack hasGutter>
         {(error || vmsNotSupported) && (
-          <StackItem>
-            <ErrorAlert error={error || getNotSupportedVMError(t)} />
-          </StackItem>
+          <StackItem component={<ErrorAlert error={error || getNotSupportedVMError(t)} />} />
         )}
         <StackItem>
           <Checkbox

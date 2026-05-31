@@ -93,6 +93,7 @@ const DiskRow: FC<
           <StackItem>
             {provisioningPercentage ? (
               <Popover
+                appendTo="inline"
                 bodyContent={
                   <>
                     {t('Provisioning')} {provisioningPercentage}

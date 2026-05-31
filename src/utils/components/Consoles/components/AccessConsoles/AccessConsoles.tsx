@@ -19,6 +19,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   Tooltip,
 } from '@patternfly/react-core';
 import { HelpIcon, PasteIcon } from '@patternfly/react-icons';
@@ -118,7 +119,7 @@ export const AccessConsoles: FC<AccessConsolesProps> = ({
         </Button>
       )}
       <Select
-        onSelect={(_, selection: string) => {
+        onSelect={(_, selection: SelectOptionProps['value']) => {
           isConsoleType(selection) && setType(selection);
           setIsOpenSelectType(false);
         }}

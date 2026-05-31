@@ -1,6 +1,6 @@
 import React, { Dispatch, FC, SetStateAction } from 'react';
 
-import { Menu, MenuContent, MenuItem, MenuList, TooltipPosition } from '@patternfly/react-core';
+import { Menu, MenuContent, MenuItem, TooltipPosition } from '@patternfly/react-core';
 import { useFleetAccessReview } from '@stolostron/multicluster-sdk';
 
 import { ActionDropdownItemType } from '../ActionsDropdown/constants';
@@ -39,29 +39,22 @@ const ActionDropdownItem: FC<ActionDropdownItemProps> = ({ action, setIsOpen }) 
         action?.options && (
           <Menu className="kv-actions-dropdown-submenu" containsFlyout id={`menu-${action.id}`}>
             <MenuContent>
-              <MenuList>
-                {action?.options?.map((option) => (
-                  <ActionDropdownItem action={option} key={option.id} setIsOpen={setIsOpen} />
-                ))}
-              </MenuList>
+              {action?.options?.map((option) => (
+                <ActionDropdownItem action={option} key={option.id} setIsOpen={setIsOpen} />
+              ))}
             </MenuContent>
           </Menu>
         )
       }
       data-test-id={`${action?.id}`}
       description={action?.description}
+      icon={action?.icon ? <span className="pf-v6-u-text-color-subtle">{action.icon}</span> : undefined}
       isDisabled={isDisabled}
       key={action?.id}
       onClick={handleClick}
       tooltipProps={tooltipProps}
     >
       {action?.label}
-      {action?.icon && (
-        <>
-          {' '}
-          <span className="pf-v6-u-text-color-subtle">{action.icon}</span>
-        </>
-      )}
     </MenuItem>
   );
 };

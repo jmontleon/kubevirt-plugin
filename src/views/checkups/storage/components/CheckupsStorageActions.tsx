@@ -48,7 +48,7 @@ const CheckupsStorageActions = ({
   };
 
   return (
-    <Dropdown isOpen={isActionsOpen} onOpenChange={setIsActionsOpen} toggle={Toggle}>
+    <Dropdown isOpen={isActionsOpen} onOpenChange={setIsActionsOpen} popperProps={{ appendTo: 'inline' }} toggle={Toggle}>
       <DropdownList>
         <DropdownItem
           onClick={async () => {

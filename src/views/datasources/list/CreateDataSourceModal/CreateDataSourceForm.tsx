@@ -107,14 +107,10 @@ export const CreateDataSourceForm: FC<CreateDataSourceFormProps> = ({
         />
         <FormGroupHelperText>
           <Stack>
-            <StackItem>
-              <MutedTextSpan text={t('Specify the number of revisions that should be retained.')} />
-            </StackItem>
-            <StackItem>
-              <MutedTextSpan
+            <StackItem component={<MutedTextSpan text={t('Specify the number of revisions that should be retained.')} />} />
+            <StackItem component={<MutedTextSpan
                 text={t('A value of X means that the X latest versions will be kept')}
-              />
-            </StackItem>
+              />} />
           </Stack>
         </FormGroupHelperText>
       </FormGroup>

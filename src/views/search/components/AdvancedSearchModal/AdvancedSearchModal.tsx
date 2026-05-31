@@ -47,8 +47,6 @@ import {
   useIsSearchDisabled,
 } from './store/useAdvancedSearchStore';
 
-import './advanced-search-modal.scss';
-
 type AdvancedSearchModalProps = Pick<ModalComponentProps, 'isOpen' | 'onClose'> & {
   onSubmit: (searchInputs: AdvancedSearchQueryInputs) => void;
   prefillInputs?: AdvancedSearchInputs;

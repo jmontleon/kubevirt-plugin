@@ -12,12 +12,12 @@ import KebabToggle from '@kubevirt-utils/components/toggles/KebabToggle';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import {
   DescriptionList,
+  DescriptionListGroup,
   DescriptionListTermHelpTextButton,
   Dropdown,
   DropdownItem,
   DropdownList,
   Flex,
-  Icon,
   Popover,
   PopoverPosition,
 } from '@patternfly/react-core';
@@ -59,44 +59,47 @@ const VirtualMachinesOverviewTabSnapshotsRow: FC<VirtualMachinesOverviewTabSnaps
         grow={{ default: 'grow' }}
         spaceItems={{ default: 'spaceItemsSm' }}
       >
-        <Icon>
-          <StatusIcon />
-        </Icon>
+        <StatusIcon />
         <DescriptionList>
-          <Popover
-            bodyContent={
-              <DescriptionList isHorizontal>
-                <DescriptionItem
-                  descriptionData={
-                    <>
-                      <StatusIcon />
-                      <span className="pf-v6-u-ml-xs">{snapshot?.status?.phase}</span>
-                    </>
-                  }
-                  descriptionHeader={t('Status')}
-                />
-                <DescriptionItem descriptionData={timestamp} descriptionHeader={t('Created')} />
-                <DescriptionItem
-                  descriptionData={<IndicationLabelList snapshot={snapshot} />}
-                  descriptionHeader={t('Indications')}
-                />
-              </DescriptionList>
-            }
-            headerContent={snapshot?.metadata?.name}
-            position={PopoverPosition.left}
-          >
-            <DescriptionListTermHelpTextButton>
-              {snapshot?.metadata?.name}
-            </DescriptionListTermHelpTextButton>
-          </Popover>
+          <DescriptionListGroup>
+            <Popover
+              bodyContent={
+                <DescriptionList isHorizontal>
+                  <DescriptionListGroup>
+                    <DescriptionItem
+                      descriptionData={
+                        <>
+                          <StatusIcon />
+                          <span className="pf-v6-u-ml-xs">{snapshot?.status?.phase}</span>
+                        </>
+                      }
+                      descriptionHeader={t('Status')}
+                    />
+                    <DescriptionItem descriptionData={timestamp} descriptionHeader={t('Created')} />
+                    <DescriptionItem
+                      descriptionData={<IndicationLabelList snapshot={snapshot} />}
+                      descriptionHeader={t('Indications')}
+                    />
+                  </DescriptionListGroup>
+                </DescriptionList>
+              }
+              appendTo="inline"
+              headerContent={snapshot?.metadata?.name}
+              position={PopoverPosition.left}
+            >
+              <DescriptionListTermHelpTextButton>
+                {snapshot?.metadata?.name}
+              </DescriptionListTermHelpTextButton>
+            </Popover>
+          </DescriptionListGroup>
         </DescriptionList>
         <span className="pf-v6-u-text-color-subtle">{`(${timestamp})`}</span>
       </Flex>
       <Dropdown
         isOpen={isKebabOpen}
         onOpenChange={setIsKebabOpen}
-        onSelect={() => setIsKebabOpen(false)}
-        popperProps={{ position: 'right' }}
+        onSelect={(_event, _value) => setIsKebabOpen(false)}
+        popperProps={{ appendTo: 'inline', placement: 'bottom-end' }}
         toggle={KebabToggle({ isExpanded: isKebabOpen, onClick: onToggle })}
       >
         <DropdownList>

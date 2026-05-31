@@ -30,12 +30,10 @@ type ComposableDrilldownMenuProps = {
   setIsOpen: Dispatch<SetStateAction<boolean>>;
   toggleLabel?: ReactNode;
   trigger?: ReactNode;
-} & Pick<PopperProps, 'appendTo' | 'direction' | 'triggerRef'>;
+} & Pick<PopperProps, 'triggerRef'>;
 
 const ComposableDrilldownSelect: FC<ComposableDrilldownMenuProps> = ({
-  appendTo,
   children,
-  direction,
   id = 'rootMenu',
   isOpen,
   isScrollable = false,
@@ -114,8 +112,6 @@ const ComposableDrilldownSelect: FC<ComposableDrilldownMenuProps> = ({
           </MenuToggle>
         )
       }
-      appendTo={appendTo}
-      direction={direction}
       isVisible={isOpen}
       triggerRef={triggerRef}
     />

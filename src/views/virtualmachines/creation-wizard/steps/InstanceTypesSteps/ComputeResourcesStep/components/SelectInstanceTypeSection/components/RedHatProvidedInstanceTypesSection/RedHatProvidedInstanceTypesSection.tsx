@@ -19,12 +19,8 @@ const RedHatProvidedInstanceTypesSection: FC<RedHatProvidedInstanceTypesSectionP
 
   return (
     <Stack hasGutter>
-      <StackItem>
-        <RedHatInstanceTypeSeriesGallery redHatMenuItems={redHatMenuItems} />
-      </StackItem>
-      <StackItem>
-        <InstanceTypeSizeMenu instanceTypeSizes={sizes} />
-      </StackItem>
+      <StackItem component={<RedHatInstanceTypeSeriesGallery redHatMenuItems={redHatMenuItems} />} />
+      <StackItem component={<InstanceTypeSizeMenu instanceTypeSizes={sizes} />} />
     </Stack>
   );
 };

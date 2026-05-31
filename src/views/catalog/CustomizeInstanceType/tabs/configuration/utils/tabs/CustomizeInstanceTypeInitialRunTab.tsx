@@ -8,7 +8,13 @@ import {
   updateVMCustomizeIT,
   vmSignal,
 } from '@kubevirt-utils/store/customizeInstanceType';
-import { DescriptionList, Divider, PageSection, Title } from '@patternfly/react-core';
+import {
+  DescriptionList,
+  DescriptionListGroup,
+  Divider,
+  PageSection,
+  Title,
+} from '@patternfly/react-core';
 import InitialRunTabCloudinit from '@virtualmachines/details/tabs/configuration/initialrun/components/InitialRunTabCloudinit';
 import InitialRunTabSysprep from '@virtualmachines/details/tabs/configuration/initialrun/components/InitialRunTabSysprep';
 
@@ -26,9 +32,13 @@ const CustomizeInstanceTypeInitialRunTab = () => {
         <SearchItem id="initial-run">{t('Initial run')}</SearchItem>
       </Title>
       <DescriptionList>
-        <InitialRunTabCloudinit canUpdateVM onSubmit={updateVMCustomizeIT} vm={vm} />
+        <DescriptionListGroup>
+          <InitialRunTabCloudinit canUpdateVM onSubmit={updateVMCustomizeIT} vm={vm} />
+        </DescriptionListGroup>
         <Divider />
-        <InitialRunTabSysprep canUpdateVM onSubmit={updateCustomizeInstanceType} vm={vm} />
+        <DescriptionListGroup>
+          <InitialRunTabSysprep canUpdateVM onSubmit={updateCustomizeInstanceType} vm={vm} />
+        </DescriptionListGroup>
       </DescriptionList>
     </PageSection>
   );

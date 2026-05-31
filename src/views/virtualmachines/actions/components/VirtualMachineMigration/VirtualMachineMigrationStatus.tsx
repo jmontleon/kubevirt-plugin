@@ -88,9 +88,8 @@ const VirtualMachineMigrationStatus: FC<VirtualMachineMigrationStatusProps> = ({
       </div>
 
       <div className="migration-status__body">
-        <EmptyState icon={migrationIcon} status={migrationStatus} variant={EmptyStateVariant.lg}>
+        <EmptyState icon={migrationIcon} status={migrationStatus} titleText={migrationHeading} variant={EmptyStateVariant.lg}>
           <EmptyStateBody>
-            <Content component={ContentVariants.h3}>{migrationHeading}</Content>
             {hasFailed && !migrationCompleted && (
               <Content component={ContentVariants.p}>
                 {t('{{vmCount}} VirtualMachine storage migration(s) failed.', {

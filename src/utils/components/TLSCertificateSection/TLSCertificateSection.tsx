@@ -54,70 +54,81 @@ const TLSCertificateSection: FC<TLSCertificateSectionProps> = ({
       label={t('TLS certificate')}
     >
       <Stack hasGutter>
-        <StackItem>
-          <Checkbox
-            onChange={(_event, checked) => {
-              onRequiredChange(checked);
-              if (checked) {
-                onSourceChange(TLS_CERT_SOURCE_EXISTING);
-              }
-            }}
-            id="tls-certificate-required"
-            isChecked={tlsRequired}
-            label={t('TLS certificate required')}
-          />
-        </StackItem>
+        <StackItem
+          component={
+            <Checkbox
+              onChange={(_event, checked) => {
+                onRequiredChange(checked);
+                if (checked) {
+                  onSourceChange(TLS_CERT_SOURCE_EXISTING);
+                }
+              }}
+              id="tls-certificate-required"
+              isChecked={tlsRequired}
+              label={t('TLS certificate required')}
+            />
+          }
+        />
         {tlsRequired && (
-          <StackItem style={{ marginInlineStart: 'var(--pf-t--global--spacer--md)' }}>
-            <Stack hasGutter>
-              <StackItem>
-                <Flex direction={{ default: 'row' }} gap={{ default: 'gapLg' }}>
-                  <FlexItem>
-                    <Radio
-                      onChange={() => {
-                        onSourceChange(TLS_CERT_SOURCE_EXISTING);
-                        onNewCertificateChange('');
-                      }}
-                      id="tls-use-existing"
-                      isChecked={useExisting}
-                      label={t('Use existing')}
-                      name="tls-cert-source"
-                    />
-                  </FlexItem>
-                  <FlexItem>
-                    <Radio
-                      onChange={() => {
-                        onSourceChange(TLS_CERT_SOURCE_NEW);
-                        onExistingCertificateChange('', '');
-                      }}
-                      id="tls-add-new"
-                      isChecked={!useExisting}
-                      label={t('Add new')}
-                      name="tls-cert-source"
-                    />
-                  </FlexItem>
-                </Flex>
-              </StackItem>
-              {useExisting ? (
-                <StackItem>
-                  <ExistingTLSCertificate
-                    cluster={cluster}
-                    namespace={namespace}
-                    onChange={onExistingCertificateChange}
-                    selectedConfigMapName={tlsCertConfigMapName}
-                    selectedProject={tlsCertProject}
+          <StackItem
+            component={
+              <Stack hasGutter>
+                <StackItem
+                  component={
+                    <Flex direction={{ default: 'row' }} gap={{ default: 'gapLg' }}>
+                      <FlexItem>
+                        <Radio
+                          onChange={() => {
+                            onSourceChange(TLS_CERT_SOURCE_EXISTING);
+                            onNewCertificateChange('');
+                          }}
+                          id="tls-use-existing"
+                          isChecked={useExisting}
+                          label={t('Use existing')}
+                          name="tls-cert-source"
+                        />
+                      </FlexItem>
+                      <FlexItem>
+                        <Radio
+                          onChange={() => {
+                            onSourceChange(TLS_CERT_SOURCE_NEW);
+                            onExistingCertificateChange('', '');
+                          }}
+                          id="tls-add-new"
+                          isChecked={!useExisting}
+                          label={t('Add new')}
+                          name="tls-cert-source"
+                        />
+                      </FlexItem>
+                    </Flex>
+                  }
+                />
+                {useExisting ? (
+                  <StackItem
+                    component={
+                      <ExistingTLSCertificate
+                        cluster={cluster}
+                        namespace={namespace}
+                        onChange={onExistingCertificateChange}
+                        selectedConfigMapName={tlsCertConfigMapName}
+                        selectedProject={tlsCertProject}
+                      />
+                    }
                   />
-                </StackItem>
-              ) : (
-                <StackItem>
-                  <NewTLSCertificate
-                    onChange={onNewCertificateChange}
-                    tlsCertificate={tlsCertificate}
+                ) : (
+                  <StackItem
+                    component={
+                      <NewTLSCertificate
+                        onChange={onNewCertificateChange}
+                        tlsCertificate={tlsCertificate}
+                      />
+                    }
                   />
-                </StackItem>
-              )}
-            </Stack>
-          </StackItem>
+                )}
+              </Stack>
+            }
+            style={{ marginInlineStart: 'var(--pf-t--global--spacer--md)' }}
+          />
         )}
       </Stack>
     </FormGroup>

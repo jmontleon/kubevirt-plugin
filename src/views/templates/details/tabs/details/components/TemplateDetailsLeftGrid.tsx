@@ -16,7 +16,7 @@ import { getMachineType } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { getOperatingSystemName } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import useEditTemplateAccessReview from '../../../hooks/useIsTemplateEditable';
 import { TemplateDetailsGridProps } from '../TemplateDetailsPage';
@@ -34,43 +34,45 @@ const TemplateDetailsLeftGrid: FC<TemplateDetailsGridProps> = ({ template }) => 
 
   return (
     <DescriptionList>
-      <DescriptionItemName model={TemplateModel} resource={template} />
-      <DescriptionItemCluster resource={template} />
-      <DescriptionItemNamespace model={TemplateModel} resource={template} />
-      <DescriptionItemLabels
-        editable={isTemplateEditable}
-        model={TemplateModel}
-        resource={template}
-      />
-      <DescriptionItemAnnotations
-        editable={isTemplateEditable}
-        model={TemplateModel}
-        resource={template}
-      />
-      <DisplayName editable={isTemplateEditable} template={template} />
-      <DescriptionItemDescription
-        editable={isTemplateEditable}
-        model={TemplateModel}
-        resource={template}
-      />
-      <DescriptionItem
-        descriptionData={getOperatingSystemName(template)}
-        descriptionHeader={t('Operating system')}
-      />
-      <WorkloadProfile editable={isTemplateEditable} template={template} />
-      <CPUMemory editable={isTemplateEditable} template={template} />
-      <DescriptionItem
-        bodyContent={t('The QEMU machine type.')}
-        descriptionData={machineType}
-        descriptionHeader={t('Machine type')}
-        isPopover
-        olsObj={template}
-        promptType={OLSPromptType.MACHINE_TYPE}
-      />
-      <BootMethod editable={isTemplateEditable} template={template} />
-      <BaseTemplate template={template} />
-      <DescriptionItemCreatedAt model={TemplateModel} resource={template} />
-      <OwnerDetailsItem obj={template} />
+      <DescriptionListGroup>
+        <DescriptionItemName model={TemplateModel} resource={template} />
+        <DescriptionItemCluster resource={template} />
+        <DescriptionItemNamespace model={TemplateModel} resource={template} />
+        <DescriptionItemLabels
+          editable={isTemplateEditable}
+          model={TemplateModel}
+          resource={template}
+        />
+        <DescriptionItemAnnotations
+          editable={isTemplateEditable}
+          model={TemplateModel}
+          resource={template}
+        />
+        <DisplayName editable={isTemplateEditable} template={template} />
+        <DescriptionItemDescription
+          editable={isTemplateEditable}
+          model={TemplateModel}
+          resource={template}
+        />
+        <DescriptionItem
+          descriptionData={getOperatingSystemName(template)}
+          descriptionHeader={t('Operating system')}
+        />
+        <WorkloadProfile editable={isTemplateEditable} template={template} />
+        <CPUMemory editable={isTemplateEditable} template={template} />
+        <DescriptionItem
+          bodyContent={t('The QEMU machine type.')}
+          descriptionData={machineType}
+          descriptionHeader={t('Machine type')}
+          isPopover
+          olsObj={template}
+          promptType={OLSPromptType.MACHINE_TYPE}
+        />
+        <BootMethod editable={isTemplateEditable} template={template} />
+        <BaseTemplate template={template} />
+        <DescriptionItemCreatedAt model={TemplateModel} resource={template} />
+        <OwnerDetailsItem obj={template} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

@@ -45,7 +45,7 @@ const VirtualMachineEmptyState: FC<VirtualMachineEmptyStateProps> = ({ namespace
   return (
     <ListPageBody>
       <EmptyState
-        className="VirtualMachineEmptyState"
+        headerClassName="VirtualMachineEmptyState"
         headingLevel="h2"
         icon={VirtualMachineIcon}
         titleText={t('No virtual machines yet')}

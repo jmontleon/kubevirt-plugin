@@ -67,7 +67,7 @@ const GettingStartedSectionContents: React.FC<GettingStartedSectionContentsProps
                   <Skeleton fontSize="sm" />
                 </li>
               ) : (
-                <span key={link.id}>
+                <React.Fragment key={link.id}>
                   <SimpleListItem
                     componentProps={
                       link.external
@@ -90,7 +90,7 @@ const GettingStartedSectionContents: React.FC<GettingStartedSectionContentsProps
                     {link.title}
                   </SimpleListItem>
                   <GettingStartedLinkExtraContent link={link} />
-                </span>
+                </React.Fragment>
               );
             })}
           </SimpleList>

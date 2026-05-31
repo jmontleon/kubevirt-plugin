@@ -26,8 +26,7 @@ const VMStatusDetailsItem: FC<VMStatusDetailsItemProps> = ({ vm, vmi }) => {
     <DescriptionItem
       descriptionData={
         <Split hasGutter isWrappable>
-          <SplitItem>
-            <StatusPopover vm={vm} vmi={vmi} />
+          <SplitItem component={<StatusPopover vm={vm} vmi={vmi} />}>
             {vmPrintableStatus === printableVMStatus.Migrating && (
               <VirtualMachineMigrationPercentage vm={vm} />
             )}

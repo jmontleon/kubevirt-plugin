@@ -89,6 +89,7 @@ const OnboardingPopover: FC<OnboardingPopoverProps> = ({
           {t('Got it')}
         </Button>
       }
+      appendTo="inline"
       bodyContent={bodyContent}
       headerContent={headerContent}
       hideOnOutsideClick={false}

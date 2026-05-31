@@ -5,10 +5,11 @@ import {
   Divider,
   MenuSearch,
   MenuSearchInput,
+  PopperOptions,
   SearchInput,
   Select,
   SelectList,
-  SelectPopperProps,
+  SelectOptionProps,
   SelectProps,
 } from '@patternfly/react-core';
 
@@ -27,7 +28,7 @@ type InlineFilterSelectProps = {
   menuFooter?: ReactNode;
   optionLabelText?: string;
   options: EnhancedSelectOptionProps[];
-  popperProps?: SelectPopperProps;
+  popperProps?: PopperOptions;
   selected: string;
   selectProps?: Omit<SelectProps, 'toggle'>;
   setSelected: (val: string) => void;
@@ -50,7 +51,7 @@ const InlineFilterSelect: FC<InlineFilterSelectProps> = ({
 
   const onToggle = () => setIsOpen((prevIsOpen) => !prevIsOpen);
 
-  const onSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, value: string) => {
+  const onSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, value: SelectOptionProps['value']) => {
     if (value && value !== NO_RESULTS) {
       setFilterValue('');
     }

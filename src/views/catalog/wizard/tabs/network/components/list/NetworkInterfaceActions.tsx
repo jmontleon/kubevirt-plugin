@@ -94,7 +94,7 @@ const NetworkInterfaceActions: FC<NetworkInterfaceActionsProps> = ({
       isOpen={isDropdownOpen}
       onOpenChange={setIsDropdownOpen}
       onSelect={() => setIsDropdownOpen(false)}
-      popperProps={{ position: 'right' }}
+      popperProps={{ placement: 'bottom-end' }}
       toggle={KebabToggle({ id: 'toggle-id-network', onClick: onToggle })}
     >
       <DropdownList>

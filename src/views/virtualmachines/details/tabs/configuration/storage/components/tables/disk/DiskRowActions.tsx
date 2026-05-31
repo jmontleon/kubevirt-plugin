@@ -194,7 +194,7 @@ const DiskRowActions: FC<DiskRowActionsProps> = ({
       isOpen={isDropdownOpen}
       onOpenChange={setIsDropdownOpen}
       onSelect={() => setIsDropdownOpen(false)}
-      popperProps={{ appendTo: getContentScrollableElement, position: 'right' }}
+      popperProps={{ appendTo: getContentScrollableElement }}
     >
       <DropdownList>
         <DropdownItem

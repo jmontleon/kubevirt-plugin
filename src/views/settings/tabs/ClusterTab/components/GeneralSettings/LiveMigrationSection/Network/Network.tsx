@@ -14,6 +14,7 @@ import {
   ContentVariants,
   Divider,
   SelectGroup,
+  SelectList,
   SelectOption,
   Skeleton,
   Title,
@@ -70,14 +71,16 @@ const Network = ({ hyperConverge }) => {
           </SelectOption>
           <Divider component="li" />
           <SelectGroup key="nad" label={t('Secondary NAD networks')}>
-            {nads?.map((nad) => {
-              const nadName = getName(nad);
-              return (
-                <SelectOption key={nadName} value={nadName}>
-                  {nadName}
-                </SelectOption>
-              );
-            })}
+            <SelectList>
+              {nads?.map((nad) => {
+                const nadName = getName(nad);
+                return (
+                  <SelectOption key={nadName} value={nadName}>
+                    {nadName}
+                  </SelectOption>
+                );
+              })}
+            </SelectList>
           </SelectGroup>
         </FormPFSelect>
       ) : (

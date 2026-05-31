@@ -15,7 +15,7 @@ const AutoAttachedNetworkEmptyState: FC<AutoAttachedNetworkEmptyStateProps> = ({
 
   return (
     <Bullseye>
-      <EmptyState icon={NetworkIcon} variant={EmptyStateVariant.sm}>
+      <EmptyState icon={NetworkIcon} titleText="" variant={EmptyStateVariant.sm}>
         <EmptyStateBody>
           {isAutoAttached
             ? t(

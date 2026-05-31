@@ -5,7 +5,7 @@ import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
 import { useVMIAndPodsForVM } from '@kubevirt-utils/resources/vm';
 import { hasS390xArchitecture } from '@kubevirt-utils/resources/vm/utils/architecture';
 import { getVMIPod } from '@kubevirt-utils/resources/vmi';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionListGroup } from '@patternfly/react-core';
 import SSHTabAuthorizedSSHKey from '@virtualmachines/details/tabs/configuration/ssh/components/SSHTabAuthorizedSSHKey';
 
 import VMGPUDevicesDetailsItem from './components/HardwareDevices/VMGPUDevicesDetailsItem';
@@ -32,7 +32,7 @@ const VMDetailsPanelRightColumn: FC<VMResourceListProps> = ({ instanceTypeVM, vm
   const vmHasS390xArchitecture = hasS390xArchitecture(vm);
 
   return (
-    <DescriptionList
+    <DescriptionListGroup
       className="pf-v6-c-description-list__group"
       data-test-id="details-paneel-right-column"
     >
@@ -48,7 +48,7 @@ const VMDetailsPanelRightColumn: FC<VMResourceListProps> = ({ instanceTypeVM, vm
       <SSHTabAuthorizedSSHKey className="topology-vm-details-panel__item" vm={vm} />
       {!vmHasS390xArchitecture && <VMGPUDevicesDetailsItem vm={vm} vmi={vmi} />}
       <VMHostDevicesDetailsItem vm={vm} vmi={vmi} />
-    </DescriptionList>
+    </DescriptionListGroup>
   );
 };
 

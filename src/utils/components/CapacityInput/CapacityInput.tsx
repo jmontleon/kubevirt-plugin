@@ -62,7 +62,7 @@ const CapacityInput: FC<CapacityInputProps> = ({
   return (
     <FormGroup className="disk-source-form-group" fieldId="size-required" isRequired label={label}>
       <Split hasGutter>
-        <SplitItem>
+        <SplitItem component={
           <NumberInput
             onChange={(event: ChangeEvent<HTMLInputElement>) => {
               const numberValue = Number(event.target.value);
@@ -84,8 +84,8 @@ const CapacityInput: FC<CapacityInputProps> = ({
             plusBtnAriaLabel={t('Increment')}
             value={value}
           />
-        </SplitItem>
-        <SplitItem>
+        } />
+        <SplitItem component={
           <FormPFSelect
             isDisabled={isDisabled}
             onSelect={onUnitChange}
@@ -97,7 +97,7 @@ const CapacityInput: FC<CapacityInputProps> = ({
               </SelectOption>
             ))}
           </FormPFSelect>
-        </SplitItem>
+        } />
       </Split>
       <FormGroupHelperText validated={validated}>
         {validated === ValidatedOptions.error && (

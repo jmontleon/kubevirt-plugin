@@ -115,10 +115,10 @@ const UploadPVCPopoverUploadStatus: React.FC<UploadPVCPopoverUploadStatusProps> 
     >
       <Button
         className="pf-m-link--align-left"
+        icon={uploadPopoverBody?.icon}
         id="cdi-upload-popover-btn"
         variant={ButtonVariant.link}
       >
-        {uploadPopoverBody?.icon}
         {uploadPopoverBody?.title}
       </Button>
     </Popover>

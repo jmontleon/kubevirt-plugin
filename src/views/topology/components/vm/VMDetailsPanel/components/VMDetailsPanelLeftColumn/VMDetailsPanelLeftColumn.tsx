@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 
 import { V1VirtualMachine, V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import OwnerDetailsItem from '@kubevirt-utils/components/OwnerDetailsItem/OwnerDetailsItem';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import VMAnnotationsDetailsItem from './components/VMAnnotationsDetailsItem';
 import VMCreatedTimestampDetailsItem from './components/VMCreatedTimestampDetailsItem';
@@ -21,19 +21,18 @@ type VMResourceSummaryProps = {
 };
 
 const VMDetailsPanelLeftColumn: FC<VMResourceSummaryProps> = ({ vm, vmi }) => (
-  <DescriptionList
-    className="pf-v6-c-description-list__group"
-    data-test-id="details-panel-left-column"
-  >
-    <VMNameDetailsItem vm={vm} />
-    <VMNamespaceDetailsItem vm={vm} />
-    <VMLabelsDetailsItem vm={vm} />
-    <VMAnnotationsDetailsItem vm={vm} />
-    <VMDescriptionDetailsItem vm={vm} />
-    <VMOperatingSystemDetailsItem vm={vm} vmi={vmi} />
-    <VMTemplateDetailsItem vm={vm} />
-    <VMCreatedTimestampDetailsItem vm={vm} />
-    <OwnerDetailsItem className="topology-vm-details-panel__item" obj={vm} />
+  <DescriptionList data-test-id="details-panel-left-column">
+    <DescriptionListGroup>
+      <VMNameDetailsItem vm={vm} />
+      <VMNamespaceDetailsItem vm={vm} />
+      <VMLabelsDetailsItem vm={vm} />
+      <VMAnnotationsDetailsItem vm={vm} />
+      <VMDescriptionDetailsItem vm={vm} />
+      <VMOperatingSystemDetailsItem vm={vm} vmi={vmi} />
+      <VMTemplateDetailsItem vm={vm} />
+      <VMCreatedTimestampDetailsItem vm={vm} />
+      <OwnerDetailsItem className="topology-vm-details-panel__item" obj={vm} />
+    </DescriptionListGroup>
   </DescriptionList>
 );
 

@@ -11,7 +11,7 @@ import Loading from '@kubevirt-utils/components/Loading/Loading';
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { updateCustomizeInstanceType, vmSignal } from '@kubevirt-utils/store/customizeInstanceType';
-import { PageSection, Title } from '@patternfly/react-core';
+import { Page, PageSection, Title } from '@patternfly/react-core';
 import AddNetworkInterfaceButton from '@virtualmachines/details/tabs/configuration/network/components/AddNetworkInterfaceButton';
 
 const CustomizeInstanceTypeNetworkTab = () => {
@@ -43,13 +43,15 @@ const CustomizeInstanceTypeNetworkTab = () => {
   };
 
   return (
-    <PageSection>
-      <Title headingLevel="h2">
-        <SearchItem id="network">{t('Network interfaces')}</SearchItem>
-      </Title>
-      <AddNetworkInterfaceButton onAddNetworkInterface={onAddNetworkInterface} vm={vm} />
-      <NetworkInterfaceList onUpdateVM={onUpdateVM} vm={vm} />
-    </PageSection>
+    <Page>
+      <PageSection>
+        <Title headingLevel="h2">
+          <SearchItem id="network">{t('Network interfaces')}</SearchItem>
+        </Title>
+        <AddNetworkInterfaceButton onAddNetworkInterface={onAddNetworkInterface} vm={vm} />
+        <NetworkInterfaceList onUpdateVM={onUpdateVM} vm={vm} />
+      </PageSection>
+    </Page>
   );
 };
 

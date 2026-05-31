@@ -13,6 +13,7 @@ import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants
 import {
   DescriptionList,
   DescriptionListDescription,
+  DescriptionListGroup,
   Divider,
   PageSection,
 } from '@patternfly/react-core';
@@ -35,9 +36,11 @@ const WizardScriptsTab: WizardTab = ({ tabsData, updateVM, vm }) => {
         resource={vm}
       >
         <DescriptionList className="wizard-scripts-tab__description-list">
-          <DescriptionListDescription>
-            <AlertScripts />
-          </DescriptionListDescription>
+          <DescriptionListGroup>
+            <DescriptionListDescription>
+              <AlertScripts />
+            </DescriptionListDescription>
+          </DescriptionListGroup>
           <WizardDescriptionItem
             onEditClick={() =>
               createModal((modalProps) => (

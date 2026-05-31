@@ -114,31 +114,35 @@ const DeleteDiskModal: FC<DeleteDiskModalProps> = ({
       submitBtnVariant={ButtonVariant.danger}
     >
       <Stack hasGutter>
-        <StackItem>
-          <ConfirmActionMessage
-            obj={{
-              metadata: { name: diskName },
-            }}
-            action={CONFIRM_ACTIONS.detach}
-          />
-        </StackItem>
+        <StackItem
+          component={
+            <ConfirmActionMessage
+              obj={{
+                metadata: { name: diskName },
+              }}
+              action={CONFIRM_ACTIONS.detach}
+            />
+          }
+        />
         {loaded && (
-          <StackItem>
-            {volumeResource && (
-              <Checkbox
-                label={t('Delete {{volumeResourceName}} {{modelLabel}}', {
-                  modelLabel:
-                    volumeResourceModel === DataVolumeModel
-                      ? `${volumeResourceModel.label} and PVC`
-                      : volumeResourceModel.label,
-                  volumeResourceName,
-                })}
-                id="delete-owned-resource"
-                isChecked={deleteOwnedResource}
-                onChange={(_event, val) => setDeleteOwnedResource(val)}
-              />
-            )}
-          </StackItem>
+          <StackItem
+            component={
+              volumeResource && (
+                <Checkbox
+                  label={t('Delete {{volumeResourceName}} {{modelLabel}}', {
+                    modelLabel:
+                      volumeResourceModel === DataVolumeModel
+                        ? `${volumeResourceModel.label} and PVC`
+                        : volumeResourceModel.label,
+                    volumeResourceName,
+                  })}
+                  id="delete-owned-resource"
+                  isChecked={deleteOwnedResource}
+                  onChange={(_event, val) => setDeleteOwnedResource(val)}
+                />
+              )
+            }
+          />
         )}
 
         {!loaded && !loadingError && <Loading />}

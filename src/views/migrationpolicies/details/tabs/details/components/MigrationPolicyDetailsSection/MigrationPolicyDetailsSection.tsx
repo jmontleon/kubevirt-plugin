@@ -17,11 +17,11 @@ import {
   ButtonVariant,
   DescriptionList,
   DescriptionListDescription,
+  DescriptionListGroup,
   DescriptionListTerm,
   DescriptionListTermHelpTextButton,
   Grid,
   GridItem,
-  Icon,
   Popover,
   Title,
 } from '@patternfly/react-core';
@@ -57,10 +57,7 @@ const MigrationPolicyDetailsSection: FC<MigrationPolicyDetailsSectionProps> = ({
   return (
     <div>
       <a className="link-icon" href={`${pathname}#details`}>
-        <Icon size="sm">
-          {' '}
-          <LinkIcon />
-        </Icon>
+        <LinkIcon size="sm" />
       </a>
       <Title className="kv-details-section-heading" headingLevel="h2">
         {t('MigrationPolicy details')}
@@ -77,7 +74,7 @@ const MigrationPolicyDetailsSection: FC<MigrationPolicyDetailsSectionProps> = ({
               descriptionData={mp?.metadata?.annotations?.description}
               descriptionHeader={t('Description')}
             />
-            <>
+            <DescriptionListGroup>
               <DescriptionListTerm>
                 <Button
                   onClick={() =>
@@ -151,7 +148,7 @@ const MigrationPolicyDetailsSection: FC<MigrationPolicyDetailsSectionProps> = ({
                   />
                 </DescriptionList>
               </DescriptionListDescription>
-            </>
+            </DescriptionListGroup>
 
             <Title headingLevel="h2">
               <Popover

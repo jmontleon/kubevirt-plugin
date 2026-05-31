@@ -6,7 +6,7 @@ import Tolerations from 'src/views/templates/details/tabs/scheduling/components/
 
 import { V1Template } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { updateTemplate } from '@kubevirt-utils/resources/template';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 export type TemplateSchedulingGridProps = {
   editable: boolean;
@@ -17,10 +17,12 @@ export type TemplateSchedulingGridProps = {
 const TemplateSchedulingLeftGrid: FC<TemplateSchedulingGridProps> = ({ editable, template }) => {
   return (
     <DescriptionList>
-      <NodeSelector editable={editable} onSubmit={updateTemplate} template={template} />
-      <Tolerations editable={editable} onSubmit={updateTemplate} template={template} />
-      <AffinityRules editable={editable} onSubmit={updateTemplate} template={template} />
-      <Descheduler template={template} />
+      <DescriptionListGroup>
+        <NodeSelector editable={editable} onSubmit={updateTemplate} template={template} />
+        <Tolerations editable={editable} onSubmit={updateTemplate} template={template} />
+        <AffinityRules editable={editable} onSubmit={updateTemplate} template={template} />
+        <Descheduler template={template} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

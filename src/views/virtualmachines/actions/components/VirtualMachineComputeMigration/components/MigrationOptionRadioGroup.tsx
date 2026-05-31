@@ -17,24 +17,28 @@ const MigrationOptionRadioGroup: FC<MigrationOptionRadioGroupProps> = ({
 
   return (
     <Stack hasGutter>
-      <StackItem>
-        <Radio
-          id="automatic-migration-option-selection"
-          isChecked={migrationOption === MigrationOptions.AUTOMATIC}
-          label={t('Automatically selected Node')}
-          name="migration-option-selection"
-          onChange={() => setMigrationOption(MigrationOptions.AUTOMATIC)}
-        />
-      </StackItem>
-      <StackItem>
-        <Radio
-          id="manual-migration-option-selection"
-          isChecked={migrationOption === MigrationOptions.MANUAL}
-          label={t('Specific Node')}
-          name="migration-option-selection"
-          onChange={() => setMigrationOption(MigrationOptions.MANUAL)}
-        />
-      </StackItem>
+      <StackItem
+        component={
+          <Radio
+            id="automatic-migration-option-selection"
+            isChecked={migrationOption === MigrationOptions.AUTOMATIC}
+            label={t('Automatically selected Node')}
+            name="migration-option-selection"
+            onChange={() => setMigrationOption(MigrationOptions.AUTOMATIC)}
+          />
+        }
+      />
+      <StackItem
+        component={
+          <Radio
+            id="manual-migration-option-selection"
+            isChecked={migrationOption === MigrationOptions.MANUAL}
+            label={t('Specific Node')}
+            name="migration-option-selection"
+            onChange={() => setMigrationOption(MigrationOptions.MANUAL)}
+          />
+        }
+      />
     </Stack>
   );
 };

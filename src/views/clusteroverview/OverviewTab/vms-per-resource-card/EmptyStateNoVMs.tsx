@@ -13,7 +13,7 @@ const EmptyStateNoVMs: FC<EmptyStateNoVMsProps> = ({ className }) => {
 
   return (
     <EmptyState
-      className={className}
+      headerClassName={className}
       headingLevel="h4"
       icon={VirtualMachineIcon}
       titleText={<>{t('No VirtualMachines found')}</>}

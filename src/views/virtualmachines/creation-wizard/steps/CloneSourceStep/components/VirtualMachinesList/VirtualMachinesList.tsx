@@ -257,42 +257,46 @@ const VirtualMachinesList = forwardRef(({}, ref) => {
         <div className="vm-listpagebody" ref={listPageBodyRef}>
           <>
             <Split hasGutter>
-              <SplitItem>
-                <ListPageFilter
-                  onFilterChange={(...args) => {
-                    onFilterChange(...args);
-                    setPagination((prevPagination) => ({
-                      ...prevPagination,
-                      endIndex: prevPagination?.perPage,
-                      page: 1,
-                      startIndex: 0,
-                    }));
-                  }}
-                  columnLayout={columnLayout}
-                  data={unfilteredData}
-                  filtersWithSelect={filtersWithSelect}
-                  loaded={loaded}
-                  rowFilters={rowFilters}
-                />
-              </SplitItem>
+              <SplitItem
+                component={
+                  <ListPageFilter
+                    onFilterChange={(...args) => {
+                      onFilterChange(...args);
+                      setPagination((prevPagination) => ({
+                        ...prevPagination,
+                        endIndex: prevPagination?.perPage,
+                        page: 1,
+                        startIndex: 0,
+                      }));
+                    }}
+                    columnLayout={columnLayout}
+                    data={unfilteredData}
+                    filtersWithSelect={filtersWithSelect}
+                    loaded={loaded}
+                    rowFilters={rowFilters}
+                  />
+                }
+              />
               <SplitItem isFilled />
-              <SplitItem>
-                <Pagination
-                  onPerPageSelect={(_e, perPage, page, startIndex, endIndex) =>
-                    onPageChange({ endIndex, page, perPage, startIndex })
-                  }
-                  onSetPage={(_e, page, perPage, startIndex, endIndex) =>
-                    onPageChange({ endIndex, page, perPage, startIndex })
-                  }
-                  className="list-managment-group__pagination"
-                  isCompact={listPageBodySize !== ListPageBodySize.lg}
-                  isLastFullPageShown
-                  itemCount={filteredVMs?.length}
-                  page={pagination?.page}
-                  perPage={pagination?.perPage}
-                  perPageOptions={paginationDefaultValues}
-                />
-              </SplitItem>
+              <SplitItem
+                component={
+                  <Pagination
+                    onPerPageSelect={(_e, perPage, page, startIndex, endIndex) =>
+                      onPageChange({ endIndex, page, perPage, startIndex })
+                    }
+                    onSetPage={(_e, page, perPage, startIndex, endIndex) =>
+                      onPageChange({ endIndex, page, perPage, startIndex })
+                    }
+                    className="list-managment-group__pagination"
+                    isCompact={listPageBodySize !== ListPageBodySize.lg}
+                    isLastFullPageShown
+                    itemCount={filteredVMs?.length}
+                    page={pagination?.page}
+                    perPage={pagination?.perPage}
+                    perPageOptions={paginationDefaultValues}
+                  />
+                }
+              />
             </Split>
             {vmsLoaded && hasNoVMs ? (
               <Bullseye>{t('No VirtualMachines found')}</Bullseye>

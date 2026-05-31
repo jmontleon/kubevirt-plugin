@@ -51,14 +51,16 @@ const MakePersistentModal: FC<MakePersistentModalProps> = ({
       onSubmit={makePersistent}
     >
       <Stack hasGutter>
-        <StackItem>
-          <ConfirmActionMessage
-            obj={{
-              metadata: { name: volume?.name },
-            }}
-            action={CONFIRM_ACTIONS.makePersistent}
-          />
-        </StackItem>
+        <StackItem
+          component={
+            <ConfirmActionMessage
+              obj={{
+                metadata: { name: volume?.name },
+              }}
+              action={CONFIRM_ACTIONS.makePersistent}
+            />
+          }
+        />
       </Stack>
     </TabModal>
   );

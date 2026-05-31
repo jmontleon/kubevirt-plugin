@@ -29,12 +29,11 @@ const ActionIconButton: FC<VMActionIconDetails> = ({
           <Button
             className="vm-actions-icon-bar__button"
             data-test-id={`${action?.id}-button`}
+            icon={<Icon className={classNames(iconClassname, 'vm-actions-icon-bar__icon')} />}
             isDisabled={!actionAllowed || isDisabled}
             onClick={handleClick}
             variant={ButtonVariant.link}
-          >
-            <Icon className={classNames(iconClassname, 'vm-actions-icon-bar__icon')} />
-          </Button>
+          />
         </Tooltip>
       </SplitItem>
     )

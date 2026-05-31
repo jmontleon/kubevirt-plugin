@@ -47,8 +47,7 @@ const SelectedProjects: FC = () => {
           bodyContent={
             <List>
               {matchingProjects?.map((project) => (
-                <ListItem key={getName(project)}>
-                  <ResourceIcon groupVersionKind={modelToGroupVersionKind(ProjectModel)} />
+                <ListItem key={getName(project)} icon={<ResourceIcon groupVersionKind={modelToGroupVersionKind(ProjectModel)} />}>
                   {getName(project)}
                 </ListItem>
               ))}

@@ -7,7 +7,15 @@ import { NetworkAttachmentDefinitionModel } from '@kubevirt-utils/models';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { ListPageCreateButton, ListPageHeader } from '@openshift-console/dynamic-plugin-sdk';
-import { Button, PopoverPosition, Stack, Tab, Tabs, TabTitleText } from '@patternfly/react-core';
+import {
+  Button,
+  PopoverPosition,
+  Stack,
+  Tab,
+  TabProps,
+  Tabs,
+  TabTitleText,
+} from '@patternfly/react-core';
 
 import { VM_NETWORKS_PATH } from '../constants';
 import useCanCreateVMNetwork from '../hooks/useCanCreateVMNetwork';
@@ -37,7 +45,7 @@ const VMNetworksPage: FC = () => {
       </ListPageHeader>
       <Tabs
         activeKey={locationTabKey}
-        onSelect={(_, tabIndex: number | string) => navigate(PATH_BY_TAB_INDEX[tabIndex])}
+        onSelect={(_, tabIndex: TabProps['eventKey']) => navigate(PATH_BY_TAB_INDEX[tabIndex])}
         unmountOnExit
         usePageInsets
       >

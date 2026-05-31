@@ -13,6 +13,7 @@ import {
   CardHeader,
   CardTitle,
   DescriptionList,
+  DescriptionListGroup,
   Grid,
   GridItem,
   Progress,
@@ -81,20 +82,22 @@ const OverallProgressCard: FC<OverallProgressCardProps> = ({ progress: overallPr
   return (
     <Card className="overall-progress-card">
       <CardHeader>
-        <div className="flex-center">
+        <CardTitle className="flex-center">
           {statusIcon}
-          <CardTitle>{t('Checkup progress')}</CardTitle>
-        </div>
+          {t('Checkup progress')}
+        </CardTitle>
         {overallProgress?.currentRunningSuites?.length > 0 && (
           <Grid>
             <GridItem span={6}>
               <DescriptionList horizontalTermWidthModifier={{ sm: '150px' }} isHorizontal>
-                <DescriptionItem
-                  descriptionData={(overallProgress.currentRunningSuites ?? [])
-                    .map((currentSuite) => getTestSuiteLabel(currentSuite.suiteName))
-                    .join(', ')}
-                  descriptionHeader={t('Currently running')}
-                />
+                <DescriptionListGroup>
+                  <DescriptionItem
+                    descriptionData={(overallProgress.currentRunningSuites ?? [])
+                      .map((currentSuite) => getTestSuiteLabel(currentSuite.suiteName))
+                      .join(', ')}
+                    descriptionHeader={t('Currently running')}
+                  />
+                </DescriptionListGroup>
               </DescriptionList>
             </GridItem>
           </Grid>
@@ -109,20 +112,24 @@ const OverallProgressCard: FC<OverallProgressCardProps> = ({ progress: overallPr
           <GridItem span={6}>
             <DescriptionList horizontalTermWidthModifier={{ sm: '100px' }} isHorizontal>
               {elapsedTime && (
-                <DescriptionItem
-                  descriptionData={elapsedTime}
-                  descriptionHeader={t('Elapsed time')}
-                />
+                <DescriptionListGroup>
+                  <DescriptionItem
+                    descriptionData={elapsedTime}
+                    descriptionHeader={t('Elapsed time')}
+                  />
+                </DescriptionListGroup>
               )}
             </DescriptionList>
           </GridItem>
           <GridItem className="flex-end" span={6}>
             <DescriptionList horizontalTermWidthModifier={{ sm: '100px' }} isHorizontal>
               {overallProgress?.lastUpdated && (
-                <DescriptionItem
-                  descriptionData={new Date(overallProgress.lastUpdated).toLocaleString()}
-                  descriptionHeader={t('Last updated')}
-                />
+                <DescriptionListGroup>
+                  <DescriptionItem
+                    descriptionData={new Date(overallProgress.lastUpdated).toLocaleString()}
+                    descriptionHeader={t('Last updated')}
+                  />
+                </DescriptionListGroup>
               )}
             </DescriptionList>
           </GridItem>

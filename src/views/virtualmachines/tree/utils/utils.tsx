@@ -176,7 +176,7 @@ const createProjectTreeItem = (
       removeFilterQueryParams(queryParams) || ''
     }`,
     icon: (
-      <Tooltip content={t('Project')}>
+      <Tooltip appendTo="inline" content={t('Project')}>
         <ProjectDiagramIcon />
       </Tooltip>
     ),

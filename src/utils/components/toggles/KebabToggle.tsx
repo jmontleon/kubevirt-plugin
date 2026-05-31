@@ -5,9 +5,7 @@ import { EllipsisVIcon } from '@patternfly/react-icons';
 
 const KebabToggle = (props: MenuToggleProps) => (toggleRef: Ref<MenuToggleElement>) =>
   (
-    <MenuToggle ref={toggleRef} {...props} variant="plain">
-      <EllipsisVIcon />
-    </MenuToggle>
+    <MenuToggle ref={toggleRef} {...props} variant="plain" icon={<EllipsisVIcon />} />
   );
 
 export default KebabToggle;

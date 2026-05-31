@@ -15,7 +15,7 @@ const PanelToggleButton: FC<PanelToggleButtonProps> = ({ isOpen, toggleDrawer })
   const SvgIcon = isOpen ? AngleLeftIcon : AngleRightIcon;
 
   return (
-    <Tooltip content={isOpen ? t('Close') : t('Open')}>
+    <Tooltip appendTo="inline" content={isOpen ? t('Close') : t('Open')}>
       <button className="vms-tree-view__panel-toggle-button" onClick={toggleDrawer}>
         <SvgIcon />
       </button>

@@ -10,22 +10,20 @@ const GuestOSStep: FC = () => {
 
   return (
     <Stack hasGutter>
-      <StackItem>
-        <Title headingLevel="h1" size={TitleSizes.lg}>
-          {t('Guest operating system')}
-        </Title>
-      </StackItem>
-      <StackItem>
-        {t(
+      <StackItem
+        component={
+          <Title headingLevel="h1" size={TitleSizes.lg}>
+            {t('Guest operating system')}
+          </Title>
+        }
+      />
+      <StackItem
+        component={t(
           'Choose your OS to ensure the best compatibility and system stability for your VirtualMachine.',
         )}
-      </StackItem>
-      <StackItem>
-        <OperatingSystemTileGroup />
-      </StackItem>
-      <StackItem className="pf-v6-u-mt-lg">
-        <PreferenceSelectMenu />
-      </StackItem>
+      />
+      <StackItem component={<OperatingSystemTileGroup />} />
+      <StackItem className="pf-v6-u-mt-lg" component={<PreferenceSelectMenu />} />
     </Stack>
   );
 };

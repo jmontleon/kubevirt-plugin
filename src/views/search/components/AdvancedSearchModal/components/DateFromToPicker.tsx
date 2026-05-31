@@ -55,7 +55,7 @@ const DateFromToPicker: FC<DateFromToPickerProps> = ({
         placeholder={t('From')}
         value={dateFromString}
       />
-      <SplitItem className="pf-v6-u-pt-sm pf-v6-u-px-md">{t('to')}</SplitItem>
+      <SplitItem className="pf-v6-u-pt-sm pf-v6-u-px-md" component={t('to')} />
       <DatePicker
         data-test={dataTest && `${dataTest}-to`}
         onChange={onDateChange(setDateToString, setDateTo)}

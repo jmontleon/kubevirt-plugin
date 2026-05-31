@@ -63,12 +63,8 @@ const MigrationsChartDonut: FC<MigrationsChartDonutProps> = ({ onFilterChange, v
       />
       <CardFooter>
         <Split hasGutter>
-          <SplitItem isFilled>
-            <MigrationChartLegend legendItems={chartData} onFilterChange={onFilterChange} />
-          </SplitItem>
-          <SplitItem>
-            <LiveMigrationSettingsPopover />
-          </SplitItem>
+          <SplitItem isFilled component={<MigrationChartLegend legendItems={chartData} onFilterChange={onFilterChange} />} />
+          <SplitItem component={<LiveMigrationSettingsPopover />} />
         </Split>
       </CardFooter>
     </>

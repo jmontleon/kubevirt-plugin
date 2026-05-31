@@ -6,7 +6,7 @@ import {
   K8sResourceCondition,
 } from '@kubevirt-utils/components/ConditionsTable/ConditionsTable';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Divider, PageSection, Title } from '@patternfly/react-core';
+import { Divider, Page, PageSection, Title } from '@patternfly/react-core';
 
 import { DataImportCronDetailsGrid } from './DataImportCronDetailsGrid';
 
@@ -18,7 +18,7 @@ const DataImportCronDetailsPage: FC<DataImportCronDetailsPageProps> = ({ obj: da
   const { t } = useKubevirtTranslation();
 
   return (
-    <div>
+    <Page>
       <PageSection>
         <Title className="co-section-heading" headingLevel="h2">
           {t('DataImportCron details')}
@@ -34,7 +34,7 @@ const DataImportCronDetailsPage: FC<DataImportCronDetailsPageProps> = ({ obj: da
           conditions={dataImportCron?.status?.conditions as K8sResourceCondition[]}
         />
       </PageSection>
-    </div>
+    </Page>
   );
 };
 

@@ -29,7 +29,7 @@ const YamlAndCLIEditor: FC<YamlAndCLIEditorProps> = ({ code, minHeight }) => {
   return (
     <YAMLEditor
       toolbarLinks={[
-        <Tooltip content={t('Download')} key="download">
+        <Tooltip appendTo="inline" content={t('Download')} key="download">
           <Button
             icon={<DownloadIcon />}
             onClick={handleDownload}
@@ -37,6 +37,7 @@ const YamlAndCLIEditor: FC<YamlAndCLIEditorProps> = ({ code, minHeight }) => {
           />
         </Tooltip>,
         <Tooltip
+          appendTo="inline"
           content={copySuccess ? t('Successfully copied to clipboard!') : t('Copy to clipboard')}
           key="copy"
         >

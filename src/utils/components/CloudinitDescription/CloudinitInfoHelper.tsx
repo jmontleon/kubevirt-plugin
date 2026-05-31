@@ -9,17 +9,19 @@ const CloudInitInfoHelper = () => {
   const { t } = useKubevirtTranslation();
   return (
     <Stack className="kv-cloudinit-info-helper--main">
-      <StackItem>
-        {t(
+      <StackItem
+        component={t(
           'You can use cloud-init to initialize the operating system with a specific configuration when the VirtualMachine is started.',
         )}
-      </StackItem>
-      <StackItem>
-        <div className="pf-v6-u-text-color-subtle">
-          {t('The cloud-init service is enabled by default in Fedora and RHEL images.')}{' '}
-          <ExternalLink href={documentationURL.CLOUDINIT_INFO} text={t('Learn more')} />
-        </div>
-      </StackItem>
+      />
+      <StackItem
+        component={
+          <div className="pf-v6-u-text-color-subtle">
+            {t('The cloud-init service is enabled by default in Fedora and RHEL images.')}{' '}
+            <ExternalLink href={documentationURL.CLOUDINIT_INFO} text={t('Learn more')} />
+          </div>
+        }
+      />
     </Stack>
   );
 };

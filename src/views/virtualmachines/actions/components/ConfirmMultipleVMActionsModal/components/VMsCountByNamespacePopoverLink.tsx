@@ -20,6 +20,7 @@ const VMsCountByNamespacePopoverLink: FC<VMsCountByNamespacePopoverLinkProps> = 
 
   return (
     <Popover
+      appendTo="inline"
       bodyContent={<VMsByNamespacePopover vmsByNamespace={vmsByNamespace} />}
       className="confirm-multiple-vm-actions-modal__popover"
       position={PopoverPosition.right}

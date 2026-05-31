@@ -30,36 +30,43 @@ const ConfigurationStepContent: FC = () => {
 
   return (
     <Stack className="feature-wizard-configuration-step" hasGutter>
-      <StackItem>
-        <ConfigurationStepHeader />
-      </StackItem>
-      <StackItem className="feature-wizard-configuration-step__item-container">
-        <VirtFeatureConfigurationItem
-          description={t(
-            'Delivers real-time, in-depth metrics and a fully functional Cluster Health Dashboard.',
-          )}
-          operatorName={CLUSTER_OBSERVABILITY_OPERATOR_NAME}
-          title={t('Cluster observability')}
-        />
-      </StackItem>
+      <StackItem component={<ConfigurationStepHeader />} />
+      <StackItem
+        className="feature-wizard-configuration-step__item-container"
+        component={
+          <VirtFeatureConfigurationItem
+            description={t(
+              'Delivers real-time, in-depth metrics and a fully functional Cluster Health Dashboard.',
+            )}
+            operatorName={CLUSTER_OBSERVABILITY_OPERATOR_NAME}
+            title={t('Cluster observability')}
+          />
+        }
+      />
       <hr />
-      <StackItem className="feature-wizard-configuration-step__item-container">
-        <VirtFeatureConfigurationItem
-          description={t('Network flows collector and monitoring solution.')}
-          operatorName={NETOBSERV_OPERATOR_NAME}
-          title={t('Network observability')}
-        />
-      </StackItem>
+      <StackItem
+        className="feature-wizard-configuration-step__item-container"
+        component={
+          <VirtFeatureConfigurationItem
+            description={t('Network flows collector and monitoring solution.')}
+            operatorName={NETOBSERV_OPERATOR_NAME}
+            title={t('Network observability')}
+          />
+        }
+      />
       <hr />
-      <StackItem className="feature-wizard-configuration-step__item-container">
-        <VirtFeatureConfigurationItem
-          description={t(
-            'OpenShift Container Platform uses nmstate to report on and configure the state of the node network.',
-          )}
-          operatorName={NMSTATE_OPERATOR_NAME}
-          title={t('Host network management (NMState)')}
-        />
-      </StackItem>
+      <StackItem
+        className="feature-wizard-configuration-step__item-container"
+        component={
+          <VirtFeatureConfigurationItem
+            description={t(
+              'OpenShift Container Platform uses nmstate to report on and configure the state of the node network.',
+            )}
+            operatorName={NMSTATE_OPERATOR_NAME}
+            title={t('Host network management (NMState)')}
+          />
+        }
+      />
       <hr />
       <StackItem className="feature-wizard-configuration-step__item-container">
         <HighAvailabilityConfigurationSection />

@@ -27,7 +27,7 @@ import {
 } from '@kubevirt-utils/resources/vm/utils/selectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';
-import { DescriptionList, GridItem } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, GridItem } from '@patternfly/react-core';
 
 import DedicatedResources from './DedicatedResources';
 
@@ -86,66 +86,72 @@ const SchedulingSectionRightGrid: FC<SchedulingSectionRightGridProps> = ({
   return (
     <GridItem span={5}>
       <DescriptionList>
-        <DescriptionItem
-          descriptionHeader={
-            <SearchItem id="dedicated-resources">{t('Dedicated resources')}</SearchItem>
-          }
-          messageOnDisabled={t(
-            'Can not configure dedicated resources if the VirtualMachine is created from Instance Type',
-          )}
-          onEditClick={() =>
-            createModal(({ isOpen, onClose }) => (
-              <DedicatedResourcesModal
-                headerText={t('Dedicated resources')}
-                isOpen={isOpen}
-                onClose={onClose}
-                onSubmit={onSubmit}
-                vm={vm}
-                vmi={vmi}
-              />
-            ))
-          }
-          data-test-id="dedicated-resources"
-          descriptionData={<DedicatedResources vm={isExpandableSpecVM(vm) ? instanceTypeVM : vm} />}
-          isDisabled={isExpandableSpecVM(vm)}
-          isEdit={canUpdateVM}
-        />
-        <DescriptionItem
-          descriptionHeader={
-            <SearchItem id="eviction-strategy">{t('Eviction strategy')}</SearchItem>
-          }
-          data-test-id="eviction-strategy"
-          descriptionData={evictionStrategy}
-          isEdit={canUpdateVM}
-          onEditClick={onEditEvictionStrategy}
-        />
-        <DescriptionItem
-          descriptionData={
-            getRunStrategyDisplayValue(t, vm) || <MutedTextSpan text={t('Not available')} />
-          }
-          onEditClick={() =>
-            createModal(({ isOpen, onClose }) => (
-              <RunStrategyModal
-                onSubmit={(runStrategy) =>
-                  onUpdateVM
-                    ? onUpdateVM(
-                        produce(vm, (draft) => applyRunStrategyToSpec(draft.spec, runStrategy)),
-                      )
-                    : updateRunStrategy(vm, runStrategy)
-                }
-                initialRunStrategy={getEffectiveRunStrategy(vm)}
-                isOpen={isOpen}
-                isVMRunning={isVMNotStopped(vm)}
-                onClose={onClose}
-              />
-            ))
-          }
-          bodyContent={getRunStrategyHelpText(t)}
-          data-test-id="run-strategy"
-          descriptionHeader={<SearchItem id="run-strategy">{t('Run strategy')}</SearchItem>}
-          isEdit={canUpdateVM}
-          isPopover
-        />
+        <DescriptionListGroup>
+          <DescriptionItem
+            descriptionHeader={
+              <SearchItem id="dedicated-resources">{t('Dedicated resources')}</SearchItem>
+            }
+            messageOnDisabled={t(
+              'Can not configure dedicated resources if the VirtualMachine is created from Instance Type',
+            )}
+            onEditClick={() =>
+              createModal(({ isOpen, onClose }) => (
+                <DedicatedResourcesModal
+                  headerText={t('Dedicated resources')}
+                  isOpen={isOpen}
+                  onClose={onClose}
+                  onSubmit={onSubmit}
+                  vm={vm}
+                  vmi={vmi}
+                />
+              ))
+            }
+            data-test-id="dedicated-resources"
+            descriptionData={<DedicatedResources vm={isExpandableSpecVM(vm) ? instanceTypeVM : vm} />}
+            isDisabled={isExpandableSpecVM(vm)}
+            isEdit={canUpdateVM}
+          />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <DescriptionItem
+            descriptionHeader={
+              <SearchItem id="eviction-strategy">{t('Eviction strategy')}</SearchItem>
+            }
+            data-test-id="eviction-strategy"
+            descriptionData={evictionStrategy}
+            isEdit={canUpdateVM}
+            onEditClick={onEditEvictionStrategy}
+          />
+        </DescriptionListGroup>
+        <DescriptionListGroup>
+          <DescriptionItem
+            descriptionData={
+              getRunStrategyDisplayValue(t, vm) || <MutedTextSpan text={t('Not available')} />
+            }
+            onEditClick={() =>
+              createModal(({ isOpen, onClose }) => (
+                <RunStrategyModal
+                  onSubmit={(runStrategy) =>
+                    onUpdateVM
+                      ? onUpdateVM(
+                          produce(vm, (draft) => applyRunStrategyToSpec(draft.spec, runStrategy)),
+                        )
+                      : updateRunStrategy(vm, runStrategy)
+                  }
+                  initialRunStrategy={getEffectiveRunStrategy(vm)}
+                  isOpen={isOpen}
+                  isVMRunning={isVMNotStopped(vm)}
+                  onClose={onClose}
+                />
+              ))
+            }
+            bodyContent={getRunStrategyHelpText(t)}
+            data-test-id="run-strategy"
+            descriptionHeader={<SearchItem id="run-strategy">{t('Run strategy')}</SearchItem>}
+            isEdit={canUpdateVM}
+            isPopover
+          />
+        </DescriptionListGroup>
       </DescriptionList>
     </GridItem>
   );

@@ -7,7 +7,6 @@ import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { OnFilterChange } from '@openshift-console/dynamic-plugin-sdk';
 import { Button, InputGroup, InputGroupItem, Menu, Popper } from '@patternfly/react-core';
-import { VM_SEARCH_INPUT_ID } from '@search/utils/constants';
 import { buildContextSearchInputs } from '@search/utils/query';
 import { SearchSuggestResult } from '@search/utils/types';
 import { useVirtualMachineSearchSuggestions } from '@virtualmachines/search/hooks/useVirtualMachineSearchSuggestions';
@@ -69,6 +68,26 @@ const SearchBar: FC<SearchBarProps> = ({ onFilterChange, vmis, vmisLoaded, vms, 
     }
   }, [searchQuery]);
 
+  // Handle closing the suggest box when clicking outside (replaces removed Popper onDocumentClick)
+  useEffect(() => {
+    if (!isSearchSuggestBoxOpen) return;
+
+    const handleDocumentClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      if (
+        searchInputRef.current &&
+        !searchInputRef.current.contains(target) &&
+        searchSuggestBoxRef.current &&
+        !searchSuggestBoxRef.current.contains(target)
+      ) {
+        setIsSearchSuggestBoxOpen(false);
+      }
+    };
+
+    document.addEventListener('click', handleDocumentClick);
+    return () => document.removeEventListener('click', handleDocumentClick);
+  }, [isSearchSuggestBoxOpen]);
+
   const isSearchInProgress = useMemo(() => {
     return searchQuery ? !vmSuggestionsLoaded : false;
   }, [searchQuery, vmSuggestionsLoaded]);
@@ -118,42 +137,41 @@ const SearchBar: FC<SearchBarProps> = ({ onFilterChange, vmis, vmisLoaded, vms, 
 
   return (
     <InputGroup className="pf-v6-u-mb-md" data-test="vm-adv-search-toolbar">
-      <Popper
-        popper={
-          <Menu
-            aria-label={t('Search suggest box')}
-            className="pf-v6-u-py-0"
-            data-test="search-results"
-            ref={searchSuggestBoxRef}
-            role="dialog"
-          >
-            <SearchSuggestBox
-              cluster={cluster}
-              isSearchInProgress={isSearchInProgress}
-              namespace={namespace}
-              navigateToSearchResults={navigateToSearchResults}
-              searchQuery={searchQuery}
-              searchSuggestResult={searchSuggestResult}
-              showSearchModal={showSearchModal}
+      <InputGroupItem>
+        <Popper
+          popper={
+            <Menu
+              aria-label={t('Search suggest box')}
+              className="pf-v6-u-py-0"
+              data-test="search-results"
+              ref={searchSuggestBoxRef}
+              role="dialog"
+            >
+              <SearchSuggestBox
+                cluster={cluster}
+                isSearchInProgress={isSearchInProgress}
+                namespace={namespace}
+                navigateToSearchResults={navigateToSearchResults}
+                searchQuery={searchQuery}
+                searchSuggestResult={searchSuggestResult}
+                showSearchModal={showSearchModal}
+              />
+            </Menu>
+          }
+          trigger={
+            <SearchTextInput
+              inputRef={searchInputRef}
+              onEnterKeyDown={onEnterKeyDown}
+              onOpenAdvancedSearch={() => showSearchModal()}
+              setIsSearchSuggestBoxOpen={setIsSearchSuggestBoxOpen}
+              setSearchQuery={setSearchQuery}
             />
-          </Menu>
-        }
-        trigger={
-          <SearchTextInput
-            inputRef={searchInputRef}
-            onEnterKeyDown={onEnterKeyDown}
-            onOpenAdvancedSearch={() => showSearchModal()}
-            setIsSearchSuggestBoxOpen={setIsSearchSuggestBoxOpen}
-            setSearchQuery={setSearchQuery}
-          />
-        }
-        appendTo={() => document.querySelector(`#${VM_SEARCH_INPUT_ID}`)}
-        enableFlip={false}
-        isVisible={isSearchSuggestBoxOpen}
-        onDocumentClick={() => setIsSearchSuggestBoxOpen(false)}
-        popperRef={searchSuggestBoxRef}
-        triggerRef={searchInputRef}
-      />
+          }
+          isVisible={isSearchSuggestBoxOpen}
+          popperRef={searchSuggestBoxRef}
+          triggerRef={searchInputRef}
+        />
+      </InputGroupItem>
       <InputGroupItem>
         <Button
           data-test="save-search"

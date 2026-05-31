@@ -27,24 +27,18 @@ const ResourceManagementSection: FC<ResourceManagementSectionProps> = ({
       toggleText={t('Resource management')}
     >
       <Stack hasGutter>
-        <StackItem isFilled>
-          <AutoComputeCPULimits
+        <StackItem isFilled component={<AutoComputeCPULimits
             hyperConvergeConfiguration={hyperConvergeConfiguration}
             newBadge={newBadge}
-          />
-        </StackItem>
-        <StackItem isFilled>
-          <KernelSamepageMerging
+          />} />
+        <StackItem isFilled component={<KernelSamepageMerging
             hyperConvergeConfiguration={hyperConvergeConfiguration}
             newBadge={newBadge}
-          />
-        </StackItem>
-        <StackItem isFilled>
-          <ApplicationAwareQuota
+          />} />
+        <StackItem isFilled component={<ApplicationAwareQuota
             hyperConvergeConfiguration={hyperConvergeConfiguration}
             newBadge={newBadge}
-          />
-        </StackItem>
+          />} />
       </Stack>
     </ExpandSection>
   );

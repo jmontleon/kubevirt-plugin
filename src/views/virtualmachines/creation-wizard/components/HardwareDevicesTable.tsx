@@ -4,7 +4,7 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getGPUDevices, getHostDevices } from '@kubevirt-utils/resources/vm';
 import { vmSignal } from '@kubevirt-utils/store/customizeInstanceType';
-import { DescriptionList, Stack, StackItem } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, Stack, StackItem } from '@patternfly/react-core';
 
 const HardwareDevicesTable: FC = () => {
   const { t } = useKubevirtTranslation();
@@ -18,28 +18,32 @@ const HardwareDevicesTable: FC = () => {
 
   return (
     <DescriptionList className="hardware-devices-table" columnModifier={{ default: '2Col' }}>
-      <DescriptionItem
-        descriptionData={
-          <Stack>
-            {devices.map((device: { deviceName: string; index: number; name: string }) => (
-              <StackItem key={`${device?.name}-${device?.deviceName}`}>
-                {device.deviceName}
-              </StackItem>
-            ))}
-          </Stack>
-        }
-        descriptionHeader={t('Name')}
-      />
-      <DescriptionItem
-        descriptionData={
-          <Stack>
-            {devices.map((device) => (
-              <StackItem key={device.name}>{device.name}</StackItem>
-            ))}
-          </Stack>
-        }
-        descriptionHeader={t('Device name')}
-      />
+      <DescriptionListGroup>
+        <DescriptionItem
+          descriptionData={
+            <Stack>
+              {devices.map((device: { deviceName: string; index: number; name: string }) => (
+                <StackItem key={`${device?.name}-${device?.deviceName}`}>
+                  {device.deviceName}
+                </StackItem>
+              ))}
+            </Stack>
+          }
+          descriptionHeader={t('Name')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DescriptionItem
+          descriptionData={
+            <Stack>
+              {devices.map((device) => (
+                <StackItem key={device.name}>{device.name}</StackItem>
+              ))}
+            </Stack>
+          }
+          descriptionHeader={t('Device name')}
+        />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

@@ -46,9 +46,9 @@ export const TemplatesCatalogFiltersGroup: FC<{
           <Split className="vm-filter-group-header" onClick={() => setIsExpanded(!isExpanded)}>
             <SplitItem>
               {isExpanded ? (
-                <AngleDownIcon className="pf-v6-c-dropdown__toggle-icon" />
+                <AngleDownIcon />
               ) : (
-                <AngleRightIcon className="pf-v6-c-dropdown__toggle-icon" />
+                <AngleRightIcon />
               )}
             </SplitItem>
             <SplitItem className="vm-filter-group-title" isFilled>

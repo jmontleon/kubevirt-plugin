@@ -6,7 +6,7 @@ import usePermissions from '@kubevirt-utils/hooks/usePermissions/usePermissions'
 import useCanCreateBootableVolume from '@kubevirt-utils/resources/bootableresources/hooks/useCanCreateBootableVolume';
 import { getNoPermissionTooltipContent } from '@kubevirt-utils/utils/utils';
 import { Divider, FormGroup, SelectGroup } from '@patternfly/react-core';
-import { Select, SelectOption } from '@patternfly/react-core';
+import { Select, SelectList, SelectOption } from '@patternfly/react-core';
 
 import { DROPDOWN_FORM_SELECTION, optionsValueLabelMapper } from '../../utils/constants';
 
@@ -74,53 +74,59 @@ const SourceTypeSelection: FC<SourceTypeSelectionProps> = ({
         selected={formSelection}
       >
         <SelectGroup label={t('Upload new')}>
-          <SelectOption
-            isDisabled={!canUploadImage}
-            value={DROPDOWN_FORM_SELECTION.UPLOAD_VOLUME}
-            {...(!canUploadImage && {
-              description: getNoPermissionTooltipContent(t),
-            })}
-            data-test-id="upload-volume"
-          >
-            {t(optionsValueLabelMapper[DROPDOWN_FORM_SELECTION.UPLOAD_VOLUME])}
-          </SelectOption>
+          <SelectList>
+            <SelectOption
+              isDisabled={!canUploadImage}
+              value={DROPDOWN_FORM_SELECTION.UPLOAD_VOLUME}
+              {...(!canUploadImage && {
+                description: getNoPermissionTooltipContent(t),
+              })}
+              data-test-id="upload-volume"
+            >
+              {t(optionsValueLabelMapper[DROPDOWN_FORM_SELECTION.UPLOAD_VOLUME])}
+            </SelectOption>
+          </SelectList>
         </SelectGroup>
         <Divider />
         <SelectGroup label={t('Use existing')}>
-          <SelectOption
-            data-test-id="use-existing-volume"
-            description={t('Use volume already available on the cluster')}
-            isDisabled={!canCreatePVC}
-            value={DROPDOWN_FORM_SELECTION.USE_EXISTING_PVC}
-          >
-            {t(optionsValueLabelMapper[DROPDOWN_FORM_SELECTION.USE_EXISTING_PVC])}
-          </SelectOption>
-          <SelectOption
-            data-test-id="use-snapshot"
-            isDisabled={!canCreateSnapshots}
-            value={DROPDOWN_FORM_SELECTION.USE_SNAPSHOT}
-          >
-            {t(optionsValueLabelMapper[DROPDOWN_FORM_SELECTION.USE_SNAPSHOT])}
-          </SelectOption>
+          <SelectList>
+            <SelectOption
+              data-test-id="use-existing-volume"
+              description={t('Use volume already available on the cluster')}
+              isDisabled={!canCreatePVC}
+              value={DROPDOWN_FORM_SELECTION.USE_EXISTING_PVC}
+            >
+              {t(optionsValueLabelMapper[DROPDOWN_FORM_SELECTION.USE_EXISTING_PVC])}
+            </SelectOption>
+            <SelectOption
+              data-test-id="use-snapshot"
+              isDisabled={!canCreateSnapshots}
+              value={DROPDOWN_FORM_SELECTION.USE_SNAPSHOT}
+            >
+              {t(optionsValueLabelMapper[DROPDOWN_FORM_SELECTION.USE_SNAPSHOT])}
+            </SelectOption>
+          </SelectList>
         </SelectGroup>
         <Divider />
         <SelectGroup label={t('Import from')}>
-          <SelectOption
-            data-test-id="use-registry"
-            description={t('Content from container registry')}
-            isDisabled={!canCreateDS}
-            value={DROPDOWN_FORM_SELECTION.USE_REGISTRY}
-          >
-            {t(optionsValueLabelMapper[DROPDOWN_FORM_SELECTION.USE_REGISTRY])}
-          </SelectOption>
-          <SelectOption
-            data-test-id="use-http"
-            description={t('Import content via URL (HTTP or HTTPS endpoint).')}
-            isDisabled={!canCreateDS}
-            value={DROPDOWN_FORM_SELECTION.USE_HTTP}
-          >
-            {t(optionsValueLabelMapper[DROPDOWN_FORM_SELECTION.USE_HTTP])}
-          </SelectOption>
+          <SelectList>
+            <SelectOption
+              data-test-id="use-registry"
+              description={t('Content from container registry')}
+              isDisabled={!canCreateDS}
+              value={DROPDOWN_FORM_SELECTION.USE_REGISTRY}
+            >
+              {t(optionsValueLabelMapper[DROPDOWN_FORM_SELECTION.USE_REGISTRY])}
+            </SelectOption>
+            <SelectOption
+              data-test-id="use-http"
+              description={t('Import content via URL (HTTP or HTTPS endpoint).')}
+              isDisabled={!canCreateDS}
+              value={DROPDOWN_FORM_SELECTION.USE_HTTP}
+            >
+              {t(optionsValueLabelMapper[DROPDOWN_FORM_SELECTION.USE_HTTP])}
+            </SelectOption>
+          </SelectList>
         </SelectGroup>
       </Select>
     </FormGroup>

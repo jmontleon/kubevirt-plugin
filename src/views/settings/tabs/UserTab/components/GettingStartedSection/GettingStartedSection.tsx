@@ -38,17 +38,14 @@ const GettingStartedSection: FC = () => {
           label={t('Welcome information')}
         />
         <Split>
-          <SplitItem>
-            <Switch
+          <SplitItem component={<Switch
               className="GettingStartedSection__switch-text"
               data-test-id="guided-tour"
               isChecked={run}
               label={t('Guided tour')}
               onChange={run ? stopTour : startTour}
-            />
-          </SplitItem>
-          <SplitItem className="pf-v6-u-pl-sm">
-            <HelpTextIcon
+            />} />
+          <SplitItem className="pf-v6-u-pl-sm" component={<HelpTextIcon
               bodyContent={(hide) => (
                 <PopoverContentWithLightspeedButton
                   content={t('Start the step-by-step guidance while using the app')}
@@ -56,8 +53,7 @@ const GettingStartedSection: FC = () => {
                   promptType={OLSPromptType.GUIDED_TOUR}
                 />
               )}
-            />
-          </SplitItem>
+            />} />
         </Split>
       </Stack>
     </ExpandSection>

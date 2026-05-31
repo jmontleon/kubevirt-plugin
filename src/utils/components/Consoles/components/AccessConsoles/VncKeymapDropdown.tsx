@@ -9,6 +9,7 @@ import {
   Dropdown,
   DropdownGroup,
   DropdownItem,
+  type DropdownItemProps,
   DropdownList,
   MenuToggle,
   MenuToggleAction,
@@ -48,7 +49,7 @@ export const VncKeymapDropdown = ({
         event.stopPropagation();
         isKeyboardLayout(value) && updateFavorite(value);
       }}
-      onSelect={(_event, value?: number | string) => {
+      onSelect={(_event, value?: DropdownItemProps['value']) => {
         isKeyboardLayout(value) && setSelectedKeyboard(value);
         setIsKeyboardSelectOpen(false);
       }}
@@ -94,44 +95,48 @@ export const VncKeymapDropdown = ({
       selected={selectedKeyboard}
       shouldFocusToggleOnSelect
     >
-      <DropdownList>
-        {favoriteKeymaps.length > 0 && (
+      {favoriteKeymaps.length > 0 && (
           <>
             <DropdownGroup>
-              {favoriteKeymaps
-                .map((value): [KeyboardLayout, KeyMapDef] => [value, keyMaps[value]])
-                .map(([value, def]) => (
-                  <DropdownItem description={value} isFavorited key={value} value={value}>
-                    {def.description}
-                  </DropdownItem>
-                ))}
+              <DropdownList>
+                {favoriteKeymaps
+                  .map((value): [KeyboardLayout, KeyMapDef] => [value, keyMaps[value]])
+                  .map(([value, def]) => (
+                    <DropdownItem description={value} isFavorited key={value} value={value}>
+                      {def.description}
+                    </DropdownItem>
+                  ))}
+              </DropdownList>
             </DropdownGroup>
             <Divider component="li" />
           </>
         )}
         <DropdownGroup>
-          <DropdownItem
-            description={EN_US}
-            isFavorited={favoriteKeymaps.includes(EN_US)}
-            value={EN_US}
-          >
-            {keyMaps[EN_US].description}
-          </DropdownItem>
+          <DropdownList>
+            <DropdownItem
+              description={EN_US}
+              isFavorited={favoriteKeymaps.includes(EN_US)}
+              value={EN_US}
+            >
+              {keyMaps[EN_US].description}
+            </DropdownItem>
+          </DropdownList>
         </DropdownGroup>
         <Divider component="li" />
         <DropdownGroup>
-          {getRegularLayouts().map(([value, def]) => (
-            <DropdownItem
-              description={value}
-              isFavorited={favoriteKeymaps.includes(value as KeyboardLayout)}
-              key={value}
-              value={value}
-            >
-              {def.description}
-            </DropdownItem>
-          ))}
+          <DropdownList>
+            {getRegularLayouts().map(([value, def]) => (
+              <DropdownItem
+                description={value}
+                isFavorited={favoriteKeymaps.includes(value as KeyboardLayout)}
+                key={value}
+                value={value}
+              >
+                {def.description}
+              </DropdownItem>
+            ))}
+          </DropdownList>
         </DropdownGroup>
-      </DropdownList>
     </Dropdown>
   );
 };

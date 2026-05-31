@@ -16,6 +16,7 @@ import {
   ContentVariants,
   Grid,
   GridItem,
+  Page,
   PageSection,
   Title,
 } from '@patternfly/react-core';
@@ -54,7 +55,7 @@ const SettingsPage: FC = () => {
   return (
     <>
       <DocumentTitle>{t('Settings')}</DocumentTitle>
-      <div className="settings-page__layout">
+      <Page className="settings-page__layout">
         <div className="settings-page__sticky-header">
           <PageSection className="settings-page__header" hasBodyWrapper={false}>
             <Breadcrumb>
@@ -104,7 +105,7 @@ const SettingsPage: FC = () => {
           </SettingsClusterProvider>
         </PageSection>
         <GuidedTour />
-      </div>
+      </Page>
     </>
   );
 };

@@ -12,7 +12,7 @@ import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { updateCustomizeInstanceType } from '@kubevirt-utils/store/customizeInstanceType';
 import { vmSignal } from '@kubevirt-utils/store/customizeInstanceType';
-import { PageSection, Title } from '@patternfly/react-core';
+import { Page, Title } from '@patternfly/react-core';
 import AddNetworkInterfaceButton from '@virtualmachines/details/tabs/configuration/network/components/AddNetworkInterfaceButton';
 
 const CustomizeInstanceTypeNetworkTab = () => {
@@ -44,13 +44,13 @@ const CustomizeInstanceTypeNetworkTab = () => {
   };
 
   return (
-    <PageSection>
+    <Page>
       <Title headingLevel="h2">
         <SearchItem id="network">{t('Network interfaces')}</SearchItem>
       </Title>
       <AddNetworkInterfaceButton onAddNetworkInterface={onAddNetworkInterface} vm={vm} />
       <NetworkInterfaceList onUpdateVM={onUpdateVM} vm={vm} />
-    </PageSection>
+    </Page>
   );
 };
 

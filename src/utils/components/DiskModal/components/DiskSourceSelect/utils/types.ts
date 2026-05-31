@@ -10,6 +10,6 @@ export type DiskSourceOptionGroupItem = {
 };
 
 export type DiskSourceOptionGroup = {
-  groupLabel?: string;
+  groupLabel?: ReactNode | string;
   items: DiskSourceOptionGroupItem[];
 };

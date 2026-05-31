@@ -59,20 +59,24 @@ const MigrationsTab: FC<MigrationsTabProps> = ({ duration }) => {
             {loaded && !loadErrors && !isEmpty(filteredVMIMS) && (
               <Grid>
                 <GridItem className="kv-monitoring-card__graph-separator" span={6}>
-                  <CardHeader>
-                    <CardTitle>{t('Migrations')}</CardTitle>
-                  </CardHeader>
-                  <CardBody className="kv-monitoring-card__body">
-                    <MigrationsChartDonut onFilterChange={onFilterChange} vmims={filteredVMIMS} />
-                  </CardBody>
+                  <Card isPlain>
+                    <CardHeader>
+                      <CardTitle>{t('Migrations')}</CardTitle>
+                    </CardHeader>
+                    <CardBody className="kv-monitoring-card__body">
+                      <MigrationsChartDonut onFilterChange={onFilterChange} vmims={filteredVMIMS} />
+                    </CardBody>
+                  </Card>
                 </GridItem>
                 <GridItem className="kv-monitoring-card__resources" span={6}>
-                  <CardHeader>
-                    <CardTitle>{t('Resources')}</CardTitle>
-                  </CardHeader>
-                  <CardBody className="kv-monitoring-card__body">
-                    <BandwidthConsumptionCharts duration={duration} />
-                  </CardBody>
+                  <Card isPlain>
+                    <CardHeader>
+                      <CardTitle>{t('Resources')}</CardTitle>
+                    </CardHeader>
+                    <CardBody className="kv-monitoring-card__body">
+                      <BandwidthConsumptionCharts duration={duration} />
+                    </CardBody>
+                  </Card>
                 </GridItem>
               </Grid>
             )}

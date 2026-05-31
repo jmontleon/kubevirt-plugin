@@ -14,6 +14,7 @@ const LinkStateAbsentIcon: FC<NetworkIconProps> = ({ configuredState, runtimeSta
 
   return (
     <Tooltip
+      appendTo="inline"
       content={
         <StateText
           {...{

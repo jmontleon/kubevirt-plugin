@@ -29,6 +29,7 @@ const VirtualMachineProvisioningStatus: FC<VirtualMachineProvisioningStatusProps
 
   return (
     <Popover
+      appendTo="inline"
       bodyContent={
         <>
           <Content component="p">{t('VirtualMachine is currently provisioning')}</Content>

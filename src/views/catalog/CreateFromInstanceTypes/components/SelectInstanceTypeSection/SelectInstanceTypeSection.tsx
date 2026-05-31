@@ -7,7 +7,7 @@ import { useInstanceTypeVMStore } from '@catalog/CreateFromInstanceTypes/state/u
 import { UseInstanceTypeAndPreferencesValues } from '@catalog/CreateFromInstanceTypes/state/utils/types';
 import { getInstanceTypeMenuItems } from '@kubevirt-utils/components/AddBootableVolumeModal/components/VolumeMetadata/components/InstanceTypeDrilldownSelect/utils/utils';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
-import { Tab, Tabs } from '@patternfly/react-core';
+import { Tab, TabProps, Tabs } from '@patternfly/react-core';
 
 import { TabKey } from './utils/constants';
 
@@ -37,8 +37,8 @@ const SelectInstanceTypeSection: FC<SelectInstanceTypeSectionProps> = ({
 
   if (!loaded) return <Loading />;
 
-  const handleTabClick = (_, tabIndex: TabKey) => {
-    setActiveTabKey(tabIndex);
+  const handleTabClick = (_: React.MouseEvent<HTMLElement, MouseEvent>, tabIndex: TabProps['eventKey']) => {
+    setActiveTabKey(tabIndex as TabKey);
   };
 
   return (

@@ -18,6 +18,7 @@ const VirtualMachinesInstancesIP: React.FC<VirtualMachinesInstancesIPProps> = ({
       <div>{ips?.[0]}</div>
       {ips?.length > 1 && (
         <Popover
+          appendTo="inline"
           bodyContent={ips?.map((item) => (
             <div key={item}>{item}</div>
           ))}

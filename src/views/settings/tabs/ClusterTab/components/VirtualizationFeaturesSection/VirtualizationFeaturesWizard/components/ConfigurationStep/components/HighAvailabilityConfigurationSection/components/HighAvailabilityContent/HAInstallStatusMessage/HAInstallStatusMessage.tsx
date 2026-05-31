@@ -27,15 +27,11 @@ const HAInstallStatusMessage: FC = () => {
 
   return (
     <Split>
-      <SplitItem>
-        <NotInstalledIconWithTooltip />
-      </SplitItem>
-      <SplitItem className="ha-install-status-message">
-        {t('Requires NHC ({{nhcStatus}}) and FAR ({{farStatus}})', {
+      <SplitItem component={<NotInstalledIconWithTooltip />} />
+      <SplitItem className="ha-install-status-message" component={t('Requires NHC ({{nhcStatus}}) and FAR ({{farStatus}})', {
           farStatus: farInstallMsg,
           nhcStatus: nhcInstallMsg,
-        })}
-      </SplitItem>
+        })} />
     </Split>
   );
 };

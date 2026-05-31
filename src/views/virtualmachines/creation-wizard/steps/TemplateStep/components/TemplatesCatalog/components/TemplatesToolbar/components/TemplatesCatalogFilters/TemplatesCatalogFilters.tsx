@@ -9,7 +9,7 @@ import {
   WORKLOAD_ITEMS,
 } from '@kubevirt-utils/resources/template/utils/constants';
 import { ARCHITECTURE_TITLE } from '@kubevirt-utils/utils/architecture';
-import { Icon, SelectGroup, SelectOption } from '@patternfly/react-core';
+import { SelectGroup, SelectList, SelectOption } from '@patternfly/react-core';
 import { FilterIcon } from '@patternfly/react-icons';
 import {
   ONLY_AVAILABLE,
@@ -94,11 +94,7 @@ export const TemplatesCatalogFilters: FC<{
   return (
     <FormPFSelect
       toggleProps={{
-        icon: (
-          <Icon>
-            <FilterIcon />
-          </Icon>
-        ),
+        icon: <FilterIcon />,
       }}
       className="templates-catalog-filters-dropdown"
       closeOnSelect={false}
@@ -107,78 +103,90 @@ export const TemplatesCatalogFilters: FC<{
       selectedLabel={t('Filter')}
     >
       <SelectGroup label={t('User templates')}>
-        <SelectOption
-          data-test-row-filter={USER_TEMPLATES_KEY}
-          hasCheckbox
-          isSelected={filters.onlyUser}
-          value={USER_TEMPLATES_KEY}
-        >
-          {t('User templates')}
-        </SelectOption>
+        <SelectList>
+          <SelectOption
+            data-test-row-filter={USER_TEMPLATES_KEY}
+            hasCheckbox
+            isSelected={filters.onlyUser}
+            value={USER_TEMPLATES_KEY}
+          >
+            {t('User templates')}
+          </SelectOption>
+        </SelectList>
       </SelectGroup>
 
       <SelectGroup label={t('Deprecated')}>
-        <SelectOption
-          data-test-row-filter={HIDE_DEPRECATED_TEMPLATES_KEY}
-          hasCheckbox
-          isSelected={filters.hideDeprecatedTemplates}
-          value={HIDE_DEPRECATED_TEMPLATES_KEY}
-        >
-          {t('Hide deprecated templates')}
-        </SelectOption>
+        <SelectList>
+          <SelectOption
+            data-test-row-filter={HIDE_DEPRECATED_TEMPLATES_KEY}
+            hasCheckbox
+            isSelected={filters.hideDeprecatedTemplates}
+            value={HIDE_DEPRECATED_TEMPLATES_KEY}
+          >
+            {t('Hide deprecated templates')}
+          </SelectOption>
+        </SelectList>
       </SelectGroup>
 
       <SelectGroup label={t('Boot source')}>
-        <SelectOption
-          data-test-row-filter={ONLY_AVAILABLE}
-          hasCheckbox
-          isSelected={filters.onlyAvailable}
-          value={ONLY_AVAILABLE}
-        >
-          {t('Boot source available')}
-        </SelectOption>
+        <SelectList>
+          <SelectOption
+            data-test-row-filter={ONLY_AVAILABLE}
+            hasCheckbox
+            isSelected={filters.onlyAvailable}
+            value={ONLY_AVAILABLE}
+          >
+            {t('Boot source available')}
+          </SelectOption>
+        </SelectList>
       </SelectGroup>
 
       <SelectGroup label={t('Operating system')}>
-        {OS_NAMES.map((item) => (
-          <SelectOption
-            data-test-row-filter={item.id}
-            hasCheckbox
-            isSelected={filters.osName.has(item.id)}
-            key={item.id}
-            value={item.id}
-          >
-            {item.title}
-          </SelectOption>
-        ))}
+        <SelectList>
+          {OS_NAMES.map((item) => (
+            <SelectOption
+              data-test-row-filter={item.id}
+              hasCheckbox
+              isSelected={filters.osName.has(item.id)}
+              key={item.id}
+              value={item.id}
+            >
+              {item.title}
+            </SelectOption>
+          ))}
+        </SelectList>
       </SelectGroup>
 
       <SelectGroup label={t('Workload')}>
-        {WORKLOAD_ITEMS.map((item) => (
-          <SelectOption
-            data-test-row-filter={item.id}
-            hasCheckbox
-            isSelected={filters.workload.has(item.id)}
-            key={item.id}
-            value={item.id}
-          >
-            {item.title}
-          </SelectOption>
-        ))}
+        <SelectList>
+          {WORKLOAD_ITEMS.map((item) => (
+            <SelectOption
+              data-test-row-filter={item.id}
+              hasCheckbox
+              isSelected={filters.workload.has(item.id)}
+              key={item.id}
+              value={item.id}
+            >
+              {item.title}
+            </SelectOption>
+          ))}
+        </SelectList>
       </SelectGroup>
 
       <SelectGroup label={ARCHITECTURE_TITLE}>
-        {workloadsArchitecturesItems.map((item) => (
-          <SelectOption
-            data-test-row-filter={item.id}
-            hasCheckbox
-            isSelected={filters.architecture.has(item.id)}
-            key={item.id}
-            value={item.id}
-          >
-            {item.title}
-          </SelectOption>
-        ))}
+        <SelectList>
+          {workloadsArchitecturesItems.map((item) => (
+            <SelectOption
+              data-test-row-filter={item.id}
+              hasCheckbox
+              isSelected={filters.architecture.has(item.id)}
+              key={item.id}
+              value={item.id}
+            >
+              {item.title}
+            </SelectOption>
+          ))}
+        </SelectList>
       </SelectGroup>
     </FormPFSelect>
   );

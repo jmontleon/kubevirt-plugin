@@ -7,22 +7,22 @@ export const handleBulkSelect = (
   vms: V1VirtualMachine[],
   currentPageVMs: V1VirtualMachine[],
 ) => {
-  if (value === BulkSelectValue.none) {
+  if (value === 'none') {
     deselectAllVMs();
     return;
   }
 
-  if (value === BulkSelectValue.page) {
+  if (value === 'page') {
     selectAllVMs(currentPageVMs);
     return;
   }
 
-  if (value === BulkSelectValue.all) {
+  if (value === 'all') {
     selectAllVMs(vms);
     return;
   }
 
-  if (value === BulkSelectValue.nonePage) {
+  if (value === 'nonePage') {
     currentPageVMs.forEach(deselectVM);
   }
 };

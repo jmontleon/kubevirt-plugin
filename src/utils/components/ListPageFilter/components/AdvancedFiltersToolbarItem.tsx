@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 
 import { RowFilter } from '@openshift-console/dynamic-plugin-sdk';
-import { ToolbarFilter, ToolbarItem } from '@patternfly/react-core';
+import { ToolbarContent, ToolbarFilter } from '@patternfly/react-core';
 import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
 
 import { useAdvancedFiltersParameters } from '../hooks/useAdvancedFiltersParameters';
@@ -28,7 +28,7 @@ const AdvancedFiltersToolbarItem: FC<AdvancedFiltersToolbarItemProps> = ({
   const removeFilter = (filterType: string) => applyFilters(filterType, null);
 
   return (
-    <ToolbarItem>
+    <ToolbarContent>
       {Object.entries(filtersObject).map(([filterType, { filterGroupName, query }]) => {
         const labels = getFilterLabels(query, filterType as VirtualMachineRowFilterType);
 
@@ -49,7 +49,7 @@ const AdvancedFiltersToolbarItem: FC<AdvancedFiltersToolbarItemProps> = ({
           </ToolbarFilter>
         );
       })}
-    </ToolbarItem>
+    </ToolbarContent>
   );
 };
 

@@ -39,39 +39,41 @@ const NameCell: FC<{ row: InterfacesData }> = ({ row }) => {
   return (
     <div data-test={`network-interface-${row?.network?.name}`}>
       <DescriptionList>
-        <Popover
-          bodyContent={(hide) => (
-            <PopoverContentWithLightspeedButton
-              content={
-                <DescriptionList isHorizontal>
-                  {Object.entries(popoverFields).map(([key, value]) => (
-                    <DescriptionListGroup key={key}>
-                      <DescriptionListTerm>{key}</DescriptionListTerm>
-                      <DescriptionListDescription>
-                        {value ?? NO_DATA_DASH}
-                      </DescriptionListDescription>
-                    </DescriptionListGroup>
-                  ))}
-                  {isFQDNEnabled && fqdn && (
-                    <DescriptionListGroup>
-                      <DescriptionListTerm>{t('FQDN')}</DescriptionListTerm>
-                      <DescriptionListDescription>
-                        <InlineCodeClipboardCopy clipboardText={fqdn} />
-                      </DescriptionListDescription>
-                    </DescriptionListGroup>
-                  )}
-                </DescriptionList>
-              }
-              hide={hide}
-              promptType={OLSPromptType.VM_NETWORKS}
-            />
-          )}
-          className="VirtualMachinesOverviewTabInterfaces--popover"
-          hasAutoWidth
-          position={PopoverPosition.left}
-        >
-          <DescriptionListTermHelpTextButton>{row?.iface?.name}</DescriptionListTermHelpTextButton>
-        </Popover>
+        <DescriptionListGroup>
+          <Popover
+            bodyContent={(hide) => (
+              <PopoverContentWithLightspeedButton
+                content={
+                  <DescriptionList isHorizontal>
+                    {Object.entries(popoverFields).map(([key, value]) => (
+                      <DescriptionListGroup key={key}>
+                        <DescriptionListTerm>{key}</DescriptionListTerm>
+                        <DescriptionListDescription>
+                          {value ?? NO_DATA_DASH}
+                        </DescriptionListDescription>
+                      </DescriptionListGroup>
+                    ))}
+                    {isFQDNEnabled && fqdn && (
+                      <DescriptionListGroup>
+                        <DescriptionListTerm>{t('FQDN')}</DescriptionListTerm>
+                        <DescriptionListDescription>
+                          <InlineCodeClipboardCopy clipboardText={fqdn} />
+                        </DescriptionListDescription>
+                      </DescriptionListGroup>
+                    )}
+                  </DescriptionList>
+                }
+                hide={hide}
+                promptType={OLSPromptType.VM_NETWORKS}
+              />
+            )}
+            className="VirtualMachinesOverviewTabInterfaces--popover"
+            hasAutoWidth
+            position={PopoverPosition.left}
+          >
+            <DescriptionListTermHelpTextButton>{row?.iface?.name}</DescriptionListTermHelpTextButton>
+          </Popover>
+        </DescriptionListGroup>
       </DescriptionList>
     </div>
   );

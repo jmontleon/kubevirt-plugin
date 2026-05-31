@@ -58,30 +58,35 @@ const TemplateDisksPage: FC<TemplateDisksPageProps> = ({ obj: template }) => {
         <Stack hasGutter>
           <DiskListTitle />
           {isTemplateEditable && vm && (
-            <StackItem>
-              <DiskSourceSelect
-                onSelect={(diskSource: SourceTypes) => {
-                  return createModal(({ isOpen, onClose }) => (
-                    <DiskModal
-                      createDiskSource={diskSource}
-                      isOpen={isOpen}
-                      onClose={onClose}
-                      onSubmit={onUpdate}
-                      vm={vm}
-                    />
-                  ));
-                }}
-              />
-            </StackItem>
-          )}
-          <StackItem>
-            <ListPageFilter
-              data={data}
-              hideLabelFilter
-              loaded={disksLoaded}
-              onFilterChange={onFilterChange}
-              rowFilters={filters}
+            <StackItem
+              component={
+                <DiskSourceSelect
+                  onSelect={(diskSource: SourceTypes) => {
+                    return createModal(({ isOpen, onClose }) => (
+                      <DiskModal
+                        createDiskSource={diskSource}
+                        isOpen={isOpen}
+                        onClose={onClose}
+                        onSubmit={onUpdate}
+                        vm={vm}
+                      />
+                    ));
+                  }}
+                />
+              }
             />
+          )}
+          <StackItem
+            component={
+              <ListPageFilter
+                data={data}
+                hideLabelFilter
+                loaded={disksLoaded}
+                onFilterChange={onFilterChange}
+                rowFilters={filters}
+              />
+            }
+          >
             <KubevirtTable
               ariaLabel={t('Template disks table')}
               callbacks={callbacks}

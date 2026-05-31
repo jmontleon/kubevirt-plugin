@@ -2,7 +2,12 @@ import * as React from 'react';
 
 import { V1GPU, V1HostDevice } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { DescriptionList, Stack, StackItem } from '@patternfly/react-core';
+import {
+  DescriptionList,
+  DescriptionListGroup,
+  Stack,
+  StackItem,
+} from '@patternfly/react-core';
 
 import DescriptionItem from '../DescriptionItem/DescriptionItem';
 
@@ -20,28 +25,30 @@ const HardwareDevicesTable: React.FC<HardwareDevicesTableProps> = ({ devices }) 
 
   return (
     <DescriptionList className="hardware-devices-table" columnModifier={{ default: '2Col' }}>
-      <DescriptionItem
-        descriptionData={
-          <Stack>
-            {devices.map((device: { deviceName: string; index: number; name: string }) => (
-              <StackItem key={`${device?.name}-${device?.deviceName}`}>
-                {device.deviceName}
-              </StackItem>
-            ))}
-          </Stack>
-        }
-        descriptionHeader={t('Name')}
-      />
-      <DescriptionItem
-        descriptionData={
-          <Stack>
-            {devices.map((device) => (
-              <StackItem key={device.name}>{device.name}</StackItem>
-            ))}
-          </Stack>
-        }
-        descriptionHeader={t('Device name')}
-      />
+      <DescriptionListGroup>
+        <DescriptionItem
+          descriptionData={
+            <Stack>
+              {devices.map((device: { deviceName: string; index: number; name: string }) => (
+                <StackItem key={`${device?.name}-${device?.deviceName}`}>
+                  {device.deviceName}
+                </StackItem>
+              ))}
+            </Stack>
+          }
+          descriptionHeader={t('Name')}
+        />
+        <DescriptionItem
+          descriptionData={
+            <Stack>
+              {devices.map((device) => (
+                <StackItem key={device.name}>{device.name}</StackItem>
+              ))}
+            </Stack>
+          }
+          descriptionHeader={t('Device name')}
+        />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

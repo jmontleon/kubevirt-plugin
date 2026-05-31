@@ -6,7 +6,7 @@ import {
   K8sResourceCondition,
 } from '@kubevirt-utils/components/ConditionsTable/ConditionsTable';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Divider, PageSection, Title } from '@patternfly/react-core';
+import { Divider, Page, PageSection, Title } from '@patternfly/react-core';
 
 import { DataSourceDetailsGrid } from './components/DataSourceDetailsGrid/DataSourceDetailsGrid';
 
@@ -18,7 +18,7 @@ const DataSourceDetailsPage: FC<DataSourceDetailsPageProps> = ({ obj: dataSource
   const { t } = useKubevirtTranslation();
 
   return (
-    <div>
+    <Page>
       <PageSection>
         <Title className="co-section-heading" headingLevel="h2">
           {t('DataSource details')}
@@ -32,7 +32,7 @@ const DataSourceDetailsPage: FC<DataSourceDetailsPageProps> = ({ obj: dataSource
         </Title>
         <ConditionsTable conditions={dataSource?.status?.conditions as K8sResourceCondition[]} />
       </PageSection>
-    </div>
+    </Page>
   );
 };
 

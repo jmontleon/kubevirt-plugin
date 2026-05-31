@@ -8,7 +8,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getValidNamespace } from '@kubevirt-utils/utils/utils';
 import { useActiveNamespace } from '@openshift-console/dynamic-plugin-sdk';
 import { BlueInfoCircleIcon } from '@openshift-console/dynamic-plugin-sdk/lib/app/components/status/icons';
-import { Card, CardBody, CardFooter, CardHeader, CardTitle, Icon } from '@patternfly/react-core';
+import { Card, CardBody, CardFooter, CardHeader, CardTitle } from '@patternfly/react-core';
 
 import './MTVNotInstalledCard.scss';
 
@@ -22,9 +22,7 @@ const MTVNotInstalledCard: FC = () => {
     <Card className="mtv-not-installed-card" data-test="mtv-not-installed-card" isCompact>
       <CardHeader>
         <CardTitle className="mtv-not-installed-card__title">
-          <Icon size="md">
-            <BlueInfoCircleIcon />
-          </Icon>
+          <BlueInfoCircleIcon />
           {t('Migration Toolkit not installed')}
         </CardTitle>
       </CardHeader>

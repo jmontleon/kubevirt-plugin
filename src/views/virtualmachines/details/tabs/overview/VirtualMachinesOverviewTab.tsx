@@ -6,7 +6,7 @@ import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
 import { useVMIAndPodsForVM } from '@kubevirt-utils/resources/vm/hooks/useVMIAndPodsForVM';
 import { useGuestOS } from '@kubevirt-utils/resources/vmi';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { Grid, GridItem, PageSection } from '@patternfly/react-core';
+import { Grid, GridItem, Page } from '@patternfly/react-core';
 import { NavPageComponentProps } from '@virtualmachines/details/utils/types';
 
 import VirtualMachinesOverviewTabActiveUser from './components/VirtualMachinesOverviewTabActiveUser/VirtualMachinesOverviewTabActiveUser';
@@ -39,7 +39,7 @@ const VirtualMachinesOverviewTab: FC<NavPageComponentProps> = ({
 
   return (
     <div ref={pageSectionRef}>
-      <PageSection>
+      <Page>
         <Grid hasGutter>
           <GridItem span={isSmallPage ? 12 : 8}>
             <Grid hasGutter>
@@ -95,7 +95,7 @@ const VirtualMachinesOverviewTab: FC<NavPageComponentProps> = ({
             vmi={vmi}
           />
         </Grid>
-      </PageSection>
+      </Page>
     </div>
   );
 };

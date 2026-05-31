@@ -93,7 +93,7 @@ export const SysprepModal: FC<{
           data-test-id="expandable-new-sysprep-section"
           isExpanded={!creationSectionOpen}
           isIndented
-          onToggle={() => setCreationSection(!creationSectionOpen)}
+          onToggle={(_event, val) => setCreationSection(!val)}
           toggleText={t('Attach existing sysprep')}
         >
           <SelectSysprep

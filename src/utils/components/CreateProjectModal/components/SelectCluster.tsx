@@ -5,7 +5,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { modelToGroupVersionKind } from '@kubevirt-utils/models';
 import { ManagedClusterModel } from '@multicluster/constants';
 import { ResourceIcon } from '@openshift-console/dynamic-plugin-sdk';
-import { Select, SelectOption, Skeleton } from '@patternfly/react-core';
+import { Select, SelectList, SelectOption, SelectOptionProps, Skeleton } from '@patternfly/react-core';
 import { useFleetClusterNames } from '@stolostron/multicluster-sdk';
 
 type SelectClusterProps = {
@@ -21,8 +21,8 @@ const SelectCluster: FC<SelectClusterProps> = ({ selectedCluster, setSelectedClu
 
   const onToggle = () => setIsOpen((prevIsOpen) => !prevIsOpen);
 
-  const onSelect = (_?: React.MouseEvent<Element, MouseEvent>, newValue?: string) => {
-    setSelectedCluster(newValue);
+  const onSelect = (_?: React.MouseEvent<Element, MouseEvent>, newValue?: SelectOptionProps['value']) => {
+    setSelectedCluster(newValue as string);
     onToggle();
   };
 
@@ -42,12 +42,14 @@ const SelectCluster: FC<SelectClusterProps> = ({ selectedCluster, setSelectedClu
       onSelect={onSelect}
       selected={selectedCluster}
     >
-      {allClusterNames?.map((clusterName) => (
-        <SelectOption key={clusterName} value={clusterName}>
-          <ResourceIcon groupVersionKind={modelToGroupVersionKind(ManagedClusterModel)} />{' '}
-          {clusterName}
-        </SelectOption>
-      ))}
+      <SelectList>
+        {allClusterNames?.map((clusterName) => (
+          <SelectOption key={clusterName} value={clusterName}>
+            <ResourceIcon groupVersionKind={modelToGroupVersionKind(ManagedClusterModel)} />{' '}
+            {clusterName}
+          </SelectOption>
+        ))}
+      </SelectList>
     </Select>
   );
 };

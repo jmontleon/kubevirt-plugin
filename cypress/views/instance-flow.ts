@@ -197,13 +197,13 @@ export const fillEnvironment = (vmData: VirtualMachineData) => {
     cy.contains('.pf-v6-c-tabs__item-text', 'Storage').click();
     cy.contains('Add Config Map, Secret or Service Account').click();
     cy.contains('Select a resource').click();
-    cy.get('.pf-v6-c-select__menu-group').eq(0).find('ul>li').first().click();
+    cy.get('.pf-v6-c-menu__group').eq(0).find('ul>li').first().click();
     cy.contains('Add Config Map, Secret or Service Account').click();
     cy.contains('Select a resource').click();
-    cy.get('.pf-v6-c-select__menu-group').eq(1).find('ul>li').first().click();
+    cy.get('.pf-v6-c-menu__group').eq(1).find('ul>li').first().click();
     cy.contains('Add Config Map, Secret or Service Account').click();
     cy.contains('Select a resource').click();
-    cy.get('.pf-v6-c-select__menu-group').eq(2).find('ul>li').first().click();
+    cy.get('.pf-v6-c-menu__group').eq(2).find('ul>li').first().click();
     cy.clickSubmitBtn();
   }
 };

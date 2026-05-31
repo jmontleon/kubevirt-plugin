@@ -44,16 +44,16 @@ const DeleteOwnedResourcesMessage: FC<DeleteOwnedResourcesMessageProps> = ({
   const hasResources = !isEmpty(volumes) || !isEmpty(snapshots);
 
   if (!hasResources) {
-    return <StackItem>{t('No additional resources to delete.')}</StackItem>;
+    return <StackItem component={t('No additional resources to delete.')} />;
   }
 
   return (
     <>
-      <StackItem>
-        {t(
+      <StackItem
+        component={t(
           'Select the resources you want to permanently delete. Unselected items will not be deleted.',
         )}
-      </StackItem>
+      />
 
       {volumes.map((resource) => (
         <DeleteResourceCheckbox

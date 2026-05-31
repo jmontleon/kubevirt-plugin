@@ -1,7 +1,13 @@
 import React from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Button, EmptyState, EmptyStateBody } from '@patternfly/react-core';
+import {
+  Button,
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateBody,
+  EmptyStateFooter,
+} from '@patternfly/react-core';
 import { ErrorCircleOIcon } from '@patternfly/react-icons';
 
 type ErrorStatusProps = {
@@ -19,9 +25,13 @@ const ErrorStatus: React.FC<ErrorStatusProps> = ({ error, onErrorClick }) => {
       titleText={t('Error uploading data')}
     >
       <EmptyStateBody>{error}</EmptyStateBody>
-      <Button id="cdi-upload-error-btn" onClick={onErrorClick}>
-        {error ? t('Back to form') : t('View PersistentVolumeClaim details')}
-      </Button>
+      <EmptyStateFooter>
+        <EmptyStateActions>
+          <Button id="cdi-upload-error-btn" onClick={onErrorClick}>
+            {error ? t('Back to form') : t('View PersistentVolumeClaim details')}
+          </Button>
+        </EmptyStateActions>
+      </EmptyStateFooter>
     </EmptyState>
   );
 };

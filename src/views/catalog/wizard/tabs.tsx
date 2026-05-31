@@ -15,10 +15,10 @@ import WizardYAMLTab from './tabs/yaml/WizardYAMLTab';
 
 export type WizardTab = React.VFC<WizardVMContextType>;
 
-const withWizardVMContext = (Tab: WizardTab) => (routeProps) => {
+const withWizardVMContext = (Component: WizardTab) => (routeProps) => {
   const vmContext = useWizardVMContext();
 
-  return <Tab {...vmContext} {...routeProps} />;
+  return <Component {...vmContext} {...routeProps} />;
 };
 
 export const wizardNavPages: NavPageKubevirt[] = [

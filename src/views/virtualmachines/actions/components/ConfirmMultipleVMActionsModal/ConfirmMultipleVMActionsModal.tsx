@@ -61,12 +61,13 @@ const ConfirmMultipleVMActionsModal: FC<ConfirmMultipleVMActionsModalProps> = ({
 
   const bodyWithExcludedVMs = (
     <Stack hasGutter>
-      <StackItem>
-        <VMsCountByNamespacePopoverLink vmsByNamespace={excludedVMsByNamespace} />{' '}
+      <StackItem component={<VMsCountByNamespacePopoverLink vmsByNamespace={excludedVMsByNamespace} />}>
+        {' '}
         {excludedVMsReason}
       </StackItem>
-      <StackItem>
-        <VMsCountByNamespacePopoverLink vmsByNamespace={vmsByNamespace} /> {includedVMsDescription}
+      <StackItem component={<VMsCountByNamespacePopoverLink vmsByNamespace={vmsByNamespace} />}>
+        {' '}
+        {includedVMsDescription}
       </StackItem>
     </Stack>
   );

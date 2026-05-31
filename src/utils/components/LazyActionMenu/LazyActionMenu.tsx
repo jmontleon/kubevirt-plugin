@@ -26,7 +26,7 @@ import {
 } from '@openshift-console/dynamic-plugin-sdk/lib/api/internal-types';
 import { impersonateStateToProps } from '@openshift-console/dynamic-plugin-sdk/lib/app/core/reducers/coreSelectors';
 import { ImpersonateKind } from '@openshift-console/dynamic-plugin-sdk/lib/app/redux-types';
-import { Menu, MenuContent, MenuList, MenuToggle, Popper, Tooltip } from '@patternfly/react-core';
+import { Menu, MenuContent, MenuToggle, Popper, Tooltip } from '@patternfly/react-core';
 import { EllipsisVIcon } from '@patternfly/react-icons';
 
 import ActionMenuContent from './ActionMenuContent';
@@ -126,6 +126,7 @@ const LazyActionMenu: FC<ExtendedLazyActionMenuProps> = ({
       aria-haspopup="true"
       aria-label={toggleLabel}
       data-test={isKebabVariant ? 'kebab-button' : 'actions-dropdown'}
+      icon={isKebabVariant ? <EllipsisVIcon /> : undefined}
       isDisabled={isDisabled}
       isExpanded={isOpen}
       onClick={onToggleClick}
@@ -134,7 +135,7 @@ const LazyActionMenu: FC<ExtendedLazyActionMenuProps> = ({
       ref={toggleRef}
       variant={variant}
     >
-      {isKebabVariant ? <EllipsisVIcon /> : toggleLabel}
+      {!isKebabVariant ? toggleLabel : undefined}
     </MenuToggle>
   );
 
@@ -153,13 +154,11 @@ const LazyActionMenu: FC<ExtendedLazyActionMenuProps> = ({
         popper={
           <Menu containsFlyout ref={menuRef}>
             <MenuContent>
-              <MenuList>
-                <ActionMenuContent
-                  checkAccess={checkAccessDelegate}
-                  onClick={hideMenu}
-                  options={mergedOptions}
-                />
-              </MenuList>
+              <ActionMenuContent
+                checkAccess={checkAccessDelegate}
+                onClick={hideMenu}
+                options={mergedOptions}
+              />
             </MenuContent>
           </Menu>
         }

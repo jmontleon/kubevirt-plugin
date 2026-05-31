@@ -25,7 +25,13 @@ import { updateCustomizeInstanceType } from '@kubevirt-utils/store/customizeInst
 import { vmSignal } from '@kubevirt-utils/store/customizeInstanceType';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { K8sVerb, useAccessReview } from '@openshift-console/dynamic-plugin-sdk';
-import { DescriptionList, Grid, GridItem, Switch } from '@patternfly/react-core';
+import {
+  DescriptionList,
+  DescriptionListGroup,
+  Grid,
+  GridItem,
+  Switch,
+} from '@patternfly/react-core';
 import DeletionProtectionModal from '@virtualmachines/details/tabs/configuration/details/components/DeletionProtection/DeletionProtectionModal';
 import { VM_DELETION_PROTECTION_LABEL } from '@virtualmachines/details/tabs/configuration/details/components/DeletionProtection/utils/constants';
 import { VMDeletionProtectionOptions } from '@virtualmachines/details/tabs/configuration/details/components/DeletionProtection/utils/types';
@@ -74,44 +80,75 @@ const CustomizeInstanceTypeDetailsTab = () => {
     <Grid>
       <GridItem span={5}>
         <DescriptionList>
-          <DescriptionItem
-            descriptionData={
-              getAnnotation(vm, DESCRIPTION_ANNOTATION) || <MutedTextSpan text={t('None')} />
-            }
-            onEditClick={() =>
-              createModal(({ isOpen, onClose }) => (
-                <DescriptionModal
-                  onSubmit={(description) =>
-                    Promise.resolve(
-                      updateCustomizeInstanceType([
-                        {
-                          data: description,
-                          path: `metadata.annotations.${DESCRIPTION_ANNOTATION}`,
-                        },
-                      ]),
-                    )
-                  }
-                  isOpen={isOpen}
-                  obj={vm}
-                  onClose={onClose}
-                />
-              ))
-            }
-            data-test-id={`${vmName}-description`}
-            descriptionHeader={<SearchItem id="description">{t('Description')}</SearchItem>}
-            isEdit
-          />
-          {treeViewFoldersEnabled && (
+          <DescriptionListGroup>
             <DescriptionItem
+              descriptionData={
+                getAnnotation(vm, DESCRIPTION_ANNOTATION) || <MutedTextSpan text={t('None')} />
+              }
               onEditClick={() =>
                 createModal(({ isOpen, onClose }) => (
-                  <MoveVMToFolderModal
-                    onSubmit={(folderName) =>
+                  <DescriptionModal
+                    onSubmit={(description) =>
                       Promise.resolve(
                         updateCustomizeInstanceType([
                           {
-                            data: folderName,
-                            path: ['metadata', 'labels', VM_FOLDER_LABEL],
+                            data: description,
+                            path: `metadata.annotations.${DESCRIPTION_ANNOTATION}`,
+                          },
+                        ]),
+                      )
+                    }
+                    isOpen={isOpen}
+                    obj={vm}
+                    onClose={onClose}
+                  />
+                ))
+              }
+              data-test-id={`${vmName}-description`}
+              descriptionHeader={<SearchItem id="description">{t('Description')}</SearchItem>}
+              isEdit
+            />
+          </DescriptionListGroup>
+          {treeViewFoldersEnabled && (
+            <DescriptionListGroup>
+              <DescriptionItem
+                onEditClick={() =>
+                  createModal(({ isOpen, onClose }) => (
+                    <MoveVMToFolderModal
+                      onSubmit={(folderName) =>
+                        Promise.resolve(
+                          updateCustomizeInstanceType([
+                            {
+                              data: folderName,
+                              path: ['metadata', 'labels', VM_FOLDER_LABEL],
+                            },
+                          ]),
+                        )
+                      }
+                      isOpen={isOpen}
+                      onClose={onClose}
+                      vm={vm}
+                    />
+                  ))
+                }
+                data-test-id={`${vmName}-folder`}
+                descriptionData={getLabel(vm, VM_FOLDER_LABEL)}
+                descriptionHeader={<SearchItem id="folder">{t('Folder')}</SearchItem>}
+                isEdit
+              />
+            </DescriptionListGroup>
+          )}
+          <DescriptionListGroup>
+            <DescriptionItem
+              onEditClick={() =>
+                createModal(({ isOpen, onClose }) => (
+                  <HostnameModal
+                    onSubmit={(updatedVM) =>
+                      Promise.resolve(
+                        updateCustomizeInstanceType([
+                          {
+                            data: getHostname(updatedVM),
+                            path: `spec.template.spec.hostname`,
                           },
                         ]),
                       )
@@ -122,155 +159,140 @@ const CustomizeInstanceTypeDetailsTab = () => {
                   />
                 ))
               }
-              data-test-id={`${vmName}-folder`}
-              descriptionData={getLabel(vm, VM_FOLDER_LABEL)}
-              descriptionHeader={<SearchItem id="folder">{t('Folder')}</SearchItem>}
+              data-test-id={`${vmName}-hostname`}
+              descriptionData={getHostname(vm) || vmName}
+              descriptionHeader={<SearchItem id="hostname">{t('Hostname')}</SearchItem>}
               isEdit
             />
-          )}
-          <DescriptionItem
-            onEditClick={() =>
-              createModal(({ isOpen, onClose }) => (
-                <HostnameModal
-                  onSubmit={(updatedVM) =>
-                    Promise.resolve(
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DescriptionItem
+              bodyContent={t(
+                'Whether to attach the default graphics device or not. VNC will not be available if checked.',
+              )}
+              descriptionData={
+                <HeadlessMode
+                  updateHeadlessMode={(checked) => {
+                    return Promise.resolve(
                       updateCustomizeInstanceType([
                         {
-                          data: getHostname(updatedVM),
-                          path: `spec.template.spec.hostname`,
+                          data: checked ? false : null,
+                          path: `spec.template.spec.domain.devices.autoattachGraphicsDevice`,
                         },
                       ]),
-                    )
-                  }
-                  isOpen={isOpen}
-                  onClose={onClose}
+                    );
+                  }}
                   vm={vm}
                 />
-              ))
-            }
-            data-test-id={`${vmName}-hostname`}
-            descriptionData={getHostname(vm) || vmName}
-            descriptionHeader={<SearchItem id="hostname">{t('Hostname')}</SearchItem>}
-            isEdit
-          />
-          <DescriptionItem
-            bodyContent={t(
-              'Whether to attach the default graphics device or not. VNC will not be available if checked.',
-            )}
-            descriptionData={
-              <HeadlessMode
-                updateHeadlessMode={(checked) => {
-                  return Promise.resolve(
+              }
+              breadcrumb="VirtualMachine.spec.template.devices.autoattachGraphicsDevice"
+              data-test-id={`${vmName}-headless`}
+              descriptionHeader={<SearchItem id="headless-mode">{t('Headless mode')}</SearchItem>}
+              isPopover
+              olsObj={vm}
+              promptType={OLSPromptType.HEADLESS_MODE}
+            />
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DescriptionItem
+              bodyContent={t(
+                "Enables access to the VirtualMachine's guest system log. Wait a few seconds for logging to start before viewing the log.",
+              )}
+              descriptionData={
+                <Switch
+                  onChange={(_event, checked) => {
+                    setIsCheckedGuestSystemAccessLog(checked);
                     updateCustomizeInstanceType([
                       {
-                        data: checked ? false : null,
-                        path: `spec.template.spec.domain.devices.autoattachGraphicsDevice`,
+                        data: checked,
+                        path: `spec.template.spec.domain.devices.logSerialConsole`,
                       },
-                    ]),
-                  );
-                }}
-                vm={vm}
-              />
-            }
-            breadcrumb="VirtualMachine.spec.template.devices.autoattachGraphicsDevice"
-            data-test-id={`${vmName}-headless`}
-            descriptionHeader={<SearchItem id="headless-mode">{t('Headless mode')}</SearchItem>}
-            isPopover
-            olsObj={vm}
-            promptType={OLSPromptType.HEADLESS_MODE}
-          />
-          <DescriptionItem
-            bodyContent={t(
-              "Enables access to the VirtualMachine's guest system log. Wait a few seconds for logging to start before viewing the log.",
-            )}
-            descriptionData={
-              <Switch
-                onChange={(_event, checked) => {
-                  setIsCheckedGuestSystemAccessLog(checked);
-                  updateCustomizeInstanceType([
-                    {
-                      data: checked,
-                      path: `spec.template.spec.domain.devices.logSerialConsole`,
-                    },
-                  ]);
-                }}
-                id="guest-system-log-access"
-                isChecked={isCheckedGuestSystemAccessLog}
-                isDisabled={isGuestSystemLogsDisabled}
-              />
-            }
-            descriptionHeader={
-              <SearchItem id="guest-system-log-access">{t('Guest system log access')}</SearchItem>
-            }
-            data-test-id="guest-system-log-access"
-            isPopover
-            olsObj={vm}
-            promptType={OLSPromptType.GUEST_SYSTEM_LOG_ACCESS}
-          />
-          <DescriptionItem
-            bodyContent={t(
-              'Applying deletion protection to this VM will prevent deletion through the web console.',
-            )}
-            descriptionData={
-              <Switch
-                onChange={(_event, checked) =>
-                  createModal(({ isOpen, onClose }) => (
-                    <DeletionProtectionModal
-                      deletionProtectionOption={
-                        checked
-                          ? VMDeletionProtectionOptions.ENABLE
-                          : VMDeletionProtectionOptions.DISABLE
-                      }
-                      onConfirm={(enableDeletionProtection) => {
-                        updateCustomizeInstanceType([
-                          {
-                            data: enableDeletionProtection ? 'true' : 'false',
-                            path: ['metadata', 'labels', VM_DELETION_PROTECTION_LABEL],
-                          },
-                        ]);
-                        onClose();
-                      }}
-                      isOpen={isOpen}
-                      onCancel={onClose}
-                      vm={vm}
-                    />
-                  ))
-                }
-                id="deletion-protection"
-                isChecked={deletionProtectionEnabled}
-              />
-            }
-            descriptionHeader={
-              <SearchItem id="deletion-protection">{t('Deletion protection')}</SearchItem>
-            }
-            data-test-id="deletion-protection"
-            isPopover
-            olsObj={vm}
-            promptType={OLSPromptType.DELETION_PROTECTION}
-          />
+                    ]);
+                  }}
+                  id="guest-system-log-access"
+                  isChecked={isCheckedGuestSystemAccessLog}
+                  isDisabled={isGuestSystemLogsDisabled}
+                />
+              }
+              descriptionHeader={
+                <SearchItem id="guest-system-log-access">{t('Guest system log access')}</SearchItem>
+              }
+              data-test-id="guest-system-log-access"
+              isPopover
+              olsObj={vm}
+              promptType={OLSPromptType.GUEST_SYSTEM_LOG_ACCESS}
+            />
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DescriptionItem
+              bodyContent={t(
+                'Applying deletion protection to this VM will prevent deletion through the web console.',
+              )}
+              descriptionData={
+                <Switch
+                  onChange={(_event, checked) =>
+                    createModal(({ isOpen, onClose }) => (
+                      <DeletionProtectionModal
+                        deletionProtectionOption={
+                          checked
+                            ? VMDeletionProtectionOptions.ENABLE
+                            : VMDeletionProtectionOptions.DISABLE
+                        }
+                        onConfirm={(enableDeletionProtection) => {
+                          updateCustomizeInstanceType([
+                            {
+                              data: enableDeletionProtection ? 'true' : 'false',
+                              path: ['metadata', 'labels', VM_DELETION_PROTECTION_LABEL],
+                            },
+                          ]);
+                          onClose();
+                        }}
+                        isOpen={isOpen}
+                        onCancel={onClose}
+                        vm={vm}
+                      />
+                    ))
+                  }
+                  id="deletion-protection"
+                  isChecked={deletionProtectionEnabled}
+                />
+              }
+              descriptionHeader={
+                <SearchItem id="deletion-protection">{t('Deletion protection')}</SearchItem>
+              }
+              data-test-id="deletion-protection"
+              isPopover
+              olsObj={vm}
+              promptType={OLSPromptType.DELETION_PROTECTION}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </GridItem>
       <GridItem span={5}>
         <DescriptionList>
-          <DetailsSectionHardware
-            onSubmit={(type: HARDWARE_DEVICE_TYPE, updatedVM: V1VirtualMachine) =>
-              Promise.resolve(
-                updateCustomizeInstanceType([
-                  {
-                    data: getDevices(updatedVM)?.[type],
-                    path: `spec.template.spec.domain.devices.${type}`,
-                  },
-                ]),
-              )
-            }
-            vm={vm}
-          />
-          <DetailsSectionBoot
-            canUpdateVM={canUpdateVM}
-            isCustomizeInstanceType
-            preferredBootmode={getPreferredBootmode(preference)}
-            vm={vm}
-          />
+          <DescriptionListGroup>
+            <DetailsSectionHardware
+              onSubmit={(type: HARDWARE_DEVICE_TYPE, updatedVM: V1VirtualMachine) =>
+                Promise.resolve(
+                  updateCustomizeInstanceType([
+                    {
+                      data: getDevices(updatedVM)?.[type],
+                      path: `spec.template.spec.domain.devices.${type}`,
+                    },
+                  ]),
+                )
+              }
+              vm={vm}
+            />
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailsSectionBoot
+              canUpdateVM={canUpdateVM}
+              isCustomizeInstanceType
+              preferredBootmode={getPreferredBootmode(preference)}
+              vm={vm}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </GridItem>
     </Grid>

@@ -4,7 +4,13 @@ import { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import NodeSelectorDetailItem from '@kubevirt-utils/components/NodeSelectorDetailItem/NodeSelectorDetailItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { DescriptionList, Grid, GridItem, PageSection } from '@patternfly/react-core';
+import {
+  DescriptionList,
+  DescriptionListGroup,
+  Grid,
+  GridItem,
+  PageSection,
+} from '@patternfly/react-core';
 
 import Affinity from './Affinity/Affinity';
 import Descheduler from './Descheduler/Descheduler';
@@ -26,34 +32,46 @@ const VirtualMachinesInstancePageSchedulingTab: FC<
       <Grid hasGutter>
         <GridItem span={6}>
           <DescriptionList>
-            <DescriptionItem
-              descriptionData={<NodeSelectorDetailItem nodeSelector={vmi?.spec?.nodeSelector} />}
-              descriptionHeader={t('Node selector')}
-            />
-            <DescriptionItem
-              descriptionData={<Tolerations vmi={vmi} />}
-              descriptionHeader={t('Tolerations')}
-            />
-            <DescriptionItem
-              descriptionData={<Affinity vmi={vmi} />}
-              descriptionHeader={t('Affinity rules')}
-            />
-            <DescriptionItem
-              descriptionData={<Descheduler vmi={vmi} />}
-              descriptionHeader={t('Descheduler')}
-            />
+            <DescriptionListGroup>
+              <DescriptionItem
+                descriptionData={<NodeSelectorDetailItem nodeSelector={vmi?.spec?.nodeSelector} />}
+                descriptionHeader={t('Node selector')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <DescriptionItem
+                descriptionData={<Tolerations vmi={vmi} />}
+                descriptionHeader={t('Tolerations')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <DescriptionItem
+                descriptionData={<Affinity vmi={vmi} />}
+                descriptionHeader={t('Affinity rules')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <DescriptionItem
+                descriptionData={<Descheduler vmi={vmi} />}
+                descriptionHeader={t('Descheduler')}
+              />
+            </DescriptionListGroup>
           </DescriptionList>
         </GridItem>
         <GridItem span={6}>
           <DescriptionList>
-            <DescriptionItem
-              descriptionData={<DedicatedResources vmi={vmi} />}
-              descriptionHeader={t('Dedicated resources')}
-            />
-            <DescriptionItem
-              descriptionData={<EvictionStrategy vmi={vmi} />}
-              descriptionHeader={t('Eviction strategy')}
-            />
+            <DescriptionListGroup>
+              <DescriptionItem
+                descriptionData={<DedicatedResources vmi={vmi} />}
+                descriptionHeader={t('Dedicated resources')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <DescriptionItem
+                descriptionData={<EvictionStrategy vmi={vmi} />}
+                descriptionHeader={t('Eviction strategy')}
+              />
+            </DescriptionListGroup>
           </DescriptionList>
         </GridItem>
       </Grid>

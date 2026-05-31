@@ -47,17 +47,17 @@ const LoadBalanceConfigurationSection: FC = () => {
       toggleContent={t('Load balance')}
     >
       <Stack hasGutter>
-        <StackItem>
+        <StackItem component={
           <UseAlternativeOptionCheckbox
             id="load-balance-alternative-checkbox"
             isChecked={alternativeChecked}
             olsPromptType={OLSPromptType.KUBE_DESCHEDULER_OPERATOR_ALTERNATIVES}
             onChange={setAlternativeChecked}
           />
-        </StackItem>
-        <StackItem>
+        } />
+        <StackItem component={
           <DeschedulerSection isOperatorInstalled={isOperatorInstalled} />
-        </StackItem>
+        } />
       </Stack>
     </ExpandSectionWithCustomToggle>
   );

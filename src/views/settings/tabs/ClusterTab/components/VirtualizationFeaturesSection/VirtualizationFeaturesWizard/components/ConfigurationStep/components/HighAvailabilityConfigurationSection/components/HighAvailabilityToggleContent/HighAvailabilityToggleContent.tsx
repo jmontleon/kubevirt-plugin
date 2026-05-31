@@ -55,12 +55,9 @@ const HighAvailabilityToggleContent: FC<HighAvailabilityToggleContentProps> = ({
   return (
     <Split className="high-availability-toggle-content" hasGutter>
       {!haFeatureInstalled && (
-        <SplitItem className="high-availability-toggle-content__install-status-msg">
-          <HAInstallStatusMessage />
-        </SplitItem>
+        <SplitItem className="high-availability-toggle-content__install-status-msg" component={<HAInstallStatusMessage />} />
       )}
-      <SplitItem className="high-availability-toggle-content__icon-switch-container">
-        {haFeatureInstalled ? (
+      <SplitItem className="high-availability-toggle-content__icon-switch-container" component={haFeatureInstalled ? (
           <InstalledIconWithTooltip />
         ) : (
           <SwitchWithTooltip
@@ -69,8 +66,7 @@ const HighAvailabilityToggleContent: FC<HighAvailabilityToggleContentProps> = ({
             onSwitchChange={handleSwitchChange}
             switchState={switchState}
           />
-        )}
-      </SplitItem>
+        )} />
     </Split>
   );
 };

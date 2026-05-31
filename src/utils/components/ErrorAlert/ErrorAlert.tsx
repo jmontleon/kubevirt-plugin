@@ -16,13 +16,15 @@ const ErrorAlert: FC<ErrorAlertProps> = ({ error }) => {
   return (
     <Alert isInline title={t('An error occurred')} variant={AlertVariant.danger}>
       <Stack hasGutter>
-        <StackItem>{error.message}</StackItem>
+        <StackItem component={error.message} />
         {error?.href && (
-          <StackItem>
-            <Link rel="noreferrer" target="_blank" to={error.href}>
-              {error.href}
-            </Link>
-          </StackItem>
+          <StackItem
+            component={
+              <Link rel="noreferrer" target="_blank" to={error.href}>
+                {error.href}
+              </Link>
+            }
+          />
         )}
       </Stack>
     </Alert>

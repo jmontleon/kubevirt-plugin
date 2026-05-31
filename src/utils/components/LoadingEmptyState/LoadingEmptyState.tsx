@@ -16,7 +16,7 @@ const LoadingEmptyState: FC<LoadingEmptyStateProps> = ({
   const defaultBodyContents = bodyContents ?? t('Loading ...');
 
   return (
-    <EmptyState icon={iconComponent}>
+    <EmptyState icon={iconComponent} titleText={defaultBodyContents}>
       <EmptyStateBody>{defaultBodyContents}</EmptyStateBody>
     </EmptyState>
   );

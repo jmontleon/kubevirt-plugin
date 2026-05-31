@@ -9,15 +9,9 @@ const CloneSourceStep: FC = () => {
 
   return (
     <Stack hasGutter>
-      <StackItem>
-        <Title headingLevel="h1" size={TitleSizes.lg}>
-          {t('Source')}
-        </Title>
-      </StackItem>
-      <StackItem>{t('Select a VM to clone.')}</StackItem>
-      <StackItem>
-        <VirtualMachinesList />
-      </StackItem>
+      <StackItem component={<Title headingLevel="h1" size={TitleSizes.lg}>{t('Source')}</Title>} />
+      <StackItem component={t('Select a VM to clone.')} />
+      <StackItem component={<VirtualMachinesList />} />
     </Stack>
   );
 };

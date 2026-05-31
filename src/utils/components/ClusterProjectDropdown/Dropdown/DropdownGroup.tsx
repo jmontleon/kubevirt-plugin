@@ -1,7 +1,7 @@
 import React, { FC, JSX } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Divider, MenuGroup, MenuItem, MenuList, TooltipPosition } from '@patternfly/react-core';
+import { Divider, Menu, MenuGroup, MenuItem, TooltipPosition } from '@patternfly/react-core';
 
 import { DropdownConfig, DropdownOption } from './types';
 
@@ -29,7 +29,7 @@ const DropdownGroup: FC<DropdownGroupProps> = ({
     <>
       <Divider />
       <MenuGroup label={label}>
-        <MenuList>
+        <Menu>
           {options.map((option) => {
             const isFavorite = !!favorites?.[option.key];
             // Use isAriaDisabled instead of isDisabled when tooltip is present
@@ -56,7 +56,7 @@ const DropdownGroup: FC<DropdownGroupProps> = ({
               </MenuItem>
             );
           })}
-        </MenuList>
+        </Menu>
       </MenuGroup>
     </>
   );

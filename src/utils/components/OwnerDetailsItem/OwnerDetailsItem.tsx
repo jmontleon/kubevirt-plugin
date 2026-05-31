@@ -27,6 +27,7 @@ const OwnerDetailsItem: React.FC<OwnerDetailsItemProps> = ({ className, obj }) =
     <DescriptionListGroup className={classNames('topology-resource-summary__item', className)}>
       <DescriptionListTermHelpText>
         <Popover
+          appendTo="inline"
           bodyContent={(hide) => (
             <PopoverContentWithLightspeedButton
               content={

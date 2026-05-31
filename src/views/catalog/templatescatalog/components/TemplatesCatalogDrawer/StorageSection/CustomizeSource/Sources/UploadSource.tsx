@@ -42,44 +42,47 @@ const UploadSource: FC<UploadSourceProps> = ({ onFileSelected, relevantUpload, t
       label={t('Upload data')}
     >
       <Stack hasGutter>
-        <StackItem>
-          <Controller
-            render={({ field: { onChange, value: fileValue }, fieldState: { error } }) => (
-              <FileUpload
-                onDataChange={(_event: DropEvent, data: string) => {
-                  onFileSelected(data);
-                  onChange({ value: data });
-                }}
-                onFileInputChange={(_event: DropEvent, file: File) => {
-                  onFileSelected(file);
-                  onChange({ filename: file.name });
-                }}
-                onTextChange={(_event: ChangeEvent, text: string) => {
-                  onFileSelected(text);
-                  onChange({ value: text });
-                }}
-                data-test-id="disk-source-upload-pvc-file"
-                filename={fileValue?.filename}
-                filenamePlaceholder={t('Drag and drop an image or upload one')}
-                id={`${testId}-uploadFile`}
-                name={`${testId}-uploadFile`}
-                onClearClick={() => onChange(undefined)}
-                validated={error ? ValidatedOptions.error : ValidatedOptions.default}
-                value={fileValue?.value}
-              />
-            )}
-            control={control}
-            name={`${testId}-uploadFile`}
-            rules={{ required: true }}
-            shouldUnregister
-          />
+        <StackItem
+          component={
+            <Controller
+              render={({ field: { onChange, value: fileValue }, fieldState: { error } }) => (
+                <FileUpload
+                  onDataChange={(_event: DropEvent, data: string) => {
+                    onFileSelected(data);
+                    onChange({ value: data });
+                  }}
+                  onFileInputChange={(_event: DropEvent, file: File) => {
+                    onFileSelected(file);
+                    onChange({ filename: file.name });
+                  }}
+                  onTextChange={(_event: ChangeEvent, text: string) => {
+                    onFileSelected(text);
+                    onChange({ value: text });
+                  }}
+                  data-test-id="disk-source-upload-pvc-file"
+                  filename={fileValue?.filename}
+                  filenamePlaceholder={t('Drag and drop an image or upload one')}
+                  id={`${testId}-uploadFile`}
+                  name={`${testId}-uploadFile`}
+                  onClearClick={() => onChange(undefined)}
+                  validated={error ? ValidatedOptions.error : ValidatedOptions.default}
+                  value={fileValue?.value}
+                />
+              )}
+              control={control}
+              name={`${testId}-uploadFile`}
+              rules={{ required: true }}
+              shouldUnregister
+            />
+          }
+        >
           <FormGroupHelperText validated={validated}>
             {validated === ValidatedOptions.error && t('This field is required')}
           </FormGroupHelperText>
         </StackItem>
-        <StackItem>
-          {relevantUpload && <SelectSourceUploadPVCProgress upload={relevantUpload} />}
-        </StackItem>
+        <StackItem
+          component={relevantUpload && <SelectSourceUploadPVCProgress upload={relevantUpload} />}
+        />
       </Stack>
     </FormGroup>
   );

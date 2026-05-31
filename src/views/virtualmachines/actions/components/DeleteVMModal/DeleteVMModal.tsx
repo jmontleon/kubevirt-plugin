@@ -75,9 +75,7 @@ const DeleteVMModal: FC<DeleteVMModalProps> = ({ isOpen, onClose, vm }) => {
       titleIconVariant="warning"
     >
       <Stack hasGutter>
-        <StackItem>
-          <ConfirmActionMessage obj={vm} />
-        </StackItem>
+        <StackItem component={<ConfirmActionMessage obj={vm} />} />
         <GracePeriodInput
           gracePeriodSeconds={gracePeriodSeconds}
           isChecked={gracePeriodCheckbox}

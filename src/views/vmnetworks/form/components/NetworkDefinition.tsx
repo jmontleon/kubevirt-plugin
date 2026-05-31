@@ -152,20 +152,22 @@ const NetworkDefinition: FC = () => {
                 isChecked={!isEmpty(vlan?.mode)}
                 label={t('VLAN tagging')}
               />
-              <SplitItem>
-                <HelpTextIcon
-                  bodyContent={(hide) => (
-                    <PopoverContentWithLightspeedButton
-                      content={t(
-                        "Tags the virtual machine's network traffic with a specific VLAN ID (IEEE 802.1Q) to isolate it within a designated virtual network on the physical LAN.",
-                      )}
-                      hide={hide}
-                      promptType={OLSPromptType.VLAN_TAGGING}
-                    />
-                  )}
-                  headerContent={t('VLAN tagging')}
-                />
-              </SplitItem>
+              <SplitItem
+                component={
+                  <HelpTextIcon
+                    bodyContent={(hide) => (
+                      <PopoverContentWithLightspeedButton
+                        content={t(
+                          "Tags the virtual machine's network traffic with a specific VLAN ID (IEEE 802.1Q) to isolate it within a designated virtual network on the physical LAN.",
+                        )}
+                        hide={hide}
+                        promptType={OLSPromptType.VLAN_TAGGING}
+                      />
+                    )}
+                    headerContent={t('VLAN tagging')}
+                  />
+                }
+              />
             </Split>
 
             {!isEmpty(vlan?.access) && <VLANIDField />}

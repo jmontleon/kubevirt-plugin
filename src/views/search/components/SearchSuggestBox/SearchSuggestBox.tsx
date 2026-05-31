@@ -65,8 +65,7 @@ const SearchSuggestBox: FC<SearchSuggestBoxProps> = ({
 
   return (
     <Panel>
-      <div data-test="search-bar-results">
-        <PanelMain>
+      <PanelMain data-test="search-bar-results">
           {isSearchInProgress && (
             <EmptyState
               headingLevel="h4"
@@ -134,7 +133,6 @@ const SearchSuggestBox: FC<SearchSuggestBoxProps> = ({
               )}
             </>
           )}
-        </PanelMain>
         {hasResourcesToSuggest && (
           <SearchSuggestBoxFooter
             onAdvancedSearchClick={() => {
@@ -146,7 +144,7 @@ const SearchSuggestBox: FC<SearchSuggestBoxProps> = ({
             searchQuery={searchQuery}
           />
         )}
-      </div>
+      </PanelMain>
     </Panel>
   );
 };

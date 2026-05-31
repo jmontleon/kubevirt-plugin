@@ -37,7 +37,7 @@ const VirtualMachineMetricsTab: FC<NavPageComponentProps> = ({ obj: vm }) => {
     [MetricsTabExpendedSections.utilization]: true,
   });
 
-  const onToggle = (value: MetricsTabExpendedSections) => () =>
+  const onToggle = (value: MetricsTabExpendedSections) => (_event: React.MouseEvent, _isExpanded: boolean) =>
     setExpended((currentOpen) => ({ ...currentOpen, [value]: !currentOpen?.[value] }));
 
   useEffect(() => {

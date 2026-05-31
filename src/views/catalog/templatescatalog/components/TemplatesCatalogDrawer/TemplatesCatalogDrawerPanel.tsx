@@ -7,6 +7,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getGPUDevices, getHostDevices } from '@kubevirt-utils/resources/vm';
 import {
   DescriptionListDescription,
+  DescriptionListGroup,
   ExpandableSection,
   Form,
   Grid,
@@ -48,9 +49,11 @@ export const TemplatesCatalogDrawerPanel: FC = memo(() => {
                           })}
                           isIndented
                         >
-                          <DescriptionListDescription>
-                            <HardwareDevices hideEdit vm={vm} />
-                          </DescriptionListDescription>
+                          <DescriptionListGroup>
+                            <DescriptionListDescription>
+                              <HardwareDevices hideEdit vm={vm} />
+                            </DescriptionListDescription>
+                          </DescriptionListGroup>
                         </ExpandableSection>
                       )}
                     </StackItem>

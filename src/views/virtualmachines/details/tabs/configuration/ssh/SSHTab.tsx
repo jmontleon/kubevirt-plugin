@@ -5,7 +5,7 @@ import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import SidebarEditor from '@kubevirt-utils/components/SidebarEditor/SidebarEditor';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants';
-import { DescriptionList, Grid, GridItem, PageSection, Stack, Title } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, Grid, GridItem, PageSection, Stack, Title } from '@patternfly/react-core';
 
 import { onSubmitYAML } from '../details/utils/utils';
 import { ConfigurationInnerTabProps } from '../utils/types';
@@ -32,8 +32,12 @@ const SSHTab: FC<ConfigurationInnerTabProps> = ({ vm }) => {
           <GridItem>
             <Stack hasGutter>
               <DescriptionList>
-                <SSHTabSSHAccess vm={vm} />
-                <SSHTabAuthorizedSSHKey vm={vm} />
+                <DescriptionListGroup>
+                  <SSHTabSSHAccess vm={vm} />
+                </DescriptionListGroup>
+                <DescriptionListGroup>
+                  <SSHTabAuthorizedSSHKey vm={vm} />
+                </DescriptionListGroup>
               </DescriptionList>
             </Stack>
           </GridItem>

@@ -18,7 +18,7 @@ const SwitchWithTooltip: FC<SwitchWithTooltipProps> = ({
   switchState,
 }) =>
   switchIsDisabled ? (
-    <Tooltip content={disabledTooltipContent}>
+    <Tooltip content={disabledTooltipContent} appendTo="inline">
       <Switch
         data-test-id={dataTestID}
         isChecked={switchState}

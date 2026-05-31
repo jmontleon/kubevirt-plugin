@@ -33,7 +33,7 @@ export const fillReviewAndCreate = (vmData: VirtualMachineData) => {
         ).click();
         cy.wait(3000);
         cy.contains(cdSource.selectPVCName).click();
-        cy.contains('.pf-v6-c-select__menu-wrapper', cdSource.pvcName).click();
+        cy.contains('.pf-v6-c-menu__list-item', cdSource.pvcName).click();
         break;
       }
       case 'Upload': {
@@ -167,13 +167,13 @@ export const fillEnvironment = (vmData: VirtualMachineData) => {
     tab.navigateToTEnvironment();
     cy.contains('Add Config Map, Secret or Service Account').click();
     cy.contains('Select a resource').click();
-    cy.get('.pf-v6-c-select__menu-group').eq(0).find('ul>li').first().click();
+    cy.get('.pf-v6-c-menu__group').eq(0).find('ul>li').first().click();
     cy.contains('Add Config Map, Secret or Service Account').click();
     cy.contains('Select a resource').click();
-    cy.get('.pf-v6-c-select__menu-group').eq(1).find('ul>li').first().click();
+    cy.get('.pf-v6-c-menu__group').eq(1).find('ul>li').first().click();
     cy.contains('Add Config Map, Secret or Service Account').click();
     cy.contains('Select a resource').click();
-    cy.get('.pf-v6-c-select__menu-group').eq(2).find('ul>li').first().click();
+    cy.get('.pf-v6-c-menu__group').eq(2).find('ul>li').first().click();
     cy.clickSubmitBtn();
   }
 };

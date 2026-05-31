@@ -17,7 +17,7 @@ import { getCPU } from '@kubevirt-utils/resources/vm';
 import { networksHavePodNetwork } from '@kubevirt-utils/resources/vm/utils/network/utils';
 import { getOperatingSystemName } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
-import { Alert, DescriptionList } from '@patternfly/react-core';
+import { Alert, DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 import DisksReviewTable from '@virtualmachines/creation-wizard/components/DisksReviewTable/DisksReviewTable';
 import useWizardDisksTableData from '@virtualmachines/creation-wizard/components/DisksReviewTable/hooks/useWizardDisksTableData/useWizardDisksTableData';
 import NetworksReviewTable from '@virtualmachines/creation-wizard/components/NetworksReviewTable';
@@ -74,14 +74,16 @@ const TemplateInfoSection: FC = memo(() => {
         descriptionHeader={t('Network interfaces ({{networks}})', { networks: networks?.length })}
       />
       {isIPv6SingleStack && hasPodNetwork && (
-        <Alert
-          isInline
-          title={t("Can't use Pod networking in IPv6 single-stack cluster")}
-          variant="warning"
-        >
-          {networks.length === 1 &&
-            t('You can add a different network interface in the Customization step')}
-        </Alert>
+        <DescriptionListGroup>
+          <Alert
+            isInline
+            title={t("Can't use Pod networking in IPv6 single-stack cluster")}
+            variant="warning"
+          >
+            {networks.length === 1 &&
+              t('You can add a different network interface in the Customization step')}
+          </Alert>
+        </DescriptionListGroup>
       )}
       <DescriptionItem
         descriptionData={<DisksReviewTable disks={disks} />}

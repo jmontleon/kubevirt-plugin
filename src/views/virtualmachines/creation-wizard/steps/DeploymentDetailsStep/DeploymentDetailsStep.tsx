@@ -12,29 +12,17 @@ const DeploymentDetailsStep: FC = () => {
 
   return (
     <Stack hasGutter>
-      <StackItem>
-        <Title headingLevel="h1" size={TitleSizes.lg}>
+      <StackItem component={<Title headingLevel="h1" size={TitleSizes.lg}>
           {t('Select a creation method')}
-        </Title>
-      </StackItem>
-      <StackItem>
-        <CreationMethodTileGroup />
-      </StackItem>
-      <StackItem>
-        <Title headingLevel="h1" size={TitleSizes.lg}>
+        </Title>} />
+      <StackItem component={<CreationMethodTileGroup />} />
+      <StackItem component={<Title headingLevel="h1" size={TitleSizes.lg}>
           {t('Location')}
-        </Title>
-      </StackItem>
-      <StackItem>
-        {t('Your VirtualMachine will be created in the following location unless you edit it:')}
-      </StackItem>
-      <StackItem>
-        <VMCreationLocationDisplay setEditCreationLocation={setEditCreationLocation} />
-      </StackItem>
+        </Title>} />
+      <StackItem component={t('Your VirtualMachine will be created in the following location unless you edit it:')} />
+      <StackItem component={<VMCreationLocationDisplay setEditCreationLocation={setEditCreationLocation} />} />
       {editCreationLocation && (
-        <StackItem>
-          <VMCreationLocationForm />
-        </StackItem>
+        <StackItem component={<VMCreationLocationForm />} />
       )}
     </Stack>
   );

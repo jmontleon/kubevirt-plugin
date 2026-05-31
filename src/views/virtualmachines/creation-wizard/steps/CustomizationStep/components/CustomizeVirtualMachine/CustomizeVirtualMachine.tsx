@@ -9,9 +9,7 @@ const CustomizeVirtualMachine: FC = () => {
 
   return (
     <Stack>
-      <StackItem isFilled>
-        <CustomizeVMTabs />
-      </StackItem>
+      <StackItem isFilled component={<CustomizeVMTabs />} />
     </Stack>
   );
 };

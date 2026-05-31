@@ -16,7 +16,6 @@ import {
   AlertVariant,
   Content,
   ContentVariants,
-  Icon,
   Stack,
   StackItem,
   Title,
@@ -144,9 +143,7 @@ const VirtualMachineMigrationReviewTab: FC<VirtualMachineMigrationReviewTabProps
               <Td>
                 {keepOriginalVolumes ? (
                   <>
-                    <Icon isInline status="info">
-                      <InfoCircleIcon />
-                    </Icon>{' '}
+                    <InfoCircleIcon style={{ color: 'var(--pf-t--global--icon--color--status--info--default)' }} />{' '}
                     {t('Keep original volumes')}
                   </>
                 ) : (

@@ -56,24 +56,24 @@ const RedHatSeriesMenuCard: FC<RedHatSeriesMenuCardProps> = ({ rhSeriesItem }) =
       role="button"
       tabIndex={0}
     >
-      <Flex alignItems={{ default: 'alignItemsCenter' }} direction={{ default: 'column' }}>
-        <div className="instance-type-series-menu-card__card-icon">
-          {Icon ? <Icon /> : getSeriesSymbol(seriesName)}
-        </div>
-        <CardHeader className="instance-type-series-menu-card__card-title">
-          {classDisplayNameAnnotation}
-        </CardHeader>
-        <CardBody>
-          <div className="instance-type-series-menu-card__series-label">
-            {seriesLabel || defaultSeriesLabel}
+      <CardHeader className="instance-type-series-menu-card__card-title">
+        <Flex alignItems={{ default: 'alignItemsCenter' }} direction={{ default: 'column' }}>
+          <div className="instance-type-series-menu-card__card-icon">
+            {Icon ? <Icon /> : getSeriesSymbol(seriesName)}
           </div>
-        </CardBody>
-      </Flex>
+          {classDisplayNameAnnotation}
+        </Flex>
+      </CardHeader>
+      <CardBody>
+        <div className="instance-type-series-menu-card__series-label">
+          {seriesLabel || defaultSeriesLabel}
+        </div>
+      </CardBody>
     </Card>
   );
 
   return (
-    <Tooltip content={<MarkdownTooltipContent content={descriptionAnnotation} />}>{card}</Tooltip>
+    <Tooltip appendTo="inline" content={<MarkdownTooltipContent content={descriptionAnnotation} />}>{card}</Tooltip>
   );
 };
 

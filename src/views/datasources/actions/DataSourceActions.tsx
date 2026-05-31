@@ -56,36 +56,38 @@ const DataSourceActions: FC<DataSourceActionProps> = ({ dataSource, isKebabToggl
       data-test-id="data-source-actions"
       isOpen={isOpen}
       onOpenChange={setIsOpen}
-      popperProps={{ appendTo: getContentScrollableElement, position: 'right' }}
+      popperProps={{ appendTo: getContentScrollableElement }}
       toggle={Toggle}
     >
-      <DropdownList>
         <DropdownGroup key="datasource-actions" label={t('DataSource')}>
-          {dsActions?.map((action) => (
-            <DropdownItem
-              data-test-id={action?.id}
-              description={action?.description}
-              isDisabled={action?.disabled}
-              key={action?.id}
-              onClick={() => handleClick(action)}
-            >
-              {action?.label}
-            </DropdownItem>
-          ))}
+          <DropdownList>
+            {dsActions?.map((action) => (
+              <DropdownItem
+                data-test-id={action?.id}
+                description={action?.description}
+                isDisabled={action?.disabled}
+                key={action?.id}
+                onClick={() => handleClick(action)}
+              >
+                {action?.label}
+              </DropdownItem>
+            ))}
+          </DropdownList>
         </DropdownGroup>
         <Divider key="divider" />
         <DropdownGroup key="datasource-manage" label={t('DataImportCron')}>
-          <DropdownItem
-            data-test-id="datasource-manage"
-            description={manageAction?.description}
-            isDisabled={manageAction?.disabled}
-            key="datasource-manage"
-            onClick={() => handleClick(manageAction)}
-          >
-            {manageAction?.label}
-          </DropdownItem>
+          <DropdownList>
+            <DropdownItem
+              data-test-id="datasource-manage"
+              description={manageAction?.description}
+              isDisabled={manageAction?.disabled}
+              key="datasource-manage"
+              onClick={() => handleClick(manageAction)}
+            >
+              {manageAction?.label}
+            </DropdownItem>
+          </DropdownList>
         </DropdownGroup>
-      </DropdownList>
     </Dropdown>
   );
 };

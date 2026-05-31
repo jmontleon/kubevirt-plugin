@@ -2,7 +2,7 @@ import React, { FC, useState } from 'react';
 
 import DurationOption from '@kubevirt-utils/components/DurationOption/DurationOption';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Select, SelectList, SelectOption } from '@patternfly/react-core';
+import { Select, SelectList, SelectOption, SelectOptionProps } from '@patternfly/react-core';
 
 import SelectToggle from '../toggles/SelectToggle';
 
@@ -16,8 +16,8 @@ const DurationDropdown: FC<DurationDropdownProps> = ({ selectedDuration, selectH
 
   const [isOpen, setIsOpen] = useState(false);
 
-  const onSelect = (_, durationOption: string) => {
-    selectHandler(durationOption);
+  const onSelect = (_, durationOption: SelectOptionProps['value']) => {
+    selectHandler(String(durationOption));
     setIsOpen(false);
   };
 

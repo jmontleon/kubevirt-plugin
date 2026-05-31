@@ -41,7 +41,7 @@ const VirtualMachineOverviewStatus: FC<VirtualMachineOverviewStatusProps> = ({ c
             )}
             <br />
             <Split>
-              <SplitItem>
+              <SplitItem component={
                 <Content component="p">
                   <Link
                     to={`${getVMURL(getCluster(vm), getNamespace(vm), getName(vm))}/diagnostics`}
@@ -49,16 +49,16 @@ const VirtualMachineOverviewStatus: FC<VirtualMachineOverviewStatusProps> = ({ c
                     {t('View diagnostic')}
                   </Link>
                 </Content>
-              </SplitItem>
+              } />
               <SplitItem isFilled />
-              <SplitItem>
+              <SplitItem component={
                 <LightspeedHelpButton
                   isTroubleshootContext={isErrorStatus}
                   obj={vm}
                   onClick={hide}
                   promptType={OLSPromptType.VM_STATUS}
                 />
-              </SplitItem>
+              } />
             </Split>
           </div>
         )}

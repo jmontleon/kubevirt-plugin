@@ -14,8 +14,7 @@ const StatusPopoverButton: FC<StatusPopoverButtonProps> = ({ vmPrintableStatus }
 
   return (
     <span>
-      <Icon />{' '}
-      <Button isInline variant={ButtonVariant.link}>
+      <Button isInline variant={ButtonVariant.link} icon={<Icon />}>
         {vmPrintableStatus}
       </Button>
     </span>

@@ -80,8 +80,8 @@ const ActionsDropdown: FC<ActionsDropdownProps> = ({
       <Popper
         popper={
           <Menu containsFlyout ref={menuRef}>
-            <MenuContent>
-              <MenuList style={{ minWidth: 'max-content' }}>
+            <MenuContent style={{ minWidth: 'max-content' }}>
+              <MenuList>
                 {actions?.map((action) => (
                   <ActionDropdownItem action={action} key={action?.id} setIsOpen={setIsOpen} />
                 ))}

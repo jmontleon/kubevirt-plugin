@@ -12,6 +12,7 @@ import {
   EmptyState,
   EmptyStateActions,
   EmptyStateBody,
+  EmptyStateFooter,
   Split,
   SplitItem,
   Stack,
@@ -73,22 +74,24 @@ const CDIInitErrorStatus: FC<CDIInitErrorStatus> = ({ namespace, onErrorClick, p
           </StackItem>
         </Stack>
       </EmptyStateBody>
-      <Button id="cdi-upload-error-btn" onClick={onClick}>
-        {shouldKillDv ? t('Back to form (Deletes DataVolume)') : t('Back to form')}
-      </Button>
-      {podLoaded && !podError && pod && (
-        <EmptyStateActions>
-          <Button
-            onClick={() =>
-              navigate(`${resourcePath(PodModel, pod?.metadata?.name, namespace)}/logs`)
-            }
-            id="cdi-upload-check-logs"
-            variant={ButtonVariant.link}
-          >
-            {t('Check logs')}
-          </Button>
-        </EmptyStateActions>
-      )}
+      <EmptyStateFooter>
+        <Button id="cdi-upload-error-btn" onClick={onClick}>
+          {shouldKillDv ? t('Back to form (Deletes DataVolume)') : t('Back to form')}
+        </Button>
+        {podLoaded && !podError && pod && (
+          <EmptyStateActions>
+            <Button
+              onClick={() =>
+                navigate(`${resourcePath(PodModel, pod?.metadata?.name, namespace)}/logs`)
+              }
+              id="cdi-upload-check-logs"
+              variant={ButtonVariant.link}
+            >
+              {t('Check logs')}
+            </Button>
+          </EmptyStateActions>
+        )}
+      </EmptyStateFooter>
     </EmptyState>
   );
 };

@@ -23,7 +23,7 @@ import {
   ListPageFilter,
   useListPageFilter,
 } from '@openshift-console/dynamic-plugin-sdk';
-import { Flex, FlexItem, PageSection } from '@patternfly/react-core';
+import { Flex, FlexItem, Page, PageSection } from '@patternfly/react-core';
 
 import useDisksFilters from './hooks/useDisksFilters';
 import useWizardDisksTableData from './hooks/useWizardDisksTableData';
@@ -48,6 +48,7 @@ const WizardDisksTab: WizardTab = ({ tabsData, updateTabsData, updateVM, vm }) =
   const defaultFormValues: DefaultFormValues = { registryCredentials: decodedRegistryCredentials };
 
   return (
+    <Page>
     <PageSection>
       <ListPageBody>
         <SidebarEditor
@@ -113,6 +114,7 @@ const WizardDisksTab: WizardTab = ({ tabsData, updateTabsData, updateVM, vm }) =
         </SidebarEditor>
       </ListPageBody>
     </PageSection>
+    </Page>
   );
 };
 

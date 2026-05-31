@@ -19,11 +19,9 @@ const TemplateRowAvailableSource: React.FC<TemplateRowAvailableSourceProps> = ({
 
   return (
     <Split hasGutter>
-      <SplitItem className="template-row-available-source__source">{source}</SplitItem>
+      <SplitItem className="template-row-available-source__source" component={source} />
       {isBootSourceAvailable && (
-        <SplitItem>
-          <Badge key="available-boot">{t('Source available')}</Badge>
-        </SplitItem>
+        <SplitItem component={<Badge key="available-boot">{t('Source available')}</Badge>} />
       )}
     </Split>
   );

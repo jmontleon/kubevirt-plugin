@@ -13,7 +13,7 @@ import { getNetworkNameLabel } from '@kubevirt-utils/resources/vm/utils/network/
 import { getNetworkInterfaceRowData } from '@kubevirt-utils/resources/vm/utils/network/rowData';
 import { getPrintableNetworkInterfaceType } from '@kubevirt-utils/resources/vm/utils/network/selectors';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { DescriptionList, Stack, StackItem } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, Stack, StackItem } from '@patternfly/react-core';
 
 export const interfacesTypes = {
   [BRIDGE]: 'Bridge',
@@ -35,38 +35,44 @@ export const WizardOverviewNetworksTable: React.FC<{
 
   return (
     <DescriptionList columnModifier={{ default: '3Col' }} isInlineGrid={isInlineGrid}>
-      <WizardDescriptionItem
-        description={
-          <Stack>
-            {networkData.map((n) => (
-              <StackItem key={n.network.name}>{n.network.name}</StackItem>
-            ))}
-          </Stack>
-        }
-        title={t('Name')}
-      />
-      <WizardDescriptionItem
-        description={
-          <Stack>
-            {networkData.map((n) => (
-              <StackItem key={n.network.name}>
-                {getNetworkNameLabel(t, n) || NO_DATA_DASH}
-              </StackItem>
-            ))}
-          </Stack>
-        }
-        title={t('Network')}
-      />
-      <WizardDescriptionItem
-        description={
-          <Stack>
-            {networkData.map((n) => (
-              <StackItem key={n.iface.name}>{getPrintableNetworkInterfaceType(n.iface)}</StackItem>
-            ))}
-          </Stack>
-        }
-        title={t('Type')}
-      />
+      <DescriptionListGroup>
+        <WizardDescriptionItem
+          description={
+            <Stack>
+              {networkData.map((n) => (
+                <StackItem key={n.network.name}>{n.network.name}</StackItem>
+              ))}
+            </Stack>
+          }
+          title={t('Name')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <WizardDescriptionItem
+          description={
+            <Stack>
+              {networkData.map((n) => (
+                <StackItem key={n.network.name}>
+                  {getNetworkNameLabel(t, n) || NO_DATA_DASH}
+                </StackItem>
+              ))}
+            </Stack>
+          }
+          title={t('Network')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <WizardDescriptionItem
+          description={
+            <Stack>
+              {networkData.map((n) => (
+                <StackItem key={n.iface.name}>{getPrintableNetworkInterfaceType(n.iface)}</StackItem>
+              ))}
+            </Stack>
+          }
+          title={t('Type')}
+        />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 });

@@ -21,18 +21,21 @@ const RightClickMenuWrapper: FC<RightClickMenuWrapperProps> = ({
 }) => (
   <Popper
     popper={
-      <Menu
-        className="right-click-action-menu"
-        containsFlyout
-        style={{ marginLeft: `${BASE_MENU_MARGIN + nestedLevel * NESTED_LEVEL_MENU_MARGIN}px` }}
-      >
-        <MenuContent>{children}</MenuContent>
-      </Menu>
+      <div style={{ zIndex: RIGHT_CLICK_MENU_Z_INDEX }}>
+        <Menu
+          className="right-click-action-menu"
+          containsFlyout
+          style={{
+            marginLeft: `${BASE_MENU_MARGIN + nestedLevel * NESTED_LEVEL_MENU_MARGIN}px`,
+            marginTop: `${MENU_DISTANCE}px`,
+          }}
+        >
+          <MenuContent>{children}</MenuContent>
+        </Menu>
+      </div>
     }
-    distance={MENU_DISTANCE}
     isVisible
     triggerRef={triggerRef}
-    zIndex={RIGHT_CLICK_MENU_Z_INDEX}
   />
 );
 

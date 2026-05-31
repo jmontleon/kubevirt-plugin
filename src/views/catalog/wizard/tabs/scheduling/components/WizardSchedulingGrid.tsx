@@ -24,7 +24,12 @@ import { getEffectiveRunStrategy } from '@kubevirt-utils/resources/vm/utils/sele
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
-import { DescriptionList, Grid, GridItem } from '@patternfly/react-core';
+import {
+  DescriptionList,
+  DescriptionListGroup,
+  Grid,
+  GridItem,
+} from '@patternfly/react-core';
 
 import { WizardDescriptionItem } from '../../../components/WizardDescriptionItem';
 
@@ -53,146 +58,160 @@ const WizardSchedulingGrid: FC<WizardSchedulingGridProps> = ({ updateVM, vm }) =
     <Grid className="wizard-scheduling-tab__grid" hasGutter>
       <GridItem rowSpan={4} span={6}>
         <DescriptionList>
-          <WizardDescriptionItem
-            description={
-              <NodeSelectorDetailItem nodeSelector={vm?.spec?.template?.spec?.nodeSelector} />
-            }
-            onEditClick={() =>
-              createModal(({ isOpen, onClose }) => (
-                <NodeSelectorModal
-                  isOpen={isOpen}
-                  nodes={nodes}
-                  nodesLoaded={nodesLoaded}
-                  onClose={onClose}
-                  onSubmit={updateVM}
-                  vm={vm}
-                />
-              ))
-            }
-            isEdit
-            testId="node-selector"
-            title={t('Node selector')}
-          />
+          <DescriptionListGroup>
+            <WizardDescriptionItem
+              description={
+                <NodeSelectorDetailItem nodeSelector={vm?.spec?.template?.spec?.nodeSelector} />
+              }
+              onEditClick={() =>
+                createModal(({ isOpen, onClose }) => (
+                  <NodeSelectorModal
+                    isOpen={isOpen}
+                    nodes={nodes}
+                    nodesLoaded={nodesLoaded}
+                    onClose={onClose}
+                    onSubmit={updateVM}
+                    vm={vm}
+                  />
+                ))
+              }
+              isEdit
+              testId="node-selector"
+              title={t('Node selector')}
+            />
+          </DescriptionListGroup>
 
-          <WizardDescriptionItem
-            onEditClick={() =>
-              createModal(({ isOpen, onClose }) => (
-                <TolerationsModal
-                  isOpen={isOpen}
-                  nodes={nodes}
-                  nodesLoaded={nodesLoaded}
-                  onClose={onClose}
-                  onSubmit={updateVM}
-                  vm={vm}
-                />
-              ))
-            }
-            description={<Tolerations vm={vm} />}
-            isEdit
-            testId="tolerations"
-            title={t('Tolerations')}
-          />
+          <DescriptionListGroup>
+            <WizardDescriptionItem
+              onEditClick={() =>
+                createModal(({ isOpen, onClose }) => (
+                  <TolerationsModal
+                    isOpen={isOpen}
+                    nodes={nodes}
+                    nodesLoaded={nodesLoaded}
+                    onClose={onClose}
+                    onSubmit={updateVM}
+                    vm={vm}
+                  />
+                ))
+              }
+              description={<Tolerations vm={vm} />}
+              isEdit
+              testId="tolerations"
+              title={t('Tolerations')}
+            />
+          </DescriptionListGroup>
 
-          <WizardDescriptionItem
-            onEditClick={() =>
-              createModal(({ isOpen, onClose }) => (
-                <AffinityModal
-                  isOpen={isOpen}
-                  nodes={nodes}
-                  nodesLoaded={nodesLoaded}
-                  onClose={onClose}
-                  onSubmit={updateVM}
-                  vm={vm}
-                />
-              ))
-            }
-            description={<Affinity vm={vm} />}
-            isEdit
-            testId="affinity-rules"
-            title={t('Affinity rules')}
-          />
+          <DescriptionListGroup>
+            <WizardDescriptionItem
+              onEditClick={() =>
+                createModal(({ isOpen, onClose }) => (
+                  <AffinityModal
+                    isOpen={isOpen}
+                    nodes={nodes}
+                    nodesLoaded={nodesLoaded}
+                    onClose={onClose}
+                    onSubmit={updateVM}
+                    vm={vm}
+                  />
+                ))
+              }
+              description={<Affinity vm={vm} />}
+              isEdit
+              testId="affinity-rules"
+              title={t('Affinity rules')}
+            />
+          </DescriptionListGroup>
 
-          <WizardDescriptionItem
-            helperPopover={{
-              content: <DeschedulerPopover />,
-              header: t('Descheduler'),
-              olsObj: vm,
-              olsPromptType: OLSPromptType.DESCHEDULER,
-            }}
-            description={<Descheduler vm={vm} />}
-            testId="descheduler"
-            title={t('Descheduler')}
-          />
+          <DescriptionListGroup>
+            <WizardDescriptionItem
+              helperPopover={{
+                content: <DeschedulerPopover />,
+                header: t('Descheduler'),
+                olsObj: vm,
+                olsPromptType: OLSPromptType.DESCHEDULER,
+              }}
+              description={<Descheduler vm={vm} />}
+              testId="descheduler"
+              title={t('Descheduler')}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </GridItem>
 
       <GridItem rowSpan={4} span={6}>
         <DescriptionList>
-          <WizardDescriptionItem
-            onEditClick={() =>
-              createModal(({ isOpen, onClose }) => (
-                <DedicatedResourcesModal
-                  headerText={t('Dedicated resources')}
-                  isOpen={isOpen}
-                  onClose={onClose}
-                  onSubmit={updateVM}
-                  vm={vm}
-                />
-              ))
-            }
-            description={<DedicatedResources vm={vm} />}
-            isEdit
-            testId="dedicated-resources"
-            title={t('Dedicated resources')}
-          />
+          <DescriptionListGroup>
+            <WizardDescriptionItem
+              onEditClick={() =>
+                createModal(({ isOpen, onClose }) => (
+                  <DedicatedResourcesModal
+                    headerText={t('Dedicated resources')}
+                    isOpen={isOpen}
+                    onClose={onClose}
+                    onSubmit={updateVM}
+                    vm={vm}
+                  />
+                ))
+              }
+              description={<DedicatedResources vm={vm} />}
+              isEdit
+              testId="dedicated-resources"
+              title={t('Dedicated resources')}
+            />
+          </DescriptionListGroup>
 
-          <WizardDescriptionItem
-            description={
-              <ShowEvictionStrategy
-                cluster={getCluster(vm)}
-                evictionStrategy={getEvictionStrategy(vm)}
-              />
-            }
-            onEditClick={() =>
-              createModal(({ isOpen, onClose }) => (
-                <EvictionStrategyModal
-                  headerText={t('Eviction strategy')}
-                  isOpen={isOpen}
-                  onClose={onClose}
-                  onSubmit={updateVM}
-                  vm={vm}
+          <DescriptionListGroup>
+            <WizardDescriptionItem
+              description={
+                <ShowEvictionStrategy
+                  cluster={getCluster(vm)}
+                  evictionStrategy={getEvictionStrategy(vm)}
                 />
-              ))
-            }
-            isEdit
-            testId="eviction-strategy"
-            title={t('Eviction strategy')}
-          />
+              }
+              onEditClick={() =>
+                createModal(({ isOpen, onClose }) => (
+                  <EvictionStrategyModal
+                    headerText={t('Eviction strategy')}
+                    isOpen={isOpen}
+                    onClose={onClose}
+                    onSubmit={updateVM}
+                    vm={vm}
+                  />
+                ))
+              }
+              isEdit
+              testId="eviction-strategy"
+              title={t('Eviction strategy')}
+            />
+          </DescriptionListGroup>
 
-          <WizardDescriptionItem
-            helperPopover={{
-              content: getRunStrategyHelpText(t),
-              header: t('Run strategy'),
-            }}
-            onEditClick={() =>
-              createModal(({ isOpen, onClose }) => (
-                <RunStrategyModal
-                  onSubmit={(runStrategy) =>
-                    updateVM((draftVM) => applyRunStrategyToSpec(draftVM.spec, runStrategy))
-                  }
-                  hasStoppedVMs={false}
-                  initialRunStrategy={getEffectiveRunStrategy(vm)}
-                  isOpen={isOpen}
-                  isVMRunning={false}
-                  onClose={onClose}
-                />
-              ))
-            }
-            description={getRunStrategyDisplayValue(t, vm) ?? t('Not available')}
-            isEdit
-            testId="wizard-scheduling-run-strategy"
-            title={t('Run strategy')}
-          />
+          <DescriptionListGroup>
+            <WizardDescriptionItem
+              helperPopover={{
+                content: getRunStrategyHelpText(t),
+                header: t('Run strategy'),
+              }}
+              onEditClick={() =>
+                createModal(({ isOpen, onClose }) => (
+                  <RunStrategyModal
+                    onSubmit={(runStrategy) =>
+                      updateVM((draftVM) => applyRunStrategyToSpec(draftVM.spec, runStrategy))
+                    }
+                    hasStoppedVMs={false}
+                    initialRunStrategy={getEffectiveRunStrategy(vm)}
+                    isOpen={isOpen}
+                    isVMRunning={false}
+                    onClose={onClose}
+                  />
+                ))
+              }
+              description={getRunStrategyDisplayValue(t, vm) ?? t('Not available')}
+              isEdit
+              testId="wizard-scheduling-run-strategy"
+              title={t('Run strategy')}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </GridItem>
     </Grid>

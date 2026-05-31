@@ -27,18 +27,12 @@ const GuestManagementSection: FC<GuestManagementSectionProps> = ({
       toggleText={t('Guest management')}
     >
       <Stack hasGutter>
-        <StackItem isFilled>
-          <GuestSystemLogsAccess
+        <StackItem isFilled component={<GuestSystemLogsAccess
             hyperConvergeConfiguration={hyperConvergeConfiguration}
             newBadge={newBadge}
-          />
-        </StackItem>
-        <StackItem isFilled>
-          <HideCredentials newBadge={newBadge} />
-        </StackItem>
-        <StackItem isFilled>
-          <AutomaticSubscriptionRHELGuests newBadge={newBadge} />
-        </StackItem>
+          />} />
+        <StackItem isFilled component={<HideCredentials newBadge={newBadge} />} />
+        <StackItem isFilled component={<AutomaticSubscriptionRHELGuests newBadge={newBadge} />} />
       </Stack>
     </ExpandSection>
   );

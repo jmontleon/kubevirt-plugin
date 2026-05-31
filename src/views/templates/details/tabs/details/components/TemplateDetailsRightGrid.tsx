@@ -16,7 +16,7 @@ import {
   updateTemplate,
 } from '@kubevirt-utils/resources/template';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import useEditTemplateAccessReview from '../../../hooks/useIsTemplateEditable';
 
@@ -37,24 +37,26 @@ const TemplateDetailsRightGrid: React.FC<TemplateDetailsGridProps> = ({ template
 
   return (
     <DescriptionList>
-      <BootOrderItem template={template} />
-      <BootSource template={template} />
-      <DescriptionItem descriptionData={providerContent} descriptionHeader={t('Provider')} />
-      <DescriptionItem
-        descriptionData={getTemplateSupportLevel(template) || NO_DATA_DASH}
-        descriptionHeader={t('Support')}
-      />
-      <DescriptionItem
-        descriptionData={
-          <HardwareDevices
-            canEdit={isTemplateEditable}
-            onSubmit={onSubmit}
-            vm={getTemplateVirtualMachineObject(template)}
-          />
-        }
-        descriptionHeader={t('Hardware devices')}
-      />
-      <AdditionalResources template={template} />
+      <DescriptionListGroup>
+        <BootOrderItem template={template} />
+        <BootSource template={template} />
+        <DescriptionItem descriptionData={providerContent} descriptionHeader={t('Provider')} />
+        <DescriptionItem
+          descriptionData={getTemplateSupportLevel(template) || NO_DATA_DASH}
+          descriptionHeader={t('Support')}
+        />
+        <DescriptionItem
+          descriptionData={
+            <HardwareDevices
+              canEdit={isTemplateEditable}
+              onSubmit={onSubmit}
+              vm={getTemplateVirtualMachineObject(template)}
+            />
+          }
+          descriptionHeader={t('Hardware devices')}
+        />
+        <AdditionalResources template={template} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

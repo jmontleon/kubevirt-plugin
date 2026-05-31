@@ -6,7 +6,7 @@ import { EmptyState, EmptyStateBody } from '@patternfly/react-core';
 const VmNotRunning: FC = () => {
   const { t } = useKubevirtTranslation();
   return (
-    <EmptyState>
+    <EmptyState titleText={t('This VirtualMachine is down. Please start it to access its console.')}>
       <EmptyStateBody>
         {t('This VirtualMachine is down. Please start it to access its console.')}
       </EmptyStateBody>

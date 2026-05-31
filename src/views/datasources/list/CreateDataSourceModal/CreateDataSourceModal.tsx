@@ -73,22 +73,18 @@ export const CreateDataSourceModal: FC<CreateDataSourceModalProps> = ({
       onSubmit={() => onSubmit()}
     >
       <Stack hasGutter>
-        <StackItem>
-          <MutedTextSpan
+        <StackItem component={<MutedTextSpan
             text={t(
               'Creates a DataImportCron, which defines a cron job to poll and import the disk image.',
             )}
-          />
-        </StackItem>
-        <StackItem>
-          <CreateDataSourceForm
+          />} />
+        <StackItem component={<CreateDataSourceForm
             errors={errors}
             importsToKeep={importsToKeep}
             register={register}
             setValue={setValue}
             size={size}
-          />
-        </StackItem>
+          />} />
       </Stack>
     </TabModal>
   );

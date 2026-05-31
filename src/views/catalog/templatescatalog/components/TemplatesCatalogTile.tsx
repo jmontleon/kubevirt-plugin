@@ -74,10 +74,8 @@ export const TemplateTile: React.FC<TemplateTileProps> = React.memo(
           ]}
           title={
             <Stack>
-              <StackItem>
-                <b>{displayName}</b>
-              </StackItem>
-              <StackItem className="pf-v6-u-text-color-subtle">{template.metadata.name}</StackItem>
+              <StackItem component={<b>{displayName}</b>} />
+              <StackItem className="pf-v6-u-text-color-subtle" component={template.metadata.name} />
             </Stack>
           }
           className="vm-catalog-grid-tile"
@@ -87,8 +85,8 @@ export const TemplateTile: React.FC<TemplateTileProps> = React.memo(
           <Stack hasGutter>
             <StackItem>
               <Stack>
-                <StackItem>
-                  <b>{ARCHITECTURE_TITLE}</b>{' '}
+                <StackItem component={<b>{ARCHITECTURE_TITLE}</b>}>
+                  {' '}
                   <ArchitectureLabel architecture={getArchitecture(template)} />
                 </StackItem>
                 <StackItem>

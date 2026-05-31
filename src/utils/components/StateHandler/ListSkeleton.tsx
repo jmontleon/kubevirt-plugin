@@ -11,18 +11,10 @@ const ListSkeleton: FC = () => (
         <Skeleton fontSize="2xl" width="30%" />
       </Flex>
 
-      <StackItem>
-        <Skeleton fontSize="lg" />
-      </StackItem>
-      <StackItem>
-        <Skeleton fontSize="lg" />
-      </StackItem>
-      <StackItem>
-        <Skeleton fontSize="lg" />
-      </StackItem>
-      <StackItem>
-        <Skeleton fontSize="lg" />
-      </StackItem>
+      <StackItem component={<Skeleton fontSize="lg" />} />
+      <StackItem component={<Skeleton fontSize="lg" />} />
+      <StackItem component={<Skeleton fontSize="lg" />} />
+      <StackItem component={<Skeleton fontSize="lg" />} />
     </Stack>
   </div>
 );

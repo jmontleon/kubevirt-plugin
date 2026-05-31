@@ -60,7 +60,7 @@ const TextFiltersToolbarItem: FC<TextFiltersToolbarItemProps> = ({
   }
 
   return (
-    <ToolbarItem className="co-filter-search--full-width">
+    <>
       <ToolbarFilter
         deleteLabel={() => {
           applyTextFilters('name');
@@ -69,51 +69,53 @@ const TextFiltersToolbarItem: FC<TextFiltersToolbarItemProps> = ({
         categoryName={t(STATIC_SEARCH_FILTERS_LABELS.name)}
         labels={getFilterLabels(textFilters.name)}
       >
-        <InputGroup className="co-filter-group">
-          {selectOptionKeys.length > 1 && (
-            <InputGroupItem isFill>
-              <FormPFSelect
-                onSelect={onSelect}
-                selected={searchType}
-                selectedLabel={selectOptionNames[searchType]}
-              >
-                {selectOptionKeys.map((key) => (
-                  <SelectOption key={key} value={key}>
-                    {selectOptionNames[key]}
-                  </SelectOption>
-                ))}
-              </FormPFSelect>
-            </InputGroupItem>
-          )}
+        <ToolbarItem className="co-filter-search--full-width">
+          <InputGroup className="co-filter-group">
+            {selectOptionKeys.length > 1 && (
+              <InputGroupItem isFill>
+                <FormPFSelect
+                  onSelect={onSelect}
+                  selected={searchType}
+                  selectedLabel={selectOptionNames[searchType]}
+                >
+                  {selectOptionKeys.map((key) => (
+                    <SelectOption key={key} value={key}>
+                      {selectOptionNames[key]}
+                    </SelectOption>
+                  ))}
+                </FormPFSelect>
+              </InputGroupItem>
+            )}
 
-          {searchType === STATIC_SEARCH_FILTERS.labels ? (
-            <AutocompleteInput
-              onSuggestionSelect={(selected) => {
-                applyTextFilters(STATIC_SEARCH_FILTERS.labels, [...textFilters.labels, selected]);
-                setSearchInputText('');
-              }}
-              data={data}
-              placeholder={t(STATIC_SEARCH_FILTERS_PLACEHOLDERS.labels)}
-              setTextValue={setSearchInputText}
-              textValue={searchInputText}
-            />
-          ) : (
-            <SearchFilter
-              onChange={(_, newSearchInput: string) => {
-                setSearchInputText(newSearchInput);
-                applyTextFiltersWithDebounce(searchType, newSearchInput);
-              }}
-              placeholder={getSearchTextPlaceholder(
-                t,
-                searchType,
-                selectedSearchFilter,
-                nameFilterPlaceholder,
-              )}
-              data-test={`${searchType}-filter-input`}
-              value={searchInputText || ''}
-            />
-          )}
-        </InputGroup>
+            {searchType === STATIC_SEARCH_FILTERS.labels ? (
+              <AutocompleteInput
+                onSuggestionSelect={(selected) => {
+                  applyTextFilters(STATIC_SEARCH_FILTERS.labels, [...textFilters.labels, selected]);
+                  setSearchInputText('');
+                }}
+                data={data}
+                placeholder={t(STATIC_SEARCH_FILTERS_PLACEHOLDERS.labels)}
+                setTextValue={setSearchInputText}
+                textValue={searchInputText}
+              />
+            ) : (
+              <SearchFilter
+                onChange={(_, newSearchInput: string) => {
+                  setSearchInputText(newSearchInput);
+                  applyTextFiltersWithDebounce(searchType, newSearchInput);
+                }}
+                placeholder={getSearchTextPlaceholder(
+                  t,
+                  searchType,
+                  selectedSearchFilter,
+                  nameFilterPlaceholder,
+                )}
+                data-test={`${searchType}-filter-input`}
+                value={searchInputText || ''}
+              />
+            )}
+          </InputGroup>
+        </ToolbarItem>
       </ToolbarFilter>
 
       <ToolbarFilter
@@ -143,7 +145,7 @@ const TextFiltersToolbarItem: FC<TextFiltersToolbarItemProps> = ({
           <></>
         </ToolbarFilter>
       ))}
-    </ToolbarItem>
+    </>
   );
 };
 

@@ -59,7 +59,7 @@ const NetworkCharts: FC<NetworkChartsProps> = ({ prometheusUnavailable, vmi }) =
       <FormPFSelect
         onSelect={(_, network: string) => setSelectedNetwork(network)}
         selected={selectedNetwork}
-        toggleProps={{ className: 'network ul.pf-v6-c-dropdown__menu' }}
+        toggleProps={{ className: 'network' }}
       >
         {interfacesNames?.map((nic) => (
           <SelectOption

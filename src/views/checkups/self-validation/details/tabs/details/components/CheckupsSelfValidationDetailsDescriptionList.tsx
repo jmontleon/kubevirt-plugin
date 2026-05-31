@@ -12,7 +12,7 @@ import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Timestamp } from '@openshift-console/dynamic-plugin-sdk';
-import { DescriptionList, Grid, GridItem } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, Grid, GridItem } from '@patternfly/react-core';
 
 import { STATUS_COMPLETION_TIME_STAMP, STATUS_START_TIME_STAMP } from '../../../../../utils/utils';
 import { JobResults } from '../../../../utils';
@@ -37,63 +37,75 @@ const CheckupsSelfValidationDetailsDescriptionList: FC<
     <Grid>
       <GridItem span={6}>
         <DescriptionList>
-          <DescriptionItem
-            descriptionData={configMap?.metadata?.name}
-            descriptionHeader={t('Name')}
-          />
-          <DescriptionItem
-            descriptionData={<CheckupsStatusIcon configMap={configMap} job={job} onlyJob={true} />}
-            descriptionHeader={t('Status')}
-          />
-          <DescriptionItem
-            descriptionData={
-              <Timestamp
-                timestamp={
-                  results?.timestamps?.startTimestamp || configMap?.data?.[STATUS_START_TIME_STAMP]
-                }
-              />
-            }
-            descriptionHeader={t('Start time')}
-          />
+          <DescriptionListGroup>
+            <DescriptionItem
+              descriptionData={configMap?.metadata?.name}
+              descriptionHeader={t('Name')}
+            />
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DescriptionItem
+              descriptionData={<CheckupsStatusIcon configMap={configMap} job={job} onlyJob={true} />}
+              descriptionHeader={t('Status')}
+            />
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DescriptionItem
+              descriptionData={
+                <Timestamp
+                  timestamp={
+                    results?.timestamps?.startTimestamp || configMap?.data?.[STATUS_START_TIME_STAMP]
+                  }
+                />
+              }
+              descriptionHeader={t('Start time')}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </GridItem>
       <GridItem span={6}>
         <DescriptionList>
-          <DescriptionItem
-            descriptionData={
-              <MulticlusterResourceLink
-                cluster={getCluster(configMap)}
-                groupVersionKind={modelToGroupVersionKind(NamespaceModel)}
-                name={configMap?.metadata?.namespace}
-              />
-            }
-            descriptionHeader={t('Namespace')}
-          />
-          <DescriptionItem
-            descriptionData={
-              isJobCompleted ? (
-                <ResultsStatus
-                  isJobFailed={isJobFailed}
-                  isLoadingResults={loading}
-                  isResultsError={!!error}
+          <DescriptionListGroup>
+            <DescriptionItem
+              descriptionData={
+                <MulticlusterResourceLink
+                  cluster={getCluster(configMap)}
+                  groupVersionKind={modelToGroupVersionKind(NamespaceModel)}
+                  name={configMap?.metadata?.namespace}
                 />
-              ) : (
-                NO_DATA_DASH
-              )
-            }
-            descriptionHeader={t('Results')}
-          />
-          <DescriptionItem
-            descriptionData={
-              <Timestamp
-                timestamp={
-                  results?.timestamps?.completionTimestamp ||
-                  configMap?.data?.[STATUS_COMPLETION_TIME_STAMP]
-                }
-              />
-            }
-            descriptionHeader={t('Completion time')}
-          />
+              }
+              descriptionHeader={t('Namespace')}
+            />
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DescriptionItem
+              descriptionData={
+                isJobCompleted ? (
+                  <ResultsStatus
+                    isJobFailed={isJobFailed}
+                    isLoadingResults={loading}
+                    isResultsError={!!error}
+                  />
+                ) : (
+                  NO_DATA_DASH
+                )
+              }
+              descriptionHeader={t('Results')}
+            />
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DescriptionItem
+              descriptionData={
+                <Timestamp
+                  timestamp={
+                    results?.timestamps?.completionTimestamp ||
+                    configMap?.data?.[STATUS_COMPLETION_TIME_STAMP]
+                  }
+                />
+              }
+              descriptionHeader={t('Completion time')}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </GridItem>
     </Grid>

@@ -24,11 +24,10 @@ const AppliedMemory: FC<AppliedMemoryProps> = ({
   };
 
   return (
-    <StackItem>
-      <Content>
+    <StackItem component={<Content>
         {t('Memory density applied:')}{' '}
         {isLoadingRatio ? <Skeleton width="80px" /> : <strong>{getAppliedMemoryMessage()}</strong>}
-      </Content>
+      </Content>}>
       <Content className="pf-v6-u-text-color-subtle" component={ContentVariants.small}>
         {t('Reflects real-time VM memory requests across the cluster')}
       </Content>

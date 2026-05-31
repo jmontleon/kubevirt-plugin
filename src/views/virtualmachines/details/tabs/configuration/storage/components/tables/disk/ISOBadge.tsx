@@ -23,6 +23,7 @@ const ISOBadge: FC<ISOBadgeProps> = ({ diskName, vm }) => {
 
   return (
     <Popover
+      appendTo="inline"
       bodyContent={diskName}
       hasAutoWidth
       position={PopoverPosition.top}

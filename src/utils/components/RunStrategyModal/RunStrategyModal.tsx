@@ -82,38 +82,40 @@ const RunStrategyModal: FC<RunStrategyModalProps> = ({
       shouldWrapInForm
     >
       <Stack hasGutter>
-        <StackItem>
-          <FormGroup fieldId="run-strategy-select" label={t('Run strategy')}>
-            <FormPFSelect
-              toggleProps={{
-                'aria-describedby': showMixedStrategiesHint ? MIXED_HINT_ID : undefined,
-                id: 'run-strategy-select',
-                isFullWidth: true,
-                placeholder: t('Select a run strategy'),
-              }}
-              onSelect={handleChange}
-              selected={runStrategy || undefined}
-              selectedLabel={runStrategy ? labels[runStrategy] || runStrategy : undefined}
-            >
-              {Object.entries(labels).map(([key, label]) => (
-                <SelectOption description={descriptions[key]} key={key} value={key}>
-                  {label}
-                </SelectOption>
-              ))}
-            </FormPFSelect>
-            {showMixedStrategiesHint && (
-              <Content
-                className="run-strategy-modal__mixed-hint"
-                component={ContentVariants.small}
-                id={MIXED_HINT_ID}
+        <StackItem
+          component={
+            <FormGroup fieldId="run-strategy-select" label={t('Run strategy')}>
+              <FormPFSelect
+                toggleProps={{
+                  'aria-describedby': showMixedStrategiesHint ? MIXED_HINT_ID : undefined,
+                  id: 'run-strategy-select',
+                  isFullWidth: true,
+                  placeholder: t('Select a run strategy'),
+                }}
+                onSelect={handleChange}
+                selected={runStrategy || undefined}
+                selectedLabel={runStrategy ? labels[runStrategy] || runStrategy : undefined}
               >
-                {t(
-                  'Selected VirtualMachines use different run strategies. Choose a value to apply to all.',
-                )}
-              </Content>
-            )}
-          </FormGroup>
-        </StackItem>
+                {Object.entries(labels).map(([key, label]) => (
+                  <SelectOption description={descriptions[key]} key={key} value={key}>
+                    {label}
+                  </SelectOption>
+                ))}
+              </FormPFSelect>
+              {showMixedStrategiesHint && (
+                <Content
+                  className="run-strategy-modal__mixed-hint"
+                  component={ContentVariants.small}
+                  id={MIXED_HINT_ID}
+                >
+                  {t(
+                    'Selected VirtualMachines use different run strategies. Choose a value to apply to all.',
+                  )}
+                </Content>
+              )}
+            </FormGroup>
+          }
+        />
         <RunStrategyWarningAlert warningMessage={warningMessage} />
       </Stack>
     </TabModal>

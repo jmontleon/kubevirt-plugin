@@ -113,8 +113,8 @@ const NetworkInterfaceActions: FC<NetworkInterfaceActionsProps> = ({
       })}
       isOpen={isDropdownOpen}
       onOpenChange={setIsDropdownOpen}
-      onSelect={() => setIsDropdownOpen(false)}
-      popperProps={{ appendTo: getContentScrollableElement, position: 'right' }}
+      onSelect={(_event, _value) => setIsDropdownOpen(false)}
+      popperProps={{ appendTo: getContentScrollableElement }}
     >
       <DropdownList>
         {interfaceState === NetworkInterfaceState.DOWN && (

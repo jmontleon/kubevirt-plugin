@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import { useLocation } from 'react-router-dom-v5-compat';
 
 import { V1alpha1MigrationPolicy } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { PageSection } from '@patternfly/react-core';
+import { Page } from '@patternfly/react-core';
 
 import MigrationPolicyDetailsSection from './components/MigrationPolicyDetailsSection/MigrationPolicyDetailsSection';
 
@@ -16,9 +16,9 @@ const MigrationPolicyDetailsPage: FC<MigrationPolicyDetailsPageProps> = ({ obj: 
   const location = useLocation();
   return (
     <div className="migration-policy-details-page">
-      <PageSection>
+      <Page>
         <MigrationPolicyDetailsSection mp={mp} pathname={location?.pathname} />
-      </PageSection>
+      </Page>
     </div>
   );
 };

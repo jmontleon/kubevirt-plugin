@@ -100,9 +100,8 @@ const CloudinitForm: FC<CloudinitFormProps> = ({
                 <Button
                   onClick={() => setPasswordHidden(!passwordHidden)}
                   variant={ButtonVariant.link}
-                >
-                  {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
-                </Button>
+                  icon={passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
+                />
               </InputGroupItem>
             </InputGroup>
             <FormGroupHelperText>

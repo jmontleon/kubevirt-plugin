@@ -48,7 +48,7 @@ const TemplateParametersPage: FC<TemplateParametersPageProps> = ({ obj: template
   }, [navigate]);
 
   if (isEmpty(editableTemplate?.parameters))
-    return <EmptyState>{t('No parameters found in this template.')}</EmptyState>;
+    return <EmptyState titleText={t('No parameters found in this template.')} />;
 
   const onParameterChange = (parameter: TemplateParameter) => {
     setEditableTemplate(({ parameters: draftParameters }) => {

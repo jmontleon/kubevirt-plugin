@@ -12,7 +12,7 @@ const EmptyStateNoAlerts: FC<EmptyStateNoAlertsProps> = ({ classname }) => {
   const { t } = useKubevirtTranslation();
   return (
     <EmptyState
-      className={classname}
+      headerClassName={classname}
       headingLevel="h4"
       icon={VirtualMachineIcon}
       titleText={<>{t('No alerts found')}</>}

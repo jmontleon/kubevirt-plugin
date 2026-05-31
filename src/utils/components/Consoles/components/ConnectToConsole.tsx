@@ -11,7 +11,7 @@ const ConnectToConsole: FC<
   return (
     <>
       {!isConnecting && (
-        <EmptyState>
+        <EmptyState titleText={message}>
           <EmptyStateBody>{message}</EmptyStateBody>
           <EmptyStateFooter>
             <Button onClick={connect}>{connectMsg}</Button>

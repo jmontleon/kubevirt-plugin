@@ -4,7 +4,7 @@ import { V1PciHostDevice } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import HelpTextIcon from '@kubevirt-utils/components/HelpTextIcon/HelpTextIcon';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { HorizontalNav } from '@openshift-console/dynamic-plugin-sdk';
-import { Bullseye, Flex, PageSection, PopoverPosition, Title } from '@patternfly/react-core';
+import { Bullseye, Flex, Page, PageSection, PopoverPosition, Title } from '@patternfly/react-core';
 
 import useHCPermittedHostDevices from './hooks/useHCPermittedHostDevices';
 import HardwareDevicesPageTable from './HardwareDevicesPageTable';
@@ -57,7 +57,7 @@ const HardwareDevicesPage: FC<any> = (props) => {
   ];
 
   return (
-    <div>
+    <Page>
       <PageSection>
         <Flex alignItems={{ default: 'alignItemsCenter' }} gap={{ default: 'gapSm' }}>
           <Title headingLevel="h1">{t('Hardware Devices')}</Title>
@@ -71,7 +71,7 @@ const HardwareDevicesPage: FC<any> = (props) => {
         </Flex>
       </PageSection>
       <HorizontalNav {...props} match={props.match} pages={pages} />
-    </div>
+    </Page>
   );
 };
 

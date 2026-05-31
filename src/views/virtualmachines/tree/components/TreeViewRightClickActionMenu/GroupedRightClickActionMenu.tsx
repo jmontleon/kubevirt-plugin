@@ -25,35 +25,31 @@ const GroupedRightClickActionMenu: FC<GroupedRightClickActionMenuProps> = ({
 
   return (
     <RightClickMenuWrapper nestedLevel={nestedLevel} triggerRef={triggerRef}>
-      {createVMAction && (
-        <>
-          <MenuGroup>
-            <MenuList>
+      <MenuList>
+        {createVMAction && (
+          <>
+            <MenuGroup>
               <ActionDropdownItem
                 action={createVMAction}
                 key={createVMAction.id}
                 setIsOpen={hideMenu}
               />
-            </MenuList>
-          </MenuGroup>
-          <Divider />
-        </>
-      )}
-      <MenuGroup label={t('Manage all VMs')}>
-        <MenuList>
+            </MenuGroup>
+            <Divider />
+          </>
+        )}
+        <MenuGroup label={t('Manage all VMs')}>
           {manageVMsActions.map((action) => (
             <ActionDropdownItem action={action} key={action.id} setIsOpen={hideMenu} />
           ))}
-        </MenuList>
-      </MenuGroup>
-      <Divider />
-      <MenuGroup>
-        <MenuList>
+        </MenuGroup>
+        <Divider />
+        <MenuGroup>
           {bottomActions.map((action) => (
             <ActionDropdownItem action={action} key={action.id} setIsOpen={hideMenu} />
           ))}
-        </MenuList>
-      </MenuGroup>
+        </MenuGroup>
+      </MenuList>
     </RightClickMenuWrapper>
   );
 };

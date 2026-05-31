@@ -20,7 +20,7 @@ import { ManagedClusterModel } from '@multicluster/constants';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { K8sResourceCommon, K8sVerb } from '@openshift-console/dynamic-plugin-sdk';
-import { Card, CardBody, CardTitle, DescriptionList, Divider } from '@patternfly/react-core';
+import { Card, CardBody, CardTitle, DescriptionList, DescriptionListGroup, Divider } from '@patternfly/react-core';
 import { useFleetAccessReview } from '@stolostron/multicluster-sdk';
 
 import './virtual-machines-overview-tab-general.scss';
@@ -57,68 +57,80 @@ const VirtualMachinesOverviewTabGeneral: FC<VirtualMachinesOverviewTabGeneralPro
         <CardBody isFilled>
           <DescriptionList isHorizontal>
             {cluster && (
-              <DescriptionItem
-                descriptionData={
-                  <MulticlusterResourceLink
-                    cluster={cluster}
-                    groupVersionKind={modelToGroupVersionKind(ManagedClusterModel)}
-                    name={cluster}
-                    truncate
-                  />
-                }
-                data-test-id="virtual-machine-overview-general-cluster"
-                descriptionHeader={t('Cluster')}
-              />
-            )}
-            <DescriptionItemNamespace model={VirtualMachineModel} resource={vm} />
-            {canGetNode && (
-              <DescriptionItem
-                descriptionData={
-                  vmi?.status?.nodeName ? (
+              <DescriptionListGroup>
+                <DescriptionItem
+                  descriptionData={
                     <MulticlusterResourceLink
                       cluster={cluster}
-                      groupVersionKind={modelToGroupVersionKind(NodeModel)}
-                      name={vmi?.status?.nodeName}
+                      groupVersionKind={modelToGroupVersionKind(ManagedClusterModel)}
+                      name={cluster}
+                      truncate
+                    />
+                  }
+                  data-test-id="virtual-machine-overview-general-cluster"
+                  descriptionHeader={t('Cluster')}
+                />
+              </DescriptionListGroup>
+            )}
+            <DescriptionListGroup>
+              <DescriptionItemNamespace model={VirtualMachineModel} resource={vm} />
+            </DescriptionListGroup>
+            {canGetNode && (
+              <DescriptionListGroup>
+                <DescriptionItem
+                  descriptionData={
+                    vmi?.status?.nodeName ? (
+                      <MulticlusterResourceLink
+                        cluster={cluster}
+                        groupVersionKind={modelToGroupVersionKind(NodeModel)}
+                        name={vmi?.status?.nodeName}
+                      />
+                    ) : (
+                      NO_DATA_DASH
+                    )
+                  }
+                  descriptionHeader={t('Node')}
+                />
+              </DescriptionListGroup>
+            )}
+            <DescriptionListGroup>
+              <DescriptionItem
+                descriptionData={
+                  vmi?.metadata?.name ? (
+                    <MulticlusterResourceLink
+                      cluster={cluster}
+                      groupVersionKind={VirtualMachineInstanceModelGroupVersionKind}
+                      name={getName(vmi)}
+                      namespace={getNamespace(vmi)}
                     />
                   ) : (
                     NO_DATA_DASH
                   )
                 }
-                descriptionHeader={t('Node')}
+                descriptionHeader={t('VirtualMachineInstance')}
               />
-            )}
-            <DescriptionItem
-              descriptionData={
-                vmi?.metadata?.name ? (
-                  <MulticlusterResourceLink
-                    cluster={cluster}
-                    groupVersionKind={VirtualMachineInstanceModelGroupVersionKind}
-                    name={getName(vmi)}
-                    namespace={getNamespace(vmi)}
-                  />
-                ) : (
-                  NO_DATA_DASH
-                )
-              }
-              descriptionHeader={t('VirtualMachineInstance')}
-            />
+            </DescriptionListGroup>
 
-            <DescriptionItem
-              descriptionData={
-                pod?.metadata?.name ? (
-                  <MulticlusterResourceLink
-                    cluster={cluster}
-                    groupVersionKind={modelToGroupVersionKind(PodModel)}
-                    name={getName(pod)}
-                    namespace={getNamespace(pod)}
-                  />
-                ) : (
-                  NO_DATA_DASH
-                )
-              }
-              descriptionHeader={t('Pod')}
-            />
-            <OwnerDetailsItem obj={vm} />
+            <DescriptionListGroup>
+              <DescriptionItem
+                descriptionData={
+                  pod?.metadata?.name ? (
+                    <MulticlusterResourceLink
+                      cluster={cluster}
+                      groupVersionKind={modelToGroupVersionKind(PodModel)}
+                      name={getName(pod)}
+                      namespace={getNamespace(pod)}
+                    />
+                  ) : (
+                    NO_DATA_DASH
+                  )
+                }
+                descriptionHeader={t('Pod')}
+              />
+            </DescriptionListGroup>
+            <DescriptionListGroup>
+              <OwnerDetailsItem obj={vm} />
+            </DescriptionListGroup>
           </DescriptionList>
         </CardBody>
       </Card>

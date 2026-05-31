@@ -10,7 +10,6 @@ import {
   Divider,
   Grid,
   GridItem,
-  PageSection,
 } from '@patternfly/react-core';
 import { isRunning } from '@virtualmachines/utils';
 
@@ -47,17 +46,13 @@ const StorageTab: FC<ConfigurationInnerTabProps> = ({ vm, vmi }) => {
       )}
       <Grid hasGutter>
         <GridItem>
-          <PageSection>
-            <DiskList onUploadStarted={onUploadStarted} vm={vm} vmi={vmi} />
-          </PageSection>
+          <DiskList onUploadStarted={onUploadStarted} vm={vm} vmi={vmi} />
         </GridItem>
         <GridItem>
           <Divider />
         </GridItem>
         <GridItem>
-          <PageSection>
-            <EnvironmentForm updateVM={onSubmitYAML} vm={vm} />
-          </PageSection>
+          <EnvironmentForm updateVM={onSubmitYAML} vm={vm} />
         </GridItem>
       </Grid>
     </SidebarEditor>

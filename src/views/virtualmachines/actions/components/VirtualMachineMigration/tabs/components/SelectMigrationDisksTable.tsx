@@ -5,7 +5,7 @@ import { IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubevirt-a
 import { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared';
 import { readableSizeUnit } from '@kubevirt-utils/utils/units';
-import { Table, Td, Th, Thead, Tr } from '@patternfly/react-table';
+import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 
 import { SelectedMigration } from '../../utils/constants';
 import {
@@ -75,23 +75,25 @@ const SelectMigrationDisksTable: FC<SelectMigrationDisksTableProps> = ({
         </Tr>
       </Thead>
       {tableData.map((diskData, rowIndex) => (
-        <Tr key={getName(diskData.pvc)}>
-          <Td
-            select={{
-              isDisabled: !diskData.isSelectable,
-              isSelected: Boolean(
-                selectedPVCs.find((pvc) => getName(pvc) === getName(diskData.pvc)),
-              ),
-              onSelect: (_event, isSelecting) => selectDiskData(diskData, isSelecting),
-              rowIndex,
-            }}
-          />
-          {!singleVMView && <Td dataLabel={columnNames.vmName}>{getName(diskData.vm)}</Td>}
-          <Td dataLabel={columnNames.name}>{diskData.name}</Td>
-          <Td dataLabel={columnNames.drive}>{diskData.drive}</Td>
-          <Td dataLabel={columnNames.storageClass}>{diskData.storageClass}</Td>
-          <Td dataLabel={columnNames.size}>{readableSizeUnit(diskData?.size)}</Td>
-        </Tr>
+        <Tbody key={getName(diskData.pvc)}>
+          <Tr>
+            <Td
+              select={{
+                isDisabled: !diskData.isSelectable,
+                isSelected: Boolean(
+                  selectedPVCs.find((pvc) => getName(pvc) === getName(diskData.pvc)),
+                ),
+                onSelect: (_event, isSelecting) => selectDiskData(diskData, isSelecting),
+                rowIndex,
+              }}
+            />
+            {!singleVMView && <Td dataLabel={columnNames.vmName}>{getName(diskData.vm)}</Td>}
+            <Td dataLabel={columnNames.name}>{diskData.name}</Td>
+            <Td dataLabel={columnNames.drive}>{diskData.drive}</Td>
+            <Td dataLabel={columnNames.storageClass}>{diskData.storageClass}</Td>
+            <Td dataLabel={columnNames.size}>{readableSizeUnit(diskData?.size)}</Td>
+          </Tr>
+        </Tbody>
       ))}
     </Table>
   );

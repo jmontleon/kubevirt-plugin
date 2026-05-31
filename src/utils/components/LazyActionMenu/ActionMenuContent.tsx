@@ -6,7 +6,7 @@ import {
   MenuOption,
   MenuOptionType,
 } from '@openshift-console/dynamic-plugin-sdk';
-import { Divider, Menu, MenuContent, MenuGroup, MenuItem, MenuList } from '@patternfly/react-core';
+import { Divider, Menu, MenuContent, MenuGroup, MenuItem } from '@patternfly/react-core';
 
 import ActionMenuItem from './ActionMenuItem';
 import { CheckAccess } from './LazyActionMenu';
@@ -26,9 +26,7 @@ const GroupMenuContent: FC<GroupMenuContentProps & { checkAccess: CheckAccess }>
   <>
     <Divider />
     <MenuGroup label={option.label}>
-      <MenuList>
-        <ActionMenuContent checkAccess={checkAccess} onClick={onClick} options={option.children} />
-      </MenuList>
+      <ActionMenuContent checkAccess={checkAccess} onClick={onClick} options={option.children} />
     </MenuGroup>
   </>
 );
@@ -43,13 +41,11 @@ const SubMenuContent: FC<GroupMenuContentProps & { checkAccess: CheckAccess }> =
     flyoutMenu={
       <Menu containsFlyout>
         <MenuContent data-test-id="action-items">
-          <MenuList>
-            <ActionMenuContent
-              checkAccess={checkAccess}
-              onClick={onClick}
-              options={option.children}
-            />
-          </MenuList>
+          <ActionMenuContent
+            checkAccess={checkAccess}
+            onClick={onClick}
+            options={option.children}
+          />
         </MenuContent>
       </Menu>
     }

@@ -251,23 +251,19 @@ const UploadPVCForm: FC<UploadPVCFormProps> = ({
         pvcName={pvcName}
       />
       <Split hasGutter>
-        <SplitItem>
-          <UploadPVCFormStorageClass
+        <SplitItem component={<UploadPVCFormStorageClass
             applySP={applySP}
             setApplySP={setApplySP}
             setStorageClassName={setStorageClassName}
             storageClasses={storageClasses}
             storageClassName={storageClassName}
-          />
-        </SplitItem>
-        <SplitItem>
-          <UploadPVCFormSize
+          />} />
+        <SplitItem component={<UploadPVCFormSize
             requestSizeUnit={requestSizeUnit}
             requestSizeValue={requestSizeValue}
             setRequestSizeUnit={setRequestSizeUnit}
             setRequestSizeValue={setRequestSizeValue}
-          />
-        </SplitItem>
+          />} />
       </Split>
       {!spLoaded && !loadError ? (
         <Loading />

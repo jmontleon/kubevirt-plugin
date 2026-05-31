@@ -6,7 +6,7 @@ import { getPendingChangesByTab } from '@kubevirt-utils/components/PendingChange
 import { PendingChange } from '@kubevirt-utils/components/PendingChanges/utils/types';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { List } from '@patternfly/react-core';
+import { List, ListItem } from '@patternfly/react-core';
 
 type RestartPendingChangesProps = {
   pendingChanges: PendingChange[];
@@ -43,10 +43,11 @@ const RestartPendingChanges: FC<RestartPendingChangesProps> = ({
 
           <List>
             {tabs.map((tab) => (
-              <PendingChangesBreadcrumb
-                key={tab}
-                pendingChanges={getPendingChangesByTab(pendingChanges, tab)}
-              />
+              <ListItem key={tab}>
+                <PendingChangesBreadcrumb
+                  pendingChanges={getPendingChangesByTab(pendingChanges, tab)}
+                />
+              </ListItem>
             ))}
           </List>
         </>

@@ -92,10 +92,9 @@ export const WizardDescriptionItem: FC<WizardDescriptionItemProps> = React.memo(
       }
 
       return (
-        <DescriptionListTerm>
+        <DescriptionListTerm icon={helpTextIcon ? <span>{helpTextIcon}</span> : undefined}>
           <span className="pf-v6-u-mr-sm">{titleWithCount}</span>
           <span className="pf-v6-u-mr-sm">{label}</span>
-          <span>{helpTextIcon}</span>
         </DescriptionListTerm>
       );
     };
@@ -142,15 +141,14 @@ export const WizardDescriptionItem: FC<WizardDescriptionItemProps> = React.memo(
             </Button>
           </DescriptionListDescription>
         ) : (
-          <div data-test-id={dataTestID}>
-            <DescriptionListDescription
-              className={classNames({ 'co-editable-label-group': isLabelEditor })}
-            >
-              {description ?? (
-                <span className="pf-v6-u-text-color-subtle">{t('Not available')}</span>
-              )}
-            </DescriptionListDescription>
-          </div>
+          <DescriptionListDescription
+            className={classNames({ 'co-editable-label-group': isLabelEditor })}
+            data-test-id={dataTestID}
+          >
+            {description ?? (
+              <span className="pf-v6-u-text-color-subtle">{t('Not available')}</span>
+            )}
+          </DescriptionListDescription>
         )}
       </DescriptionListGroup>
     );

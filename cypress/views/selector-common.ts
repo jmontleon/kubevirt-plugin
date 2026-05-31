@@ -26,7 +26,6 @@ export const createBtn = '[data-test="save-changes"]';
 export const modalHeader = '.pf-v6-c-modal-box__header';
 export const emptyMsg = '#no-templates-msg';
 export const row = '[data-test-rows="resource-row"]';
-export const dropDownItem = '.pf-v6-c-dropdown__menu-item';
 export const menuToggleText = '.pf-v6-c-menu-toggle__text';
 export const vmStatusTop = '.vm-resource-label';
 export const menuItemMain = '.pf-v6-c-menu__item-main';

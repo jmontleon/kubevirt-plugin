@@ -88,9 +88,7 @@ export const DataImportCronManageModal: FC<DataImportCronManageModalProps> = ({
       onSubmit={() => onSubmit()}
     >
       <Stack hasGutter>
-        <StackItem>
-          <MutedTextSpan text={`DIC ${dataImportCron.metadata.name}`} />
-        </StackItem>
+        <StackItem component={<MutedTextSpan text={`DIC ${dataImportCron.metadata.name}`} />} />
         <StackItem>
           <Form>
             <FormGroup
@@ -151,16 +149,12 @@ export const DataImportCronManageModal: FC<DataImportCronManageModalProps> = ({
                   />
                   <FormGroupHelperText>
                     <Stack>
-                      <StackItem>
-                        <MutedTextSpan
+                      <StackItem component={<MutedTextSpan
                           text={t('Specify the number of revisions that should be retained.')}
-                        />
-                      </StackItem>
-                      <StackItem>
-                        <MutedTextSpan
+                        />} />
+                      <StackItem component={<MutedTextSpan
                           text={t('A value of X means that the X latest versions will be kept')}
-                        />
-                      </StackItem>
+                        />} />
                     </Stack>
                   </FormGroupHelperText>
                 </FormGroup>

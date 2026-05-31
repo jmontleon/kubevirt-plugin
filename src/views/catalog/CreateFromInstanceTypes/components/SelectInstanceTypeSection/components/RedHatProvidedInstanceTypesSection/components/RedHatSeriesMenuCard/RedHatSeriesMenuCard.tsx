@@ -100,29 +100,29 @@ const RedHatSeriesMenuCard: FC<RedHatSeriesMenuCardProps> = ({
       isCompact
       ref={cardRef}
     >
-      <Flex alignItems={{ default: 'alignItemsCenter' }} direction={{ default: 'column' }}>
-        <div className="instance-type-series-menu-card__card-icon">
-          {Icon ? <Icon /> : getSeriesSymbol(seriesName)}
-        </div>
-        <CardHeader className="instance-type-series-menu-card__card-title">
-          {classDisplayNameAnnotation}
-        </CardHeader>
-        <CardBody>
-          <Button
-            className="instance-type-series-menu-card__card-toggle-text"
-            icon={<AngleDownIcon />}
-            iconPosition="end"
-            onClick={(event) => onMenuToggle(event, seriesName)}
-            ref={toggleRef}
-            variant="link"
-          >
-            {seriesLabel || defaultSeriesLabel}
-          </Button>
-          <div className="instance-type-series-menu-card__card-selected-option">
-            {isSelectedMenu && selectedITLabel}
+      <CardHeader className="instance-type-series-menu-card__card-title">
+        <Flex alignItems={{ default: 'alignItemsCenter' }} direction={{ default: 'column' }}>
+          <div className="instance-type-series-menu-card__card-icon">
+            {Icon ? <Icon /> : getSeriesSymbol(seriesName)}
           </div>
-        </CardBody>
-      </Flex>
+          {classDisplayNameAnnotation}
+        </Flex>
+      </CardHeader>
+      <CardBody>
+        <Button
+          className="instance-type-series-menu-card__card-toggle-text"
+          icon={<AngleDownIcon />}
+          iconPosition="end"
+          onClick={(event) => onMenuToggle(event, seriesName)}
+          ref={toggleRef}
+          variant="link"
+        >
+          {seriesLabel || defaultSeriesLabel}
+        </Button>
+        <div className="instance-type-series-menu-card__card-selected-option">
+          {isSelectedMenu && selectedITLabel}
+        </div>
+      </CardBody>
     </Card>
   );
 
@@ -147,9 +147,7 @@ const RedHatSeriesMenuCard: FC<RedHatSeriesMenuCardProps> = ({
                   <MenuItem
                     flyoutMenu={
                       <Menu>
-                        <MenuContent>
-                          <MenuList>{getMenuItems(true)}</MenuList>
-                        </MenuContent>
+                        <MenuContent>{getMenuItems(true)}</MenuContent>
                       </Menu>
                     }
                   >

@@ -18,7 +18,7 @@ const SupportedVolumesAlert: React.FC<SupportedVolumesAlertProps> = ({ isVMRunni
       <Alert
         title={
           <Stack hasGutter>
-            <StackItem>{t('Taking snapshot of running VirtualMachine.')}</StackItem>
+            <StackItem component={t('Taking snapshot of running VirtualMachine.')} />
           </Stack>
         }
         isInline

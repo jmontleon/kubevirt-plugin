@@ -14,7 +14,7 @@ import useUserPreferences from '@kubevirt-utils/hooks/useUserPreferences';
 import useBootableVolumes from '@kubevirt-utils/resources/bootableresources/hooks/useBootableVolumes';
 import { getValidNamespace } from '@kubevirt-utils/utils/utils';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
-import { Bullseye, Card, Divider, Grid, GridItem, List, PageSection } from '@patternfly/react-core';
+import { Bullseye, Card, Divider, Grid, GridItem, List, ListItem, PageSection } from '@patternfly/react-core';
 
 import AddBootableVolumeButton from './components/AddBootableVolumeButton/AddBootableVolumeButton';
 import BootableVolumeList from './components/BootableVolumeList/BootableVolumeList';
@@ -100,7 +100,7 @@ const CreateFromInstanceType: FC<CreateFromInstanceTypeProps> = ({ currentTab })
                   />
                 </SectionListItem>
 
-                <Divider />
+                <ListItem><Divider /></ListItem>
 
                 <SectionListItem
                   headerText={t('Select InstanceType')}
@@ -112,7 +112,7 @@ const CreateFromInstanceType: FC<CreateFromInstanceTypeProps> = ({ currentTab })
                   />
                 </SectionListItem>
 
-                <Divider />
+                <ListItem><Divider /></ListItem>
 
                 <SectionListItem
                   headerText={t('VirtualMachine details')}

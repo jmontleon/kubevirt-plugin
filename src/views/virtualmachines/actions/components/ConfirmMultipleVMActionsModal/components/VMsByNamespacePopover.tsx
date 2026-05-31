@@ -17,13 +17,9 @@ const VMsByNamespacePopover: FC<VMsByNamespaceListProps> = ({ vmsByNamespace }) 
           const vmNames = vmsByNamespace?.[namespace];
           return (
             <div className="vm-by-namespace-popover--namespace-group" key={`${namespace}-${index}`}>
-              <StackItem>
-                <b>{namespace}</b>
-              </StackItem>
+              <StackItem component={<b>{namespace}</b>} />
               {vmNames?.map((vmName, idx) => (
-                <StackItem className="vm-by-namespace-popover--vmName" key={`${vmName}-${idx}`}>
-                  {vmName}
-                </StackItem>
+                <StackItem className="vm-by-namespace-popover--vmName" component={vmName} key={`${vmName}-${idx}`} />
               ))}
             </div>
           );

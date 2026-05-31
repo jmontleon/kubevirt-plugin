@@ -5,7 +5,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getName } from '@kubevirt-utils/resources/shared';
 import { getVolumes } from '@kubevirt-utils/resources/vm';
 import { Button, ButtonVariant, Popover } from '@patternfly/react-core';
-import { Table, TableVariant, Td, Th, Thead, Tr } from '@patternfly/react-table';
+import { Table, TableVariant, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 
 import { MAX_ROWS_VIEW_MORE } from './constants';
 
@@ -39,12 +39,14 @@ const SelectedStorageTooltip: FC<SelectedStorageTooltipProps> = ({ children, vms
                 <Th>{t('Volume name')}</Th>
               </Tr>
             </Thead>
-            {rows.slice(0, showMore ? rows.length : MAX_ROWS_VIEW_MORE).map((row) => (
-              <Tr key={`${row.vmName}-${row.diskName}`}>
-                <Td>{row.vmName}</Td>
-                <Td>{row.diskName}</Td>
-              </Tr>
-            ))}
+            <Tbody>
+              {rows.slice(0, showMore ? rows.length : MAX_ROWS_VIEW_MORE).map((row) => (
+                <Tr key={`${row.vmName}-${row.diskName}`}>
+                  <Td>{row.vmName}</Td>
+                  <Td>{row.diskName}</Td>
+                </Tr>
+              ))}
+            </Tbody>
           </Table>
 
           {rows.length > MAX_ROWS_VIEW_MORE && (

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import fuzzysearch from 'fuzzysearch';
 
 import { useClickOutside } from '@kubevirt-utils/hooks/useClickOutside/useClickOutside';
-import { Menu, MenuContent, Popper, Tooltip } from '@patternfly/react-core';
+import { Menu, MenuContent, MenuItemProps, Popper, Tooltip } from '@patternfly/react-core';
 
 import DropdownGroup from './DropdownGroup';
 import DropdownMenuToggle from './DropdownMenuToggle';
@@ -167,7 +167,7 @@ const Dropdown = <T,>({
   );
 
   const onSelect = useCallback(
-    (_event: React.MouseEvent, itemId: string) => {
+    (_event: React.MouseEvent, itemId: MenuItemProps['itemId']) => {
       setIsOpen(false);
       onChange(itemId);
     },

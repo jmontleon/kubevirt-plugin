@@ -9,7 +9,12 @@ import {
 import useHideCredentials from '@kubevirt-utils/hooks/useHideCredentials/useHideCredentials';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { DescriptionList, Stack, StackItem } from '@patternfly/react-core';
+import {
+  DescriptionList,
+  DescriptionListGroup,
+  Stack,
+  StackItem,
+} from '@patternfly/react-core';
 
 import DescriptionItem from '../DescriptionItem/DescriptionItem';
 
@@ -31,15 +36,21 @@ export const CloudInitDescription: FC<{ vm: V1VirtualMachine }> = ({ vm }) => {
       </StackItem>
       <StackItem>
         <DescriptionList columnModifier={{ lg: '1Col', xl: '3Col' }} isCompact>
-          <DescriptionItem descriptionData={displayUsername} descriptionHeader={t('User')} />
-          <DescriptionItem
-            descriptionData={userData?.password?.toString().replace(/./g, '*') || NO_DATA_DASH}
-            descriptionHeader={t('Password')}
-          />
-          <DescriptionItem
-            descriptionData={cloudInitData?.networkData ? t('Custom') : t('Default')}
-            descriptionHeader={t('Network data')}
-          />
+          <DescriptionListGroup>
+            <DescriptionItem descriptionData={displayUsername} descriptionHeader={t('User')} />
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DescriptionItem
+              descriptionData={userData?.password?.toString().replace(/./g, '*') || NO_DATA_DASH}
+              descriptionHeader={t('Password')}
+            />
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DescriptionItem
+              descriptionData={cloudInitData?.networkData ? t('Custom') : t('Default')}
+              descriptionHeader={t('Network data')}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </StackItem>
     </Stack>

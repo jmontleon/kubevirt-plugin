@@ -22,30 +22,28 @@ const CustomizeInstanceTypeStorageTab = () => {
   return (
     <Grid hasGutter>
       <GridItem>
-        <PageSection>
-          <DiskList
-            onDiskUpdate={(updatedVM: V1VirtualMachine) => {
-              const vmModified = updateCustomizeInstanceType([
-                {
-                  data: getDisks(updatedVM),
-                  path: `spec.template.spec.domain.devices.disks`,
-                },
-                {
-                  data: getVolumes(updatedVM),
-                  path: `spec.template.spec.volumes`,
-                },
-                {
-                  data: getDataVolumeTemplates(updatedVM),
-                  path: `spec.dataVolumeTemplates`,
-                },
-              ]);
+        <DiskList
+          onDiskUpdate={(updatedVM: V1VirtualMachine) => {
+            const vmModified = updateCustomizeInstanceType([
+              {
+                data: getDisks(updatedVM),
+                path: `spec.template.spec.domain.devices.disks`,
+              },
+              {
+                data: getVolumes(updatedVM),
+                path: `spec.template.spec.volumes`,
+              },
+              {
+                data: getDataVolumeTemplates(updatedVM),
+                path: `spec.dataVolumeTemplates`,
+              },
+            ]);
 
-              return Promise.resolve(vmModified);
-            }}
-            customize
-            vm={vm}
-          />
-        </PageSection>
+            return Promise.resolve(vmModified);
+          }}
+          customize
+          vm={vm}
+        />
       </GridItem>
       <GridItem>
         <Divider />

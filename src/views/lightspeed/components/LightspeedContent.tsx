@@ -18,9 +18,7 @@ const LightspeedContent: FC<LightspeedContentProps> = ({ prompt }) => {
 
   return (
     <Stack>
-      <StackItem>
-        <AIExperienceIcon />
-      </StackItem>
+      <StackItem component={<AIExperienceIcon />} />
       <StackItem>
         {!dataLoaded && <Skeleton />}
         {dataLoaded && !error && data?.['response']}

@@ -11,7 +11,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { DescriptionList, PageSection, pluralize } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, pluralize } from '@patternfly/react-core';
 
 import { WizardDescriptionItem } from '../../components/WizardDescriptionItem';
 
@@ -22,7 +22,7 @@ const WizardMetadataTab: WizardTab = ({ loaded, updateVM, vm }) => {
   const { createModal } = useModal();
 
   return (
-    <PageSection className="wizard-metadata-tab">
+    <div className="wizard-metadata-tab">
       <SidebarEditor
         onResourceUpdate={(newVM) => updateVM(newVM)}
         pathsToHighlight={PATHS_TO_HIGHLIGHT.DETAILS_TAB}
@@ -31,6 +31,7 @@ const WizardMetadataTab: WizardTab = ({ loaded, updateVM, vm }) => {
         {(resource) => (
           <>
             <DescriptionList className="wizard-metadata-tab__description-list">
+              <DescriptionListGroup>
               <WizardDescriptionItem
                 description={
                   <MetadataLabels
@@ -68,7 +69,9 @@ const WizardMetadataTab: WizardTab = ({ loaded, updateVM, vm }) => {
                 testId="wizard-metadata-labels"
                 title={t('Labels')}
               />
+              </DescriptionListGroup>
 
+              <DescriptionListGroup>
               <WizardDescriptionItem
                 description={pluralize(
                   Object.values(resource?.metadata?.annotations || {})?.length,
@@ -101,11 +104,12 @@ const WizardMetadataTab: WizardTab = ({ loaded, updateVM, vm }) => {
                 testId="wizard-metadata-annotations"
                 title={t('Annotations')}
               />
+              </DescriptionListGroup>
             </DescriptionList>
           </>
         )}
       </SidebarEditor>
-    </PageSection>
+    </div>
   );
 };
 

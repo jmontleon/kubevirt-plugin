@@ -5,7 +5,7 @@ import { useInstanceTypeVMStore } from '@catalog/CreateFromInstanceTypes/state/u
 import { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Modal, ModalBody, ModalHeader, ModalVariant, Tab, Tabs } from '@patternfly/react-core';
+import { Modal, ModalBody, ModalHeader, ModalVariant, Tab, TabProps, Tabs } from '@patternfly/react-core';
 
 import YamlAndCLIEditor from '../YamlAndCLIEditor/YamlAndCLIEditor';
 
@@ -28,8 +28,8 @@ const YamlAndCLIViewerModal: FC<YamlAndCLIViewerModalProps> = ({ isOpen, onClose
   const { instanceTypeVMState } = useInstanceTypeVMStore();
   const { selectedBootableVolume, sshSecretCredentials, vmName } = instanceTypeVMState;
 
-  const handleTabClick = (_, tabIndex: TAB) => {
-    setActiveTabKey(tabIndex);
+  const handleTabClick = (_: unknown, tabIndex: TabProps['eventKey']) => {
+    setActiveTabKey(tabIndex as TAB);
   };
 
   return (

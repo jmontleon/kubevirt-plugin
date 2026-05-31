@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom-v5-compat';
 
+import { TabProps } from '@patternfly/react-core';
+
 import { OVERVIEW_TAB_INDEX, TAB_INDEX_MAP, TAB_KEY_MAP, VM_LIST_TAB_PARAM } from './constants';
 
 type UseNavigatorTabsResult = {
   activeTabKey: number;
-  handleTabSelect: (event: React.MouseEvent<HTMLElement>, tabIndex: number | string) => void;
+  handleTabSelect: (event: React.MouseEvent<HTMLElement>, tabIndex: TabProps['eventKey']) => void;
 };
 
 const getTabKeyFromSearch = (search: string): number => {

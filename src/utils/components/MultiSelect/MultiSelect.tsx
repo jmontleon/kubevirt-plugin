@@ -8,6 +8,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
 } from '@patternfly/react-core';
 
 import './MultiSelect.scss';
@@ -34,11 +35,12 @@ const MultiSelect: FC<MultiSelectProps> = ({
     setIsOpen(!isOpen);
   };
 
-  const onSelect = (_event: ReactMouseEvent<Element, MouseEvent> | undefined, value: string) => {
-    if (selectedItems.includes(value)) {
-      setSelectedItems(selectedItems.filter((id) => id !== value));
+  const onSelect = (_event: ReactMouseEvent<Element, MouseEvent> | undefined, value: SelectOptionProps['value']) => {
+    const stringValue = String(value);
+    if (selectedItems.includes(stringValue)) {
+      setSelectedItems(selectedItems.filter((id) => id !== stringValue));
     } else {
-      setSelectedItems([...selectedItems, value]);
+      setSelectedItems([...selectedItems, stringValue]);
     }
   };
 

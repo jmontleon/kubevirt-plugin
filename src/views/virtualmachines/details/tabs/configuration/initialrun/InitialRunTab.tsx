@@ -7,7 +7,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { asAccessReview } from '@kubevirt-utils/resources/shared';
 import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants';
 import { K8sVerb } from '@openshift-console/dynamic-plugin-sdk';
-import { DescriptionList, Divider, PageSection, Title } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, Divider, PageSection, Title } from '@patternfly/react-core';
 import { useFleetAccessReview } from '@stolostron/multicluster-sdk';
 
 import { onSubmitYAML } from '../details/utils/utils';
@@ -33,14 +33,18 @@ const InitialRunTab: FC<ConfigurationInnerTabProps> = ({ vm, vmi }) => {
             <SearchItem id="initial-run">{t('Initial run')}</SearchItem>
           </Title>
           <DescriptionList>
-            <InitialRunTabCloudinit
-              canUpdateVM={canUpdateVM}
-              onSubmit={onSubmitYAML}
-              vm={resource}
-              vmi={vmi}
-            />
+            <DescriptionListGroup>
+              <InitialRunTabCloudinit
+                canUpdateVM={canUpdateVM}
+                onSubmit={onSubmitYAML}
+                vm={resource}
+                vmi={vmi}
+              />
+            </DescriptionListGroup>
             <Divider />
-            <InitialRunTabSysprep canUpdateVM={canUpdateVM} vm={resource} />
+            <DescriptionListGroup>
+              <InitialRunTabSysprep canUpdateVM={canUpdateVM} vm={resource} />
+            </DescriptionListGroup>
           </DescriptionList>
         </PageSection>
       )}

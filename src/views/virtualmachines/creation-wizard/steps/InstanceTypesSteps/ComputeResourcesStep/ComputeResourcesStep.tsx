@@ -9,15 +9,9 @@ const ComputeResourcesStep: FC = ({}) => {
 
   return (
     <Stack hasGutter>
-      <StackItem>
-        <Title headingLevel="h1" size={TitleSizes.lg}>
-          {t('Compute resources')}
-        </Title>
-      </StackItem>
-      <StackItem>{t('Define resources by selecting series and size.')}</StackItem>
-      <StackItem>
-        <SelectInstanceTypeSection />
-      </StackItem>
+      <StackItem component={<Title headingLevel="h1" size={TitleSizes.lg}>{t('Compute resources')}</Title>} />
+      <StackItem component={t('Define resources by selecting series and size.')} />
+      <StackItem component={<SelectInstanceTypeSection />} />
     </Stack>
   );
 };

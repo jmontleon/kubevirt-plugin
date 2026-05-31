@@ -28,33 +28,19 @@ const GeneralSettings: FC<GeneralSettingsProps> = ({ hyperConvergeConfiguration,
       toggleText={t('General settings')}
     >
       <Stack hasGutter>
-        <StackItem isFilled>
-          <LiveMigrationSection hyperConvergeConfiguration={hyperConvergeConfiguration} />
-        </StackItem>
-        <StackItem isFilled>
-          <MemoryDensity
+        <StackItem isFilled component={<LiveMigrationSection hyperConvergeConfiguration={hyperConvergeConfiguration} />} />
+        <StackItem isFilled component={<MemoryDensity
             hyperConvergeConfiguration={hyperConvergeConfiguration}
             newBadge={newBadge}
-          />
-        </StackItem>
-        <StackItem isFilled>
-          <SSHConfiguration newBadge={newBadge} />
-        </StackItem>
-        <StackItem isFilled>
-          <TemplatesAndImagesManagement
+          />} />
+        <StackItem isFilled component={<SSHConfiguration newBadge={newBadge} />} />
+        <StackItem isFilled component={<TemplatesAndImagesManagement
             hyperConvergeConfiguration={hyperConvergeConfiguration}
             newBadge={newBadge}
-          />
-        </StackItem>
-        <StackItem isFilled>
-          <VMActionsConfirmation newBadge={newBadge} />
-        </StackItem>
-        <StackItem isFilled>
-          <HideYamlTab newBadge={newBadge} />
-        </StackItem>
-        <StackItem isFilled>
-          <AdvancedCDROMFeatures newBadge={newBadge} />
-        </StackItem>
+          />} />
+        <StackItem isFilled component={<VMActionsConfirmation newBadge={newBadge} />} />
+        <StackItem isFilled component={<HideYamlTab newBadge={newBadge} />} />
+        <StackItem isFilled component={<AdvancedCDROMFeatures newBadge={newBadge} />} />
       </Stack>
     </ExpandSection>
   );

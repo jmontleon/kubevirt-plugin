@@ -29,10 +29,8 @@ const HighAvailabilitySection: FC = () => {
 
   return (
     <Split className="featured-operator-item" hasGutter>
-      <SplitItem>
-        <span className="featured-operator-item__title">{haTitle}</span>
-      </SplitItem>
-      <SplitItem className="featured-operator-item__help-icon-container" isFilled>
+      <SplitItem component={<span className="featured-operator-item__title">{haTitle}</span>} />
+      <SplitItem className="featured-operator-item__help-icon-container" isFilled component={
         <HelpTextIcon
           bodyContent={
             <HelpTextTooltipContent
@@ -46,10 +44,10 @@ const HighAvailabilitySection: FC = () => {
           helpIconClassName="featured-operator-item__help-icon"
           position={PopoverPosition.right}
         />
-      </SplitItem>
-      <SplitItem className="featured-operator-item__icon-container">
-        {operatorResourcesLoaded ? <Icon /> : <IconSkeleton />}
-      </SplitItem>
+      } />
+      <SplitItem className="featured-operator-item__icon-container" component={
+        operatorResourcesLoaded ? <Icon /> : <IconSkeleton />
+      } />
     </Split>
   );
 };

@@ -2,7 +2,7 @@ import React, { Dispatch, FC, SetStateAction, useMemo, useState } from 'react';
 import classNames from 'classnames';
 
 import { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
-import { Label, SelectList } from '@patternfly/react-core';
+import { Label } from '@patternfly/react-core';
 
 import { MAX_SUGGESTIONS, suggestionBoxKeyHandler } from '../constants';
 import { useDocumentListener } from '../hooks/useDocumentListener';
@@ -55,7 +55,7 @@ const AutocompleteInput: FC<AutocompleteInputProps> = ({
         value={textValue}
       />
       {visible && (
-        <SelectList
+        <div
           className={classNames('co-suggestion-box__suggestions', {
             'co-suggestion-box__suggestions--shadowed': suggestions?.length > 0,
           })}
@@ -67,7 +67,7 @@ const AutocompleteInput: FC<AutocompleteInputProps> = ({
               </Label>
             </div>
           ))}
-        </SelectList>
+        </div>
       )}
     </div>
   );

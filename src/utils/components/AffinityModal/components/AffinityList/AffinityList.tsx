@@ -41,33 +41,37 @@ const AffinityList: FC<AffinityListProps> = ({
 
   return (
     <Stack hasGutter>
-      <StackItem>
-        <AffinityDescriptionText />
-      </StackItem>
-      <StackItem>
-        <KubevirtTable
-          ariaLabel={t('Affinity rules table')}
-          callbacks={callbacks}
-          columns={columns}
-          data={affinities}
-          dataTest="affinity-list"
-          getRowId={getAffinityRowId}
-          initialSortKey="type"
-          noDataMsg={t('No affinity rules found')}
-        />
-      </StackItem>
-      <StackItem>
-        <AddAffinityRuleButton isLinkButton onAffinityClickAdd={onAffinityClickAdd} />
-      </StackItem>
-      <StackItem>
-        {affinities?.some((affinity) => affinity?.type === AffinityType.node) && nodesLoaded && (
-          <NodeCheckerAlert
-            nodesLoaded={nodesLoaded}
-            preferredQualifiedNodes={preferredQualifiedNodes}
-            qualifiedNodes={qualifiedNodes}
+      <StackItem component={<AffinityDescriptionText />} />
+      <StackItem
+        component={
+          <KubevirtTable
+            ariaLabel={t('Affinity rules table')}
+            callbacks={callbacks}
+            columns={columns}
+            data={affinities}
+            dataTest="affinity-list"
+            getRowId={getAffinityRowId}
+            initialSortKey="type"
+            noDataMsg={t('No affinity rules found')}
           />
-        )}
-      </StackItem>
+        }
+      />
+      <StackItem
+        component={
+          <AddAffinityRuleButton isLinkButton onAffinityClickAdd={onAffinityClickAdd} />
+        }
+      />
+      <StackItem
+        component={
+          affinities?.some((affinity) => affinity?.type === AffinityType.node) && nodesLoaded && (
+            <NodeCheckerAlert
+              nodesLoaded={nodesLoaded}
+              preferredQualifiedNodes={preferredQualifiedNodes}
+              qualifiedNodes={qualifiedNodes}
+            />
+          )
+        }
+      />
     </Stack>
   );
 };

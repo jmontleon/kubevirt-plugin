@@ -162,7 +162,7 @@ const SelectTypeahead: FC<SelectTypeaheadProps> = ({
 
   const onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: number | string | undefined,
+    value: SelectOptionProps['value'] | undefined,
   ) => {
     if (!value) return;
 
@@ -323,7 +323,6 @@ const SelectTypeahead: FC<SelectTypeaheadProps> = ({
       onSelect={onSelect}
       selected={selectedValue}
       toggle={toggle}
-      variant="typeahead"
     >
       <SelectList id={`select-typeahead-listbox-${randomIdSuffix}`}>
         {selectOptions?.map(({ label, optionProps, value }, index) => {

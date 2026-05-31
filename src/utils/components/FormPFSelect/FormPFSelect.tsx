@@ -57,6 +57,7 @@ const FormPFSelect: FC<FormPFSelectProps> = ({
       isOpen={isOpen}
       isScrollable
       onOpenChange={(open: boolean) => setIsOpen(open)}
+      popperProps={{ appendTo: 'inline' }}
       selected={selected}
       {...props}
     >

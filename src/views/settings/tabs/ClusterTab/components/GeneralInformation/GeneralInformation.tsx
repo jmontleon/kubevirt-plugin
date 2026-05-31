@@ -8,6 +8,7 @@ import {
   Alert,
   AlertVariant,
   DescriptionList,
+  DescriptionListGroup,
   Divider,
   Skeleton,
   Split,
@@ -51,40 +52,46 @@ const GeneralInformation: FC<GeneralInformationProps> = ({
     <Split className="general-tab" hasGutter>
       <SplitItem>
         <DescriptionList>
-          <DescriptionItem
-            data-test-id="general-information-installed-version"
-            descriptionData={loaded ? version : <Skeleton />}
-            descriptionHeader={t('Installed version')}
-          />
+          <DescriptionListGroup>
+            <DescriptionItem
+              data-test-id="general-information-installed-version"
+              descriptionData={loaded ? version : <Skeleton />}
+              descriptionHeader={t('Installed version')}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </SplitItem>
       <Divider orientation={{ default: 'vertical' }} />
       <SplitItem>
         <DescriptionList>
-          <DescriptionItem
-            data-test-id="general-information-update-status"
-            descriptionData={getUpdateStatusContent()}
-            descriptionHeader={t('Update status')}
-          />
+          <DescriptionListGroup>
+            <DescriptionItem
+              data-test-id="general-information-update-status"
+              descriptionData={getUpdateStatusContent()}
+              descriptionHeader={t('Update status')}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </SplitItem>
       <Divider orientation={{ default: 'vertical' }} />
       <SplitItem>
         <DescriptionList>
-          <DescriptionItem
-            descriptionData={
-              loaded ? (
-                <SettingsLink showExternalIcon to={operatorLink}>
-                  {updateChannel}
-                </SettingsLink>
-              ) : (
-                <Skeleton />
-              )
-            }
-            bodyContent={t('The channel to track and receive the updates from.')}
-            descriptionHeader={t('Channel')}
-            isPopover
-          />
+          <DescriptionListGroup>
+            <DescriptionItem
+              descriptionData={
+                loaded ? (
+                  <SettingsLink showExternalIcon to={operatorLink}>
+                    {updateChannel}
+                  </SettingsLink>
+                ) : (
+                  <Skeleton />
+                )
+              }
+              bodyContent={t('The channel to track and receive the updates from.')}
+              descriptionHeader={t('Channel')}
+              isPopover
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </SplitItem>
       {!isEmpty(loadErrors) && loaded && (

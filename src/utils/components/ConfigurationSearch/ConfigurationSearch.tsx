@@ -87,9 +87,9 @@ const ConfigurationSearch: FC<ConfigurationSearchProps> = ({
     setAutocompleteOptions(isEmptyValue ? searchItems : autoCompleteOptions);
   };
 
-  const onSelect = (e: MouseEvent<Element, globalThis.MouseEvent>, itemId: string) => {
+  const onSelect = (e: MouseEvent<Element, globalThis.MouseEvent>, itemId?: string | number) => {
     e.stopPropagation();
-    setValue(itemId);
+    setValue(String(itemId ?? ''));
     setIsAutocompleteOpen(false);
   };
 

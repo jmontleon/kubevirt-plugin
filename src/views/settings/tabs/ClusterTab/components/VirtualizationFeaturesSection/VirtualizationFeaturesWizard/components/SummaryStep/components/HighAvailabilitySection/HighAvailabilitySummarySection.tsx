@@ -37,20 +37,24 @@ const HighAvailabilitySummarySection: FC<HighAvailabilitySummarySectionProps> = 
       toggleContent={t('High availability')}
     >
       <Stack hasGutter>
-        <StackItem>
-          <FeatureSummaryItem
-            isIndented
-            operatorLabel={t('Node Health Check (NHC)')}
-            operatorName={NODE_HEALTH_OPERATOR_NAME}
-          />
-        </StackItem>
-        <StackItem>
-          <FeatureSummaryItem
-            isIndented
-            operatorLabel={t('Fence Agents Remediation (FAR)')}
-            operatorName={FENCE_AGENTS_OPERATOR_NAME}
-          />
-        </StackItem>
+        <StackItem
+          component={
+            <FeatureSummaryItem
+              isIndented
+              operatorLabel={t('Node Health Check (NHC)')}
+              operatorName={NODE_HEALTH_OPERATOR_NAME}
+            />
+          }
+        />
+        <StackItem
+          component={
+            <FeatureSummaryItem
+              isIndented
+              operatorLabel={t('Fence Agents Remediation (FAR)')}
+              operatorName={FENCE_AGENTS_OPERATOR_NAME}
+            />
+          }
+        />
       </Stack>
     </ExpandSectionWithCustomToggle>
   );

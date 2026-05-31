@@ -19,20 +19,6 @@
   &__expandable {
     padding: 0;
     margin-bottom: 0 !important;
-
-    > .pf-v6-c-expandable-section__toggle {
-      background-color: var(--pf-t--global--background--color--secondary--default);
-      border-radius: var(--pf-t--global--border--radius--small);
-      width: 100%;
-
-      .pf-v6-c-button {
-        width: 100%;
-
-        .pf-v6-c-button__text {
-          width: 100%;
-        }
-      }
-    }
   }
 
   &__content {

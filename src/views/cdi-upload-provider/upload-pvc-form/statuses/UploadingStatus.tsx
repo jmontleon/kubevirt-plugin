@@ -9,6 +9,7 @@ import {
   EmptyState,
   EmptyStateActions,
   EmptyStateBody,
+  EmptyStateFooter,
   Progress,
   Stack,
   StackItem,
@@ -51,18 +52,20 @@ const UploadingStatus: FC<UploadingStatusProps> = ({ onCancelClick, onSuccessCli
           </StackItem>
         </Stack>
       </EmptyStateBody>
-      {onSuccessClick && (
-        <Button id="cdi-upload-primary-pvc" onClick={onSuccessClick}>
-          {t('View Persistent Volume Claim details')}
-        </Button>
-      )}
-      {onCancelClick && upload?.uploadStatus === UPLOAD_STATUS.UPLOADING && (
-        <EmptyStateActions>
-          <Button id="cdi-upload-cancel-btn" onClick={onCancelClick} variant={ButtonVariant.link}>
-            {t('Cancel Upload')}
+      <EmptyStateFooter>
+        {onSuccessClick && (
+          <Button id="cdi-upload-primary-pvc" onClick={onSuccessClick}>
+            {t('View Persistent Volume Claim details')}
           </Button>
-        </EmptyStateActions>
-      )}
+        )}
+        {onCancelClick && upload?.uploadStatus === UPLOAD_STATUS.UPLOADING && (
+          <EmptyStateActions>
+            <Button id="cdi-upload-cancel-btn" onClick={onCancelClick} variant={ButtonVariant.link}>
+              {t('Cancel Upload')}
+            </Button>
+          </EmptyStateActions>
+        )}
+      </EmptyStateFooter>
     </EmptyState>
   );
 };

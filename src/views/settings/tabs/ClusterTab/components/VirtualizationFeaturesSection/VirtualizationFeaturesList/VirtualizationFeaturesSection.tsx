@@ -41,7 +41,7 @@ const VirtualizationFeaturesSection: FC = () => {
       toggleContent={t('Virtualization features')}
     >
       <Stack hasGutter>
-        <StackItem isFilled>
+        <StackItem isFilled component={
           <FeaturedOperatorItem
             helpBody={t(
               'Delivers real-time, in-depth metrics and a fully functional Cluster Health Dashboard.',
@@ -50,15 +50,15 @@ const VirtualizationFeaturesSection: FC = () => {
             operatorName={CLUSTER_OBSERVABILITY_OPERATOR_NAME}
             title={t('Cluster observability (COO)')}
           />
-        </StackItem>
-        <StackItem isFilled>
+        } />
+        <StackItem isFilled component={
           <FeaturedOperatorItem
             helpBody={t('Network flows collector and monitoring solution.')}
             operatorName={NETOBSERV_OPERATOR_NAME}
             title={t('Network observability')}
           />
-        </StackItem>
-        <StackItem isFilled>
+        } />
+        <StackItem isFilled component={
           <FeaturedOperatorItem
             helpBody={t(
               'OpenShift Container Platform uses nmstate to report on and configure the state of the node network.',
@@ -66,13 +66,9 @@ const VirtualizationFeaturesSection: FC = () => {
             operatorName={NMSTATE_OPERATOR_NAME}
             title={t('Host network management (NMState)')}
           />
-        </StackItem>
-        <StackItem isFilled>
-          <HighAvailabilitySection />
-        </StackItem>
-        <StackItem isFilled>
-          <LoadBalanceSection />
-        </StackItem>
+        } />
+        <StackItem isFilled component={<HighAvailabilitySection />} />
+        <StackItem isFilled component={<LoadBalanceSection />} />
       </Stack>
     </ExpandSectionWithCustomToggle>
   );
